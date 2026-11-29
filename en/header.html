@@ -204,11 +204,8 @@
       .sz-header__owl{width:27px;height:27px;flex-basis:27px}
     }
 
-    /* Gold underline only; original header styling retained. */
-    .sz-header .sz-header__link::after{content:"";position:absolute;bottom:1px;left:15%;right:15%;height:1px;opacity:0;background:linear-gradient(90deg,transparent,#a17b43,#efd3a1,#a17b43,transparent);background-size:200% 100%;transition:opacity .25s ease;pointer-events:none}
-    .sz-header .sz-header__link:hover::after,.sz-header .sz-header__link:focus-visible::after,.sz-header .sz-header__link[aria-current="page"]::after,.sz-header .sz-header__link.is-active::after,.sz-header .sz-header__link.active::after,.sz-header .sz-nav-item.is-open>.sz-header__link::after{opacity:1;animation:sz-gold-glint 3.2s ease-in-out infinite alternate;box-shadow:0 0 5px rgba(211,166,88,.4)}
-    @keyframes sz-gold-glint{from{background-position:0% 50%}to{background-position:100% 50%}}
-    @media(prefers-reduced-motion:reduce){.sz-header .sz-header__link::after{animation:none!important;transition:none!important}}
+    /* Matte velvet header background only; original navigation and brand retained. */
+    .sz-header.sz-header{background:radial-gradient(ellipse at 35% 0%,#171719 0%,#101012 46%,#0a0a0c 100%)}
 </style>
   <div class="container sz-header__inner">
     <a class="sz-header__brand" href="/en/" aria-label="SovaZone — home">
