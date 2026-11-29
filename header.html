@@ -204,24 +204,11 @@
       .sz-header__owl{width:27px;height:27px;flex-basis:27px}
     }
 
-    /* Temporary Black & Gold header trial — rollback: backup/header-before-gold-2026-11-29 */
-    .sz-header.sz-header{background:linear-gradient(110deg,#0b0b0d,#141415 65%,#0d0d0f);border-bottom-color:rgba(190,157,105,.12)}
-    .sz-header .sz-header__brand-text{background:none;color:#dedbd6;-webkit-text-fill-color:#dedbd6;font-weight:500;font-size:17px;letter-spacing:.28em;text-transform:uppercase}
-    .sz-header .sz-header__brand-text::before{display:none}
-    .sz-header .sz-header__brand-text{padding-left:0}
-    .sz-header .sz-header__brand{gap:18px;position:relative}
-    .sz-header .sz-header__brand::after{content:"";position:absolute;right:-12px;top:50%;height:20px;width:1px;background:rgba(190,157,105,.20);transform:translateY(-50%);pointer-events:none}
-    .sz-header .sz-header__link,.sz-header .sz-header__store{color:#bcb9b5;font-weight:500;font-size:13px;letter-spacing:0;background:transparent;border-color:transparent}
-    .sz-header .sz-header__link:hover,.sz-header .sz-header__link:focus-visible,.sz-header .sz-header__store:hover,.sz-header .sz-header__store:focus-visible{color:#f1e7d5;background:transparent}
+    /* Gold underline only; original header styling retained. */
     .sz-header .sz-header__link::after{content:"";position:absolute;bottom:1px;left:15%;right:15%;height:1px;opacity:0;background:linear-gradient(90deg,transparent,#a17b43,#efd3a1,#a17b43,transparent);background-size:200% 100%;transition:opacity .25s ease;pointer-events:none}
-    .sz-header .sz-header__link:hover::after,.sz-header .sz-header__link:focus-visible::after,.sz-header .sz-header__link[aria-current="page"]::after,.sz-header .sz-header__link.is-active::after,.sz-header .sz-header__link.active::after,.sz-header .sz-nav-item.is-open>.sz-header__link::after,.sz-header[data-gold-current="home"] .sz-header__nav>a:first-child::after,.sz-header[data-gold-current="usernames"] .sz-header__nav>a:nth-child(2)::after,.sz-header[data-gold-current="services"] .sz-nav-trigger[aria-controls*="services"]::after,.sz-header[data-gold-current="tools"] .sz-nav-trigger[aria-controls*="valuation"]::after,.sz-header[data-gold-current="blog"] .sz-nav-trigger[aria-controls*="blog"]::after,.sz-header[data-gold-current="contacts"] .sz-nav-trigger[aria-controls*="contacts"]::after{opacity:1;animation:sz-gold-glint 3.2s ease-in-out infinite alternate;box-shadow:0 0 5px rgba(211,166,88,.4)}
-    @keyframes sz-gold-glint{from{background-position:0% 50%;}to{background-position:100% 50%;}}
-    .sz-header .sz-valuation-ai-text,.sz-header .sz-valuation-ai-symbol,.sz-header .sz-valuation-ai-gradient{background-image:linear-gradient(110deg,#a58b65,#e9d4ae,#b59662,#f1dcb5,#a58b65);background-size:220% 100%;font-weight:500;animation:sz-header-ai-colour-flow 8s ease-in-out infinite alternate}
-    .sz-header .sz-nav-panel,.sz-header .sz-side{background:linear-gradient(145deg,rgba(25,24,23,.98),rgba(10,10,12,.98));border-color:rgba(190,157,105,.18)}
-    .sz-header .sz-nav-card:hover,.sz-header .sz-nav-card:focus-visible{background:rgba(190,157,105,.09)}
-    .sz-header .sz-lang-toggle__current{background:rgba(190,157,105,.12);color:#e9d4ae}
-    @media(max-width:760px){.sz-header .sz-header__brand-text{font-size:15px;letter-spacing:.20em}.sz-header .sz-header__brand{gap:14px}.sz-header .sz-header__brand::after{display:none}}
-    @media(prefers-reduced-motion:reduce){.sz-header .sz-header__link::after,.sz-header .sz-valuation-ai-text,.sz-header .sz-valuation-ai-symbol,.sz-header .sz-valuation-ai-gradient{animation:none!important;transition:none!important}}
+    .sz-header .sz-header__link:hover::after,.sz-header .sz-header__link:focus-visible::after,.sz-header .sz-header__link[aria-current="page"]::after,.sz-header .sz-header__link.is-active::after,.sz-header .sz-header__link.active::after,.sz-header .sz-nav-item.is-open>.sz-header__link::after{opacity:1;animation:sz-gold-glint 3.2s ease-in-out infinite alternate;box-shadow:0 0 5px rgba(211,166,88,.4)}
+    @keyframes sz-gold-glint{from{background-position:0% 50%}to{background-position:100% 50%}}
+    @media(prefers-reduced-motion:reduce){.sz-header .sz-header__link::after{animation:none!important;transition:none!important}}
 </style>
   <div class="container sz-header__inner">
     <a class="sz-header__brand" href="/" aria-label="SovaZone — главная">
