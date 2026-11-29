@@ -1,20 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="SovaZone owl — A1 Classic">
-<defs>
-<linearGradient id="a" x1="0" y1="0" x2=".75" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#85878a"/><stop offset=".42" stop-color="#45464a"/><stop offset="1" stop-color="#17181b"/></linearGradient>
-<linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#66676a"/><stop offset=".5" stop-color="#353639"/><stop offset="1" stop-color="#121316"/></linearGradient>
-<linearGradient id="c" x1=".1" y1="0" x2=".8" y2="1"><stop stop-color="#5b5c60"/><stop offset=".48" stop-color="#303135"/><stop offset="1" stop-color="#151619"/></linearGradient>
-<linearGradient id="e" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a87346"/><stop offset=".6" stop-color="#edc393"/><stop offset="1" stop-color="#fff0d6"/></linearGradient>
-</defs>
-<path d="M18 36 Q15 12 50 15 Q79 12 85 37 Q94 64 66 79 Q57 84 42 93 Q46 76 18 94 Q23 78 7 96 Q8 71 20 60 Q5 68 18 45Z" fill="#242528"/>
-<path d="M23 35 Q8 48 10 65 Q20 54 36 51Z" fill="url(#c)"/>
-<path d="M25 51 Q9 61 6 82 Q22 68 46 64Z" fill="url(#b)"/>
-<path d="M68 52 Q89 44 86 33 Q94 59 77 72 Q62 84 42 94 Q51 77 68 52Z" fill="url(#c)"/>
-<path d="M20 32 Q13 52 31 62 Q49 70 74 52 Q61 68 36 76 Q17 84 7 96 Q11 72 35 61 Q17 54 20 32Z" fill="url(#b)" stroke="#77777b" stroke-opacity=".28" stroke-width=".6"/>
-<path d="M83 43 Q88 60 68 72 Q51 80 34 96 Q38 76 54 65 Q72 56 83 43Z" fill="url(#a)" stroke="#5d5e62" stroke-opacity=".3" stroke-width=".5"/>
-<path d="M19 31 Q20 54 43 58 Q55 54 53 38 Q38 23 19 31Z" fill="#111215"/>
-<path d="M58 36 Q75 24 84 33 Q85 51 68 57 Q54 57 58 36Z" fill="#111215"/>
-<path d="M26 37 Q27 52 40 52 Q47 51 48 43 L41 39 Q43 47 36 46 Q31 45 32 40Z" fill="url(#e)"/>
-<path d="M65 42 Q64 48 70 47 Q77 45 76 37 L82 34 Q82 49 72 52 Q63 54 60 46Z" fill="url(#e)"/>
-<path d="M12 5 Q22 19 45 28 Q61 38 59 61 Q50 42 30 35 Q13 25 12 5Z" fill="url(#a)" stroke="#999a9c" stroke-opacity=".48" stroke-width=".55"/>
-<path d="M88 5 Q89 24 72 36 Q62 45 59 61 Q53 43 65 29 Q82 18 88 5Z" fill="url(#a)" stroke="#999a9c" stroke-opacity=".48" stroke-width=".55"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="150 195 730 760" role="img" aria-label="SovaZone owl">
+  <defs>
+    <linearGradient id="brow" x1="0" x2="1" y1="0" y2="0.7">
+      <stop offset="0" stop-color="#f6f5f1"/>
+      <stop offset="0.3" stop-color="#b6b8b8"/>
+      <stop offset="0.72" stop-color="#4f5154"/>
+      <stop offset="1" stop-color="#222326"/>
+    </linearGradient>
+    <linearGradient id="right-brow" x1="0" x2="0.85" y1="0.3" y2="1">
+      <stop offset="0" stop-color="#d9d9d7"/>
+      <stop offset="0.45" stop-color="#747779"/>
+      <stop offset="1" stop-color="#292a2d"/>
+    </linearGradient>
+    <linearGradient id="wing" x1="0" x2="0.85" y1="0.12" y2="1">
+      <stop offset="0" stop-color="#757779"/>
+      <stop offset="0.38" stop-color="#3c3e42"/>
+      <stop offset="0.9" stop-color="#191a1e"/>
+    </linearGradient>
+    <linearGradient id="face" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#585a5a"/>
+      <stop offset="0.8" stop-color="#292b2e"/>
+    </linearGradient>
+  </defs>
+  <path d="M256 362 C220 428 226 501 276 557 C314 604 403 641 490 678 C606 728 674 791 697 910 C607 828 513 787 412 732 C306 674 228 623 190 557 C160 502 162 434 256 362 Z" fill="url(#wing)"/>
+  <path d="M758 394 C797 450 822 519 807 585 C791 660 752 694 696 725 C665 700 643 681 608 668 C700 631 766 580 778 513 C786 462 773 428 758 394 Z" fill="url(#face)"/>
+  <path d="M194 224 C221 276 285 302 370 316 C441 326 547 318 626 319 C616 372 631 463 624 639 C603 549 561 484 496 441 C421 392 348 374 285 343 C233 316 208 275 194 224 Z" fill="url(#brow)"/>
+  <path d="M838 248 C827 323 782 377 716 421 C665 462 642 535 625 639 C618 555 632 452 672 393 C713 333 774 298 838 248 Z" fill="url(#right-brow)"/>
+  <path d="M440 465 C464 494 497 517 540 535 C510 557 476 552 455 532 C443 520 437 493 440 465 Z" fill="#f6ecda"/>
+  <path d="M674 547 C707 525 730 500 744 482 C748 521 728 549 709 557 C695 563 683 557 674 547 Z" fill="#f6ecda"/>
 </svg>
