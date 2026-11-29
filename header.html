@@ -203,6 +203,16 @@
       .sz-header__brand-text{padding-left:11px}
       .sz-header__owl{width:27px;height:27px;flex-basis:27px}
     }
+
+    /* Navigation-only typography and gold underline; brand and palette unchanged. */
+    .sz-header .sz-header__nav .sz-header__link,.sz-header .sz-header__nav .sz-header__store{font-weight:500;font-size:13px;letter-spacing:0}
+    .sz-header .sz-header__nav .sz-valuation-ai-text{font-weight:500}
+    .sz-header .sz-header__nav .sz-header__link,.sz-header .sz-header__nav .sz-header__store{position:relative}
+    .sz-header .sz-header__nav .sz-header__link:hover,.sz-header .sz-header__nav .sz-header__link:focus-visible,.sz-header .sz-header__nav .sz-header__link.active,.sz-header .sz-header__nav .sz-header__link.is-active,.sz-header .sz-header__nav .sz-header__link[aria-current="page"],.sz-header .sz-header__nav .sz-nav-item.is-open>.sz-header__link,.sz-header .sz-header__nav .sz-header__store:hover,.sz-header .sz-header__nav .sz-header__store:focus-visible{background:transparent}
+    .sz-header .sz-header__nav :is(.sz-header__link,.sz-header__store)::after{content:"";position:absolute;bottom:1px;left:15%;right:15%;height:1px;opacity:0;background:linear-gradient(90deg,transparent,#a17b43,#efd3a1,#a17b43,transparent);background-size:200% 100%;transition:opacity .25s ease;pointer-events:none}
+    .sz-header .sz-header__nav :is(.sz-header__link,.sz-header__store):is(:hover,:focus-visible,.active,.is-active,[aria-current="page"])::after,.sz-header .sz-header__nav .sz-nav-item.is-open>.sz-header__link::after{opacity:1;animation:sz-gold-glint 3.2s ease-in-out infinite alternate;box-shadow:0 0 5px rgba(211,166,88,.4)}
+    @keyframes sz-gold-glint{from{background-position:0% 50%}to{background-position:100% 50%}}
+    @media(prefers-reduced-motion:reduce){.sz-header .sz-header__nav :is(.sz-header__link,.sz-header__store)::after{animation:none!important;transition:none!important}}
 </style>
   <div class="container sz-header__inner">
     <a class="sz-header__brand" href="/" aria-label="SovaZone — главная">
