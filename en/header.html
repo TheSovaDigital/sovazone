@@ -157,10 +157,18 @@
     /* Approved matte-black owl palette: graphite / silver / warm eyes.
        Match LUSAR's real AI gradient (#b9b8ff, #a5ddfa, #eac0e1).
        Inline to prevent cached page CSS from overriding shared menu fragments. */
-    .sz-header__brand{gap:8px}
+    .sz-header__brand{gap:16px}
+    .sz-header__brand-text{position:relative;padding-left:13px}
+    .sz-header__brand-text::before{
+      content:"";position:absolute;left:0;top:50%;
+      width:1px;height:22px;transform:translateY(-50%);
+      background:linear-gradient(180deg,transparent,#626268 22%,#626268 78%,transparent);
+      pointer-events:none;
+    }
     .sz-header__owl{
       display:block;width:29px;height:29px;flex:0 0 29px;
       object-fit:contain;
+      transform:scale(1.5);transform-origin:center;
     }
     .sz-valuation-ai-label{
       display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
@@ -191,13 +199,14 @@
       .sz-valuation-ai-text,.sz-valuation-ai-symbol{animation:none;background-position:50% 50%}
     }
     @media(max-width:760px){
-      .sz-header__brand{gap:7px}
+      .sz-header__brand{gap:14px}
+      .sz-header__brand-text{padding-left:11px}
       .sz-header__owl{width:27px;height:27px;flex-basis:27px}
     }
 </style>
   <div class="container sz-header__inner">
     <a class="sz-header__brand" href="/en/" aria-label="SovaZone — home">
-      <img class="sz-header__owl" src="/sovazone-header-owl.svg" width="29" height="29" alt="" aria-hidden="true" decoding="async">
+      <img class="sz-header__owl" src="/sovazone-header-owl.svg?v=board2-classic" width="29" height="29" alt="" aria-hidden="true" decoding="async">
       <span class="sz-header__brand-text">SovaZone</span>
     </a>
 
