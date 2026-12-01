@@ -10,13 +10,41 @@
     <atom:link href="https://sovazone.com/blog-feed.xml" rel="self" type="application/rss+xml" />
     <description>RSS-лента блога SovaZone: новости, статьи и публикации о digital identity, аккаунтах и социальных сетях.</description>
     <language>ru</language>
-    <lastBuildDate>Thu, 26 Nov 2026 07:13:49 GMT</lastBuildDate>
-    <pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate>
+    <lastBuildDate>Tue, 01 Dec 2026 06:49:54 GMT</lastBuildDate>
+    <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
     <image>
       <url>https://sovazone.com/logo.png</url>
       <title>SovaZone — блог</title>
       <link>https://sovazone.com/blog</link>
     </image>
+    <item>
+      <title>Одинаковый никнейм в Instagram и TikTok: когда единое имя выгодно</title>
+      <link>https://sovazone.com/post/cross-platform-username</link>
+      <guid isPermaLink="true">https://sovazone.com/post/cross-platform-username</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+      <dc:creator>SovaZone</dc:creator>
+      <category>Статьи</category>
+      <description><![CDATA[Стоит ли использовать один username в Instagram, TikTok и YouTube? Сравниваем единое имя и локальные варианты, даём чек-лист выбора.]]></description>
+      <content:encoded><![CDATA[<h1>Одинаковый никнейм в Instagram и TikTok: когда единое имя выгодно</h1>
+<p>Единый username упрощает поиск бренда на разных площадках, но не гарантирует рост охватов. Выбор зависит от того, как аудитория переходит между каналами и какие имена реально доступны.</p>
+<h2>Когда одинаковое имя помогает</h2>
+<p>Если клиент услышал название в ролике TikTok и хочет найти магазин в Instagram, совпадающий никнейм сокращает число догадок. Это особенно полезно для авторов, магазинов и сервисов, которые размещают ссылки на упаковке, визитках и в видео.</p>
+<p>Единое написание также упрощает подготовку рекламных материалов. Однако одинаковые имена не подтверждают принадлежность профилей одному владельцу: связывайте официальные страницы ссылками на сайте.</p>
+<h2>Когда допустимы разные username</h2>
+<p>Не стоит жертвовать читаемостью ради полного совпадения. Если основное имя занято, сравните короткий осмысленный модификатор с совершенно новым общим названием.</p>
+<p>Например, условный бренд Novera может использовать novera и noverastudio. Это иллюстрация, а не утверждение о доступности этих имён. Избегайте случайных цифр и сложных последовательностей символов.</p>
+<h2>Как выбрать между вариантами</h2>
+<p>Составьте таблицу кандидатов и проверьте каждый на основных и будущих площадках. Оцените произношение, вероятность ошибки при наборе, соответствие бренду и затраты на изменение действующих профилей.</p>
+<h3>Практический тест</h3>
+<p>Попросите нескольких людей услышать имя один раз и записать его. Затем предложите найти официальный профиль на другой платформе. Сравните количество ошибок и время поиска. Такой тест полезнее предположений о влиянии имени на алгоритмы.</p>
+<h2>Проверка перед запуском</h2>
+<p>Проверьте правила каждой платформы, потенциальные конфликты с товарными знаками и фактическую доступность. Не считайте заброшенный профиль свободным и не рассчитывайте на гарантированный перенос имени. Подробнее — в <a href="https://sovazone.com/post/username-available-vs-transferable">разборе доступных и передаваемых username</a>.</p>
+<p>Если бренд уже известен, оцените <a href="https://sovazone.com/post/username-rebrand-cost">затраты на ребрендинг</a>, прежде чем менять работающий никнейм. Не передавайте пароли и коды подтверждения третьим лицам.</p>
+<h2>Подбор единого имени</h2>
+<p>Сравните варианты в <a href="https://sovazone.com/usernames">каталоге SovaZone</a> или запросите <a href="https://sovazone.com/services/consultation">консультацию</a>. Уточняйте ограничения платформ и условия услуги: наличие варианта в каталоге не гарантирует его получение.</p>]]></content:encoded>
+      <enclosure url="https://sovazone.com/image/blog/cross-platform-username.webp" type="image/webp" length="0" />
+      <media:content url="https://sovazone.com/image/blog/cross-platform-username.webp" medium="image" />
+    </item>
     <item>
       <title>Смена никнейма Instagram и TikTok: как оценить стоимость ребрендинга</title>
       <link>https://sovazone.com/post/username-rebrand-cost</link>
