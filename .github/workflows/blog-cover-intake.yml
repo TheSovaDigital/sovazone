@@ -21,6 +21,8 @@ permissions:
   contents: write
 jobs:
   intake:
+    # A push deleting the temporary request must not restart intake.
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.head_commit == null || !contains(github.event.head_commit.removed, '.blog/publish-request.json') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
