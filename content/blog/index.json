@@ -3,11 +3,11 @@
     "title": "Одинаковый никнейм в Instagram и TikTok: когда единое имя выгодно",
     "slug": "cross-platform-username",
     "date": "2026-12-01",
-    "publishedOrder": 0,
     "description": "Стоит ли использовать один username в Instagram, TikTok и YouTube? Сравниваем единое имя и локальные варианты, даём чек-лист выбора.",
     "category": "Статьи",
     "author": "SovaZone",
-    "cover": "/image/blog/cross-platform-username.webp"
+    "cover": "/image/blog/cross-platform-username.webp",
+    "publishedOrder": 0
   },
   {
     "title": "Смена никнейма Instagram и TikTok: как оценить стоимость ребрендинга",
