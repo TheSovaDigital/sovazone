@@ -16,6 +16,8 @@ indexable=[];issues=defaultdict(list);titles=defaultdict(list);descs=defaultdict
 def name(p):return p.as_posix()
 def pageurl(p):
  x=name(p)
+ # Directory index files share the clean canonical URL of their flat alias.
+ if x.endswith("/index.html") and x!="en/index.html":x=x[:-11]+".html"
  return "https://sovazone.com/"+("" if x=="index.html" else "en/" if x=="en/index.html" else x[:-5])
 def attrs(node,key):return node.get(key,"").strip() if node else ""
 def localpath(url):
