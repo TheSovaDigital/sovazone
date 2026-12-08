@@ -1,0 +1,55 @@
+name: Verify published schema and preserved non-schema HTML
+on:
+  push:
+    branches: ['editorial/qa-schema-public-2026-12-08']
+    paths: ['.github/workflows/qa-schema-public.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          python3 - <<'PY'
+          import subprocess, re, json, time, concurrent.futures
+          from pathlib import Path
+          from urllib.request import Request,urlopen
+          BASE='https://sovazone.com'
+          OLD='1a4b2f1c8c3b4c521be3c69b284cf3467eff3334'
+          NEW='34afd39c6885ab1e81075f592e1c6cef4deb6b72'
+          block=re.compile(r'<script\b[^>]*\btype=["\x27]application/ld\+json["\x27][^>]*>([\s\S]*?)</script\s*>',re.I)
+          files=subprocess.check_output(['git','diff','--name-only',OLD,NEW],text=True).splitlines()
+          paths=[p for p in files if p.endswith('.html')]
+          assert len(paths)==54
+          for p in paths:
+              old=subprocess.check_output(['git','show',OLD+':'+p]).decode()
+              new=Path(p).read_bytes().decode()
+              assert block.sub('',old)==block.sub('',new),p
+          print('NON_SCHEMA_HTML_UNCHANGED',len(paths),flush=True)
+          def schema(text):return [json.loads(m[1]) for m in block.finditer(text)]
+          def verify(p):
+              url=BASE+('/' if p=='index.html' else '/en/' if p=='en/index.html' else '/'+p[:-5])
+              try:
+                  req=Request(url,headers={'User-Agent':'Mozilla/5.0 SovaZone Release QA','Cache-Control':'no-cache'})
+                  with urlopen(req,timeout=20) as r:
+                      assert r.status==200
+                      assert schema(r.read().decode())==schema(Path(p).read_bytes().decode()),'JSON-LD mismatch'
+                  return p,None
+              except Exception as e:return p,str(e)
+          pending=paths
+          for attempt in range(8):
+              with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+                  result=list(pool.map(verify,pending))
+              pending=[p for p,error in result if error]
+              for p,error in result:
+                  if not error:print('LIVE_SCHEMA_OK',p,flush=True)
+              if not pending:break
+              print('RETRY',[(p,e) for p,e in result if e],flush=True)
+              time.sleep(8)
+          assert not pending,pending
+          print('LIVE_SCHEMA_TOTAL',len(paths),flush=True)
+          PY
