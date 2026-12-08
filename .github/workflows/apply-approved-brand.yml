@@ -1,0 +1,85 @@
+name: Apply approved SovaZone brand profiles
+on:
+  push:
+    branches: ['editorial/approved-brand-profiles-2026-12-08']
+    paths: ['.github/workflows/apply-approved-brand.yml']
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          python3 -m pip install --quiet beautifulsoup4
+          python3 - <<'PY'
+          import runpy, json, copy
+          mod=runpy.run_path('scripts/check-structured-data.py')
+          BLOCK=mod['BLOCK']
+          ORG_ID=mod['ORG_ID']
+          profiles=[
+              'https://peerlist.io/company/sovazone',
+              'https://wellfound.com/company/sovazone',
+              'https://land-book.com/sovazone',
+              'https://techreviewer.co/companies/sovazone-digital-studio',
+              'https://www.sortlist.com/agency/sovazone',
+              'https://www.rightfirms.co/company/sovazone/',
+              'https://www.goodfirms.co/company/sovazone',
+              'https://clutch.co/profile/sovazone',
+              'https://themanifest.com/company/sovazone',
+              'https://www.crunchbase.com/organization/sovazone',
+              'https://www.f6s.com/company/sovadigital',
+              'https://www.producthunt.com/@sovazone/'
+          ]
+          descriptions=[
+              {'@value':'SovaZone — digital-студия, специализирующаяся на цифровой идентичности, премиальных никнеймах и онлайн-присутствии. Каталог готовых никнеймов, индивидуальные заказы для социальных платформ, оценка стоимости username, консультации по аккаунтам, безопасности и верификации. Помогаем личным брендам, компаниям, digital-проектам и стартапам формировать узнаваемую цифровую идентичность и готовиться к запуску.','@language':'ru'},
+              {'@value':'SovaZone is a digital studio specializing in digital identity, premium usernames and online presence. We offer curated usernames, custom username services across social platforms, username valuation, account support, security and verification consulting. We help creators, brands, businesses and startups establish a distinctive digital identity and prepare for new project launches.','@language':'en'}
+          ]
+          pages=mod['read_pages']()
+          mod['check'](pages)
+          org=mod['shared_entities'](pages)[ORG_ID]
+          prior=list(org['sameAs'])
+          assert len(profiles)==12 and len(set(profiles))==12
+          assert not set(prior)&set(profiles)
+          expected=prior+profiles
+          changed=0
+          for url,path,source,title,blocks in pages:
+              def replace(m):
+                  old=json.loads(m[2])
+                  new=copy.deepcopy(old)
+                  found=0
+                  for n in mod['iter_nodes'](new):
+                      if n.get('@id')==ORG_ID and 'Organization' in mod['types'](n):
+                          assert n['sameAs']==prior
+                          n['sameAs']=expected
+                          n['description']=descriptions
+                          found+=1
+                  if not found:return m[0]
+                  assert found==1
+                  return m[1]+'\n'+json.dumps(new,ensure_ascii=False,indent=2).replace('<',r'\u003c')+'\n'+m[3]
+              result=BLOCK.sub(replace,source)
+              if result==source:continue
+              assert BLOCK.sub('',result)==BLOCK.sub('',source),path
+              path.write_bytes(result.encode('utf-8'))
+              changed+=1
+          checked=mod['read_pages']()
+          mod['check'](checked)
+          count=0
+          for _,path,_,_,blocks in checked:
+              for n in mod['iter_nodes'](blocks):
+                  if n.get('@id')==ORG_ID and 'Organization' in mod['types'](n):
+                      assert n['sameAs']==expected and n['description']==descriptions,path
+                      count+=1
+          assert changed==count and changed>0
+          print('BRAND_PROFILES_VERIFIED',json.dumps({'pages':len(checked),'changed':changed,'old_links':len(prior),'new_links':len(profiles),'total_links':len(expected)},ensure_ascii=False))
+          PY
+          python3 scripts/site-seo-audit.py
+          node scripts/test-homepage-preview-schema.mjs
+          node scripts/test-static-blog-seo.mjs
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- '*.html'
+          git rm .github/workflows/apply-approved-brand.yml
+          git commit -m "seo: add 12 approved brand profiles and bilingual organization description"
+          git push origin HEAD:editorial/approved-brand-profiles-2026-12-08
