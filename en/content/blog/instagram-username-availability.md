@@ -33,3 +33,5 @@ An external username checker may help you shortlist candidates, but it cannot gu
 If the desired handle is taken, develop alternatives. If it appears absent but Instagram rejects it, read our [availability versus transferability guide](/en/post/username-available-vs-transferable). Check the current procedures in the [Instagram Help Center](https://help.instagram.com/).
 
 A [SovaZone consultation](/en/services/consultation) can help compare names for a blog or company. Verify every shortlisted handle on the relevant platform before you commit to a public launch.
+
+If the profile is not visible but Instagram rejects the handle, learn [why a username may remain unavailable](/en/post/instagram-username-unavailable). Use our [naming ideas](/en/post/instagram-username-ideas) to find alternatives.

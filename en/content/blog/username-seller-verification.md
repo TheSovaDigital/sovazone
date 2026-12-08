@@ -37,3 +37,5 @@ Compare length, readability, meaning, brand fit and available alternatives. An a
 The [SovaZone catalog](/en/usernames) illustrates different types of names, while a [consultation](/en/services/consultation) can help you assess a naming brief and alternatives. Confirm the scope and limitations before paying. No external service can override Instagram's rules.
 
 Protect your existing account. When a proposed action requires someone else's credentials or violates platform restrictions, choose an available alternative rather than risk your digital identity.
+
+To assess a particular name, see our [short username selection guide](/en/post/buy-short-instagram-username) and [comparison of listed options and individual naming requests](/en/post/instagram-username-purchase-risks).

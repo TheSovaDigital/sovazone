@@ -33,3 +33,5 @@ Check your email for notices about changed contact details or credentials. If th
 A complicated case may benefit from organizing prior recovery attempts, platform responses and the exact restriction notice. [SovaZone account assistance](/en/services/account-help) can help assess the case; no third party can guarantee that Meta will reverse a decision. Do not share your password or two-factor codes.
 
 Review the current procedures in the [Instagram Help Center](https://help.instagram.com/).
+
+If the suspension followed an account takeover, consult our [guide to recovery after an email change](/en/post/instagram-hacked-email-changed). If you can still log in and only reach has declined, start with [recommendation restriction diagnostics](/en/post/instagram-shadowban-check).

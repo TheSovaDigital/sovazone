@@ -33,3 +33,5 @@ A third-party shadowban checker cannot provide universal access to Instagram's i
 Read the stated reason and consult the [Instagram Help Center](https://help.instagram.com/). Correct genuine violations or request a review when an option is offered and the decision appears incorrect. Do not buy artificial engagement or attempt to bypass moderation.
 
 Our [shadowban overview](/en/post/tenevoy-ban-mif-ili-pravda) explains the broader concept. For a persistent issue, [SovaZone account assistance](/en/services/account-help) can help organize a diagnosis, without guaranteeing a particular reach outcome.
+
+If you have lost access entirely rather than experiencing a reach restriction, see our [account suspension appeal guide](/en/post/instagram-account-suspended-appeal).
