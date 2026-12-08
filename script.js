@@ -100,6 +100,22 @@
         window.gtag("event", name, params);
       } catch (_) { /* Analytics must never interfere with navigation. */ }
     }
+    window.addEventListener("sova:valuation-metrics", function (event) {
+      try {
+        var d=event.detail||{};
+        if (!["instagram","tiktok","telegram"].includes(d.platform) ||
+            !["ai","ai_failed","rule","server_cache","browser_cache","unknown"].includes(d.mode)) return;
+        initAnalytics();
+        var base="sz_val_"+d.platform+"_";
+        window.gtag("event",base+d.mode,{send_to:"G-EWEJZZM70H"});
+        if ((d.mode==="ai"||d.mode==="ai_failed")&&Array.isArray(d.usage)&&d.usage.length===3&&
+            d.usage.every(function(v){return Number.isSafeInteger(v)&&v>=0&&v<=10000000;})&&d.usage[1]<=d.usage[0]) {
+          ["input_tokens","cached_tokens","output_tokens"].forEach(function(k,i){
+            window.gtag("event",base+k,{value:d.usage[i],send_to:"G-EWEJZZM70H"});
+          });
+        }
+      } catch (_) { /* Analytics must not affect valuation. */ }
+    });
     function onLink(event) {
       if (!event.isTrusted || event.type === "auxclick" && event.button !== 1 ||
           event.type === "click" && event.button !== 0) return;

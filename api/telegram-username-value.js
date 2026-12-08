@@ -363,6 +363,13 @@ function applyRange(username,classification,lang,fx,surnameEvidence){
 export default async function handler(req,res){
   res.setHeader('Cache-Control','no-store');
   res.setHeader('X-Sova-Engine-Version',ENGINE_VERSION);
+  res.setHeader('Access-Control-Expose-Headers','X-Sova-Estimate-Metrics');
+  const metrics=(mode,usage)=>{
+    const valid=n=>Number.isSafeInteger(n)&&n>=0&&n<=10000000;
+    const input=usage?.input_tokens,cached=usage?.input_tokens_details?.cached_tokens,output=usage?.output_tokens;
+    const full=valid(input)&&valid(cached)&&valid(output)&&cached<=input;
+    res.setHeader('X-Sova-Estimate-Metrics',mode+(full?','+input+','+cached+','+output:''));
+  };
   const origin=String(req.headers.origin||'');
   if(origin==='https://sovazone.com'||origin==='https://www.sovazone.com'){res.setHeader('Access-Control-Allow-Origin',origin);res.setHeader('Vary','Origin');}
   res.setHeader('Access-Control-Allow-Methods','POST, OPTIONS');
@@ -381,11 +388,11 @@ export default async function handler(req,res){
 
   const fx=await tonUsdRate();
   const brand=brandResponse(username,lang,fx.rate);
-  if(brand)return res.status(200).json(brand);
+  if(brand){metrics('rule');return res.status(200).json(brand);}
 
   const cacheKey=`${ENGINE_VERSION}:${lang}:${username.toLowerCase()}:${fx.rate===null?'no-fx':Math.round(fx.rate*100)/100}`;
   const cached=valuationCache.get(cacheKey);
-  if(cached)return res.status(200).json(cached);
+  if(cached){metrics('server_cache');return res.status(200).json(cached);}
   if(rateLimited(req))return res.status(429).json({error:lang==='en'?'Too many estimates. Try again later.':'Слишком много оценок. Попробуйте позже.'});
   if(!process.env.OPENAI_API_KEY)return res.status(503).json({error:lang==='en'?'Valuation service is not connected yet.':'Сервис оценки ещё не подключён.'});
 
@@ -394,8 +401,10 @@ export default async function handler(req,res){
   const signals={length:username.length,hasUnderscore:username.includes('_'),allNumeric:/^\d+$/.test(username),lettersOnly:/^[a-z]+$/i.test(username),uniqueChars:new Set(username.toLowerCase()).size};
   const requestBody={model:process.env.VALUATION_MODEL||'gpt-5.6-luna',store:false,reasoning:{effort:'none'},temperature:0,instructions:MARKET_EVIDENCE+'\n'+languageRule,input:`Classify Telegram username @${username}. Deterministic signals: ${JSON.stringify(signals)}. Do not estimate price; only classify demand/quality.`,max_output_tokens:550,text:{verbosity:'low',format:{type:'json_schema',name:'telegram_username_classification_v2',strict:true,schema}}};
   try{
+    metrics('ai');
     const r=await fetch('https://api.openai.com/v1/responses',{method:'POST',headers:{Authorization:`Bearer ${process.env.OPENAI_API_KEY}`,'Content-Type':'application/json'},body:JSON.stringify(requestBody)});
     const data=await r.json();
+    metrics('ai',data?.usage);
     if(!r.ok){console.error('Telegram valuation OpenAI error',r.status,data&&data.error?data.error.message:data);return res.status(502).json({error:lang==='en'?'Valuation service is temporarily unavailable.':'Сервис оценки временно недоступен.'});}
     const txt=outputText(data);if(!txt)throw new Error('Empty model response');
     const classification=JSON.parse(txt);

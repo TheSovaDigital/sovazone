@@ -6,7 +6,7 @@ for (const file of ['script.js','en/script.js']) {
   const listeners={},calls=[];
   const location=new URL('https://sovazone.com/'+(file.startsWith('en/')?'en/':'')+'post/example');
   const document={addEventListener(n,f){listeners[n]=f;}};
-  const window={gtag(...a){calls.push(a)}};
+  const window={gtag(...a){calls.push(a)},addEventListener(n,f){listeners[n]=f;}};
   const start=src.indexOf('  function installInteractionAnalytics()');
   const end=src.indexOf('  function buildCounterpartPath',start);
   assert.ok(start>=0&&end>start);
@@ -30,5 +30,18 @@ for (const file of ['script.js','en/script.js']) {
   assert.deepEqual(calls.map(c=>c[1]),['sz_catalog_click','sz_username_detail_click','sz_service_click','sz_telegram_contact_click','sz_telegram_channel_click','sz_valuation_click','sz_sell_guide_click','sz_valuation_submit']);
   assert.ok(calls.every(c=>c[2].sz_source_section==='blog'&&c[2].sz_language===(file.startsWith('en/')?'en':'ru')));
   assert.ok(!JSON.stringify(calls).includes('private'));
+  const before=calls.length;
+  listeners['sova:valuation-metrics']({detail:{platform:'telegram',mode:'ai',usage:[1500,1000,300],username:'private',priceMin:100}});
+  assert.deepEqual(calls.slice(before).map(c=>c[1]),['sz_val_telegram_ai','sz_val_telegram_input_tokens','sz_val_telegram_cached_tokens','sz_val_telegram_output_tokens']);
+  assert.equal(calls[before+1][2].value,1500);
+  assert.equal(calls[before+2][2].value,1000);
+  assert.equal(calls[before+3][2].value,300);
+  assert.ok(!JSON.stringify(calls).includes('private'));
+  listeners['sova:valuation-metrics']({detail:{platform:'arbitrary',mode:'ai',usage:[1,0,1]}});
+  assert.equal(calls.length,before+4);
+  listeners['sova:valuation-metrics']({detail:{platform:'tiktok',mode:'browser_cache',usage:[1,0,1]}});
+  assert.equal(calls.at(-1)[1],'sz_val_tiktok_browser_cache');
+  assert.equal(calls.length,before+5);
+
 }
 console.log('SOVA_INTERACTION_ANALYTICS_PASS');

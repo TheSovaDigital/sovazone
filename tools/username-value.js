@@ -13,6 +13,22 @@
   var CACHE_VERSION=platform==='telegram'?'telegram-v1.4':'instagram-v4.0';
   var API_ENDPOINT=platform==='telegram'?'https://sovazone.vercel.app/api/telegram-username-value/':'https://sovazone.vercel.app/api/username-value/';
 
+  // Reuse the existing analytics installation; never transmit input or valuation prices.
+  function reportMetrics(response,ok,browserCache){
+    try{
+      if(!['instagram','tiktok','telegram'].includes(platform))return;
+      var raw=response&&response.headers.get('X-Sova-Estimate-Metrics')||'';
+      var parts=raw.split(','),mode=browserCache?'browser_cache':parts[0];
+      if(!['ai','rule','server_cache','browser_cache'].includes(mode))mode='unknown';
+      if(!ok&&mode!=='ai')return;
+      var usage=null;
+      if(mode==='ai'&&parts.length===4&&parts.slice(1).every(function(v){return /^\d{1,8}$/.test(v);})){
+        var n=parts.slice(1).map(Number);
+        if(n.every(function(v){return v<=10000000;})&&n[1]<=n[0])usage=n;
+      }
+      window.dispatchEvent(new CustomEvent('sova:valuation-metrics',{detail:{platform:platform,mode:ok?mode:'ai_failed',usage:usage}}));
+    }catch(_){}
+  }
   function t(ru,en){return lang==='en'?en:ru;}
   function cleanUsername(v){
     v=String(v||'').trim();
@@ -78,14 +94,14 @@
     if(!/[a-zA-Z0-9]/.test(username)){showError(t('Никнейм не может состоять только из точек или подчёркиваний.','A username cannot consist only of dots or underscores.'));return;}
     if(platform==='telegram'&&username.length<4){showError(t('Коллекционный никнейм Telegram должен содержать минимум 4 символа.','A Telegram collectible username must contain at least 4 characters.'));return;}
     if(platform==='telegram'&&(username.charAt(0)==='_'||username.charAt(username.length-1)==='_')){showError(t('Никнейм Telegram не может начинаться или заканчиваться символом _.','A Telegram username cannot start or end with _.'));return;}
-    var cached=readCache(username);if(cached){render(cached);return;}
+    var cached=readCache(username);if(cached){render(cached);reportMetrics(null,true,true);return;}
     var now=Date.now();if(now-lastRun<1800){showError(t('Подождите пару секунд перед новой оценкой.','Wait a couple of seconds before another estimate.'));return;}
     lastRun=now;setLoading(true);result.classList.remove('is-visible');
     try{
       var res=await fetch(API_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:username,platform:platform,lang:lang,website:''})});
       var data=await res.json().catch(function(){return {};});
-      if(!res.ok)throw new Error(data.error||t('Не удалось выполнить оценку.','Could not complete the estimate.'));
-      writeCache(username,data);render(data);
+      if(!res.ok){reportMetrics(res,false,false);throw new Error(data.error||t('Не удалось выполнить оценку.','Could not complete the estimate.'));}
+      writeCache(username,data);render(data);if(data&&data.username&&data.specialCase!=='invalid_username'&&('priceMin' in data||'priceMinTon' in data))reportMetrics(res,true,false);
     }catch(err){showError(err&&err.message?err.message:t('Ошибка. Попробуйте ещё раз.','Error. Please try again.'));}
     finally{setLoading(false);}
   });

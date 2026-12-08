@@ -17,7 +17,7 @@
   <meta name="msapplication-config" content="/browserconfig.xml">
   <link rel="stylesheet" href="/admin.css?v=4">
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <script defer src="/admin.js?v=5"></script>
+  <script defer src="/admin.js?v=6"></script>
 </head>
 <body>
 <svg class="svg-assets" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -51,6 +51,7 @@
       <a href="#overview" class="nav-link is-active" data-section="overview"><svg><use href="#i-grid"></use></svg>Дашборд</a>
       <a href="#audience" class="nav-link" data-section="audience"><svg><use href="#i-users"></use></svg>Аудитория</a>
       <a href="#valuations" class="nav-link" data-section="valuations"><svg><use href="#i-layers"></use></svg>Оценки и платформы</a>
+      <a href="#valuation-sources" class="nav-link" data-section="valuation-sources"><svg><use href="#i-chart"></use></svg>Сайт и Telegram</a>
       <a href="#sources" class="nav-link" data-section="sources"><svg><use href="#i-chart"></use></svg>Источники</a>
       <a href="#events" class="nav-link" data-section="events"><svg><use href="#i-inbox"></use></svg>Лента событий</a>
       <a href="#security" class="nav-link" data-section="security"><svg><use href="#i-shield"></use></svg>Доступ и данные</a>
@@ -126,6 +127,13 @@
           <article class="kpi-card kpi-secondary"><div class="kpi-top"><div class="kpi-title"><span class="kpi-icon"><svg><use href="#i-donut"></use></svg></span><span class="kpi-name" title="Пользователи с оценками">Оценщики</span></div><span class="kpi-indicator">УНИКАЛЬНЫЕ</span></div><strong class="kpi-value" id="unique-evaluators">—</strong><span class="kpi-foot">За выбранный период</span></article>
         </section>
 
+        <section class="panel" id="valuation-sources" aria-labelledby="valuation-sources-heading">
+          <div class="panel-head"><div><span class="panel-eyebrow">VALUATION SOURCE MIX</span><h2 id="valuation-sources-heading">Сайт и Telegram</h2><p>Успешные оценки и технические метрики за выбранный период. Основные карточки выше относятся только к Telegram.</p></div></div>
+          <div class="insight-list" id="valuation-source-metrics" aria-live="polite"></div>
+          <p class="panel-caption" id="valuation-source-note">Ожидание данных.</p>
+          <p class="panel-caption">Сайт: наблюдаемые события GA4, включая повторный показ из браузерного кэша. Блокировщики аналитики и незавершённые запросы могут уменьшать охват. Telegram: подтверждённые успешные ответы API, UTC. Периоды GA4 определяются часовым поясом ресурса. Реальные денежные списания — в <a href="https://platform.openai.com/usage" target="_blank" rel="noopener noreferrer">OpenAI Usage</a>.</p>
+          <details><summary>Динамика оценок по дням</summary><div class="insight-list" id="valuation-source-days"></div></details>
+        </section>
         <div class="main-grid">
           <section class="panel panel-chart" id="audience">
             <div class="panel-head"><div><span class="panel-eyebrow">ENGAGEMENT OVERVIEW</span><h2>Динамика активности</h2><p>Фактические события по дням, время UTC</p></div>
