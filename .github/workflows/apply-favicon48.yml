@@ -1,0 +1,52 @@
+name: Apply approved existing 48px favicon
+on:
+  push:
+    branches: ['editorial/approved-favicon48-2026-12-08']
+    paths: ['.github/workflows/apply-favicon48.yml']
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          python3 -m pip install --quiet beautifulsoup4
+          python3 - <<'PY'
+          import re,struct,xml.etree.ElementTree as ET
+          from pathlib import Path
+          from urllib.parse import urlsplit
+          from bs4 import BeautifulSoup
+          ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}
+          urls={e.text for f in ['sitemap-pages.xml','sitemap-articles.xml','sitemap-blog.xml','sitemap-usernames.xml','en/sitemap.xml'] for e in ET.parse(f).findall('s:url/s:loc',ns)}
+          pages={Path('index.html' if urlsplit(u).path=='/' else 'en/index.html' if urlsplit(u).path=='/en/' else urlsplit(u).path.lstrip('/')+'.html') for u in urls}
+          pages.update([Path('post.html'),Path('en/post.html')])
+          img=Path('favicon-48x48.png').read_bytes()
+          assert img[:8]==b'\x89PNG\r\n\x1a\n' and struct.unpack('>II',img[16:24])==(48,48)
+          tag='<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">'
+          changed=0
+          for p in sorted(pages):
+              src=p.read_bytes().decode('utf8')
+              doc=BeautifulSoup(src,'html.parser')
+              existing=[x for x in doc.find_all('link',rel='icon') if x.get('sizes')=='48x48']
+              if existing:
+                  assert any(x.get('href','').split('?')[0]=='/favicon-48x48.png' for x in existing),p
+                  continue
+              m=re.search(r'</head\s*>',src,re.I)
+              assert m,p
+              new=src[:m.start()]+tag+src[m.start():]
+              assert new.replace(tag,'',1)==src
+              p.write_bytes(new.encode('utf8'))
+              changed+=1
+          print('FAVICON_48_CHECKED',len(pages),'CHANGED',changed)
+          PY
+          python3 scripts/site-seo-audit.py
+          node scripts/test-homepage-preview-schema.mjs
+          node scripts/test-static-blog-seo.mjs
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- '*.html'
+          git rm .github/workflows/apply-favicon48.yml
+          git commit -m "seo: declare existing 48px favicon on public pages and blog templates"
+          git push origin HEAD:editorial/approved-favicon48-2026-12-08
