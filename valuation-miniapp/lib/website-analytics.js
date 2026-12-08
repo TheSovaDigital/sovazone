@@ -28,7 +28,7 @@ export function summarizeWebsiteReport(report,now=new Date()){
   const days=Array.from({length:30},(_,i)=>previousDay(today,29-i));
   const periods=Object.fromEntries([7,14,30].map(n=>[n,empty()]));
   const byDay=new Map(days.map(day=>[day,empty()]));
-  let invalid=0;
+  let invalid=0,firstObservedDay=null;
   for(const row of report.rows||[]){
     const raw=row.dimensionValues?.[0]?.value||'',name=row.dimensionValues?.[1]?.value||'';
     if(!/^\d{8}$/.test(raw)||!NAMES.includes(name)){invalid++;continue;}
@@ -37,11 +37,12 @@ export function summarizeWebsiteReport(report,now=new Date()){
     const field=name.slice(('sz_val_'+platform+'_').length);
     const count=Number(row.metricValues?.[0]?.value),value=Number(row.metricValues?.[1]?.value);
     if(day<first||day>today||!byDay.has(day)||!Number.isSafeInteger(count)||count<0||!Number.isFinite(value)||value<0){invalid++;continue;}
+    if(count>0&&(!firstObservedDay||day<firstObservedDay))firstObservedDay=day;
     apply(byDay.get(day),platform,field,count,value);
     for(const length of [7,14,30])if(day>=previousDay(today,length-1))apply(periods[length],platform,field,count,value);
   }
   const partial=Boolean(report.metadata?.subjectToThresholding||report.metadata?.dataLossFromOtherRow||invalid||Number(report.rowCount||0)>(report.rows||[]).length);
-  return {status:'ok',timeZone,asOf:now.toISOString(),partial,periods,series30:days.map(day=>({day,...byDay.get(day)}))};
+  return {status:firstObservedDay?'ok':'awaiting_events',timeZone,asOf:now.toISOString(),partial,firstObservedDay,periods,series30:days.map(day=>({day,...byDay.get(day),observed:Boolean(firstObservedDay&&day>=firstObservedDay)}))};
 }
 let memo=null;
 export async function readWebsiteStats({credential=process.env.VALUATION_GA4_READER_JSON,fetcher=fetch,now=new Date()}={}){
