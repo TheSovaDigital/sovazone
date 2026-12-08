@@ -1,0 +1,26 @@
+name: Verify publicly deployed analytics scripts
+on:
+  push:
+    branches: ['editorial/analytics-live-check-2026-12-08']
+    paths: ['.github/workflows/analytics-live-check.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify both public scripts and execute isolated event tests
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/sz-live/en
+          for path in script.js en/script.js; do
+            curl -fsSL --retry 2 --max-time 25 -H 'Cache-Control: no-cache' "https://sovazone.com/$path" -o "/tmp/sz-live/$path"
+            cmp "$path" "/tmp/sz-live/$path"
+            echo "LIVE_MATCH $path"
+          done
+          testscript="$PWD/scripts/test-interaction-analytics.mjs"
+          cd /tmp/sz-live
+          node "$testscript"
+          echo "All eight event handlers on both live scripts passed isolated tests; no events sent to GA4."
