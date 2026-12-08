@@ -1,0 +1,54 @@
+name: Verify published approved founder links
+on:
+  push:
+    branches: ['editorial/qa-founder-links-2026-12-08']
+    paths: ['.github/workflows/qa-founder-links.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          python3 - <<'PY'
+          import subprocess,re,json,time,concurrent.futures
+          from pathlib import Path
+          from urllib.request import Request,urlopen
+          BASE='https://sovazone.com'
+          OLD='9beb11d1e253a22d054f15b3dff4d03947db634b'
+          NEW='32454365fa4509b712bf73d26c3554e6a46312d6'
+          block=re.compile(r'<script\b[^>]*\btype=["\x27]application/ld\+json["\x27][^>]*>([\s\S]*?)</script\s*>',re.I)
+          paths=subprocess.check_output(['git','diff','--name-only',OLD,NEW],text=True).splitlines()
+          assert len(paths)==52 and all(p.endswith('.html') for p in paths)
+          def schema(text):return [json.loads(m[1]) for m in block.finditer(text)]
+          for p in paths:
+              old=subprocess.check_output(['git','show',OLD+':'+p]).decode()
+              new=Path(p).read_bytes().decode()
+              assert block.sub('',old)==block.sub('',new),p
+          print('NON_SCHEMA_HTML_UNCHANGED',len(paths),flush=True)
+          def verify(p):
+              url=BASE+('/' if p=='index.html' else '/en/' if p=='en/index.html' else '/'+p[:-5])
+              try:
+                  req=Request(url,headers={'User-Agent':'Mozilla/5.0 SovaZone Release QA','Cache-Control':'no-cache'})
+                  with urlopen(req,timeout=20) as r:
+                      assert r.status==200
+                      assert schema(r.read().decode())==schema(Path(p).read_bytes().decode()),'JSON-LD mismatch'
+                  return p,None
+              except Exception as e:return p,str(e)
+          pending=paths
+          for attempt in range(8):
+              with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+                  result=list(pool.map(verify,pending))
+              pending=[p for p,error in result if error]
+              for p,error in result:
+                  if not error:print('LIVE_FOUNDER_OK',p,flush=True)
+              if not pending:break
+              print('RETRY_COUNT',len(pending),flush=True)
+              time.sleep(8)
+          assert not pending,pending
+          print('LIVE_FOUNDER_TOTAL',len(paths),flush=True)
+          PY
