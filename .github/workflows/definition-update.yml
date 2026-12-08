@@ -1,0 +1,26 @@
+name: Validate username definition SEO update
+on:
+  push:
+    branches: ['editorial/seo-definition-2026-12-08']
+    paths: ['.github/workflows/definition-update.yml']
+permissions:
+  contents: write
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          python3 -m pip install --quiet beautifulsoup4
+          node scripts/prerender-blog.mjs
+          node scripts/generate-feeds.mjs
+          node scripts/test-static-blog-seo.mjs
+          node scripts/test-homepage-preview-schema.mjs
+          python3 scripts/site-seo-audit.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add post/what-is-username-nickname.html en/post/what-is-username-nickname.html feed.xml rss.xml blog-feed.xml articles-feed.xml en/feed.xml en/rss.xml en/blog-feed.xml en/articles-feed.xml
+          git rm .github/workflows/definition-update.yml
+          git commit -m "seo: rebuild definition article with unchanged URL and publication date"
+          git push origin HEAD:editorial/seo-definition-2026-12-08
