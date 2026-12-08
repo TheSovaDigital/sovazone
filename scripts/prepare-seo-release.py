@@ -70,7 +70,7 @@ descs={
  "en/articles/how-to-choose-instagram-username.html":"How to choose an Instagram username: length, readability, meaning, mistakes to avoid, and what to do if your preferred handle is taken.",
  "en/articles/instagram-account-security.html":"Protect your Instagram and social accounts with secure email, strong passwords, 2FA, backup codes, and phishing awareness.",
  "en/articles/meta-subscription-eligibility.html":"How Meta's subscription eligibility works, what to check in your account, and why an option may not appear.",
- "services/consultation.html":"Консультации SovaZone по никнеймам, доступу к аккаунтам и сложным ситуациям в соцсетях. Помощь в выборе решения.",
+ "services/consultation.html":"Консультации по цифровой идентичности, никнеймам, социальным сетям, безопасности аккаунтов, запуску проектов и стартапов.",
  "services/recovery-after-hack.html":"Помощь после взлома Instagram, Facebook, TikTok и других соцсетей: восстановление доступа и усиление защиты аккаунта.",
  "tools/username-value.html":"Оценка стоимости никнейма Instagram, TikTok или Telegram с SovaZone Valuation AI: длина, редкость, смысл, спрос и паттерны."
 }
