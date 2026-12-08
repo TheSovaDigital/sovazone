@@ -637,6 +637,13 @@ function applyPlatform(parsed,username,platform,lang){
 export default async function handler(req,res){
   res.setHeader('Cache-Control','no-store');
   res.setHeader('X-Sova-Engine-Version',ENGINE_VERSION);
+  res.setHeader('Access-Control-Expose-Headers','X-Sova-Estimate-Metrics');
+  const metrics=(mode,usage)=>{
+    const valid=n=>Number.isSafeInteger(n)&&n>=0&&n<=10000000;
+    const input=usage?.input_tokens,cached=usage?.input_tokens_details?.cached_tokens,output=usage?.output_tokens;
+    const full=valid(input)&&valid(cached)&&valid(output)&&cached<=input;
+    res.setHeader('X-Sova-Estimate-Metrics',mode+(full?','+input+','+cached+','+output:''));
+  };
   const origin=String(req.headers.origin||'');
   if(origin==='https://sovazone.com'||origin==='https://www.sovazone.com'){
     res.setHeader('Access-Control-Allow-Origin',origin);res.setHeader('Vary','Origin');
@@ -655,13 +662,13 @@ export default async function handler(req,res){
   if(!/[A-Za-z0-9]/.test(username))return res.status(400).json({error:lang==='en'?'A username cannot consist only of dots or underscores.':'Никнейм не может состоять только из точек или подчёркиваний.'});
 
   const brand=specialBrandResponse(username,platform,lang);
-  if(brand)return res.status(200).json(brand);
+  if(brand){metrics('rule');return res.status(200).json(brand);}
   const structural=structuralResult(username,platform,lang);
-  if(structural)return res.status(200).json(structural);
+  if(structural){metrics('rule');return res.status(200).json(structural);}
 
   const cacheKey=`${ENGINE_VERSION}:${platform}:${lang}:${username.toLowerCase()}`;
   const cached=valuationCache.get(cacheKey);
-  if(cached)return res.status(200).json(cached);
+  if(cached){metrics('server_cache');return res.status(200).json(cached);}
   if(rateLimited(req))return res.status(429).json({error:lang==='en'?'Too many estimates. Try again later.':'Слишком много оценок. Попробуйте позже.'});
   if(!process.env.OPENAI_API_KEY)return res.status(503).json({error:lang==='en'?'Valuation service is not connected yet.':'Сервис оценки ещё не подключён.'});
 
@@ -672,8 +679,10 @@ export default async function handler(req,res){
   const requestBody={model:process.env.VALUATION_MODEL||'gpt-5.6-luna',store:false,reasoning:{effort:'none'},temperature:0,instructions:CALIBRATION+'\n'+languageRules(lang),input:`Evaluate @${username}. First estimate its Instagram-equivalent value; backend handles TikTok scaling. Deterministic format signals: ${JSON.stringify(signals)}. Do not use any exact example as a lookup answer.`,max_output_tokens:700,text:{verbosity:'low',format:{type:'json_schema',name:'username_valuation_v40',strict:true,schema}}};
 
   try{
+    metrics('ai');
     const r=await fetch('https://api.openai.com/v1/responses',{method:'POST',headers:{'Authorization':`Bearer ${process.env.OPENAI_API_KEY}`,'Content-Type':'application/json'},body:JSON.stringify(requestBody)});
     const data=await r.json();
+    metrics('ai',data?.usage);
     if(!r.ok){console.error('OpenAI valuation error',r.status,data&&data.error?data.error.message:data);return res.status(502).json({error:lang==='en'?'Valuation service is temporarily unavailable.':'Сервис оценки временно недоступен.'});}
     const txt=outputText(data);
     if(!txt)throw new Error('Empty model response');
