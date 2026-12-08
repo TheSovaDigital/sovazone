@@ -1,0 +1,110 @@
+name: Read-only RU EN structured data audit
+on:
+  push:
+    branches: ['editorial/schema-readonly-audit-2026-12-08']
+    paths: ['.github/workflows/schema-readonly-audit.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit all sitemap pages and JSON-LD graphs
+        run: |
+          python3 - <<'PY'
+          import json, re, collections, xml.etree.ElementTree as ET
+          from pathlib import Path
+          from html.parser import HTMLParser
+          from urllib.parse import urlsplit
+          BASE='https://sovazone.com'
+          ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}
+          urls=set()
+          for f in ['sitemap-pages.xml','sitemap-articles.xml','sitemap-blog.xml','sitemap-usernames.xml','en/sitemap.xml']:
+              urls.update(x.text for x in ET.parse(f).findall('s:url/s:loc',ns))
+          class Parse(HTMLParser):
+              def __init__(self):
+                  super().__init__(); self.ld=[]; self.inld=False; self.buf=''; self.title=''; self.intitle=False; self.desc=''; self.canon=''; self.lang=''
+              def handle_starttag(self,tag,attrs):
+                  a=dict(attrs)
+                  if tag=='script' and a.get('type')=='application/ld+json': self.inld=True; self.buf=''
+                  if tag=='title': self.intitle=True
+                  if tag=='html': self.lang=a.get('lang','')
+                  if tag=='meta' and a.get('name')=='description': self.desc=a.get('content','')
+                  if tag=='link' and 'canonical' in a.get('rel','').split(): self.canon=a.get('href','')
+              def handle_endtag(self,tag):
+                  if tag=='script' and self.inld: self.ld.append(self.buf); self.inld=False
+                  if tag=='title': self.intitle=False
+              def handle_data(self,d):
+                  if self.inld: self.buf+=d
+                  if self.intitle: self.title+=d
+          issues=collections.defaultdict(list); counts=collections.Counter(); types=collections.Counter(); website=collections.defaultdict(set); globalids=collections.defaultdict(set)
+          def issue(key,path,value): issues[key].append((path,value))
+          def nodes(x):
+              if isinstance(x,dict):
+                  if '@type' in x: yield x
+                  for v in x.values(): yield from nodes(v)
+              elif isinstance(x,list):
+                  for v in x: yield from nodes(v)
+          def norm(u): return str(u).rstrip('/')
+          def islocal(u): return isinstance(u,str) and u.startswith(BASE+'/')
+          def langof(u): return 'en' if urlsplit(u).path.startswith('/en/') or urlsplit(u).path=='/en' else 'ru'
+          def pathof(u):
+              p=urlsplit(u).path
+              return p.lstrip('/')+'.html' if p not in ('/','/en/') else ('index.html' if p=='/' else 'en/index.html')
+          for u in sorted(urls):
+              path=pathof(u)
+              if not Path(path).exists():
+                  issue('missing_file',path,u); continue
+              p=Parse(); p.feed(Path(path).read_text(encoding='utf-8'))
+              lang=langof(u); counts[lang]+=1
+              if not p.ld: issue('missing_jsonld',path,'no JSON-LD'); continue
+              counts['with_jsonld']+=1
+              allnodes=[]
+              for block in p.ld:
+                  try: allnodes.extend(nodes(json.loads(block)))
+                  except Exception as e: issue('invalid_json',path,str(e))
+              seen=collections.defaultdict(list)
+              for n in allnodes:
+                  t=n.get('@type'); ts=t if isinstance(t,list) else [t]
+                  types.update(ts)
+                  for typ in ts:
+                      if typ in ('Organization','WebSite') and n.get('@id'):
+                          globalids[(typ,n['@id'])].add(json.dumps(n,sort_keys=True,ensure_ascii=False))
+                      if typ=='WebSite': website[n.get('@id','')].add(str(n.get('inLanguage')))
+                      if typ in ('WebPage','CollectionPage','AboutPage','ContactPage','FAQPage','ItemPage','Blog','BlogPosting','Article','TechArticle','ProfilePage','Product','Service','SoftwareApplication','WebApplication'):
+                          loc=n.get('url')
+                          if loc and islocal(loc) and norm(loc)!=norm(u): issue('entity_url_mismatch',path,[typ,loc,u])
+                          ident=n.get('@id')
+                          if islocal(ident) and norm(ident.split('#')[0])!=norm(u): issue('entity_id_mismatch',path,[typ,ident])
+                          lng=n.get('inLanguage')
+                          if lng and isinstance(lng,str) and lng.split('-')[0].lower()!=lang: issue('entity_language_mismatch',path,[typ,lng,lang])
+                          if typ in ('BlogPosting','Article','TechArticle'):
+                              main=n.get('mainEntityOfPage')
+                              if isinstance(main,dict): main=main.get('@id') or main.get('url')
+                              if main and islocal(main) and norm(main.split('#')[0])!=norm(u): issue('article_main_entity_mismatch',path,main)
+                          if typ in ('WebPage','CollectionPage','AboutPage','ContactPage','FAQPage','ItemPage') and n.get('name') and n.get('name')!=p.title: issue('page_name_differs_from_title',path,[n['name'],p.title])
+                      if typ=='BreadcrumbList':
+                          items=n.get('itemListElement',[])
+                          for item in items:
+                              v=item.get('item')
+                              if isinstance(v,dict): v=v.get('@id') or v.get('url')
+                              if islocal(v) and langof(v)!=lang: issue('breadcrumb_wrong_locale',path,[item.get('position'),v])
+                          if items:
+                              v=items[-1].get('item')
+                              if isinstance(v,dict): v=v.get('@id') or v.get('url')
+                              if v and islocal(v) and norm(v)!=norm(u): issue('breadcrumb_last_mismatch',path,v)
+                          if [x.get('position') for x in items]!=list(range(1,len(items)+1)): issue('breadcrumb_positions',path,items)
+                  if n.get('@id'): seen[n['@id']].append(t)
+              for id_,t in seen.items():
+                  if len(t)>1: issue('duplicate_typed_id',path,[id_,t])
+          print('SCHEMA_COUNTS',json.dumps(dict(counts),ensure_ascii=False))
+          print('SCHEMA_TYPES',json.dumps(dict(types),ensure_ascii=False))
+          print('WEBSITE_LANGUAGES',json.dumps({k:sorted(v) for k,v in website.items()},ensure_ascii=False))
+          print('GLOBAL_ENTITY_VARIANTS',json.dumps([[list(k),len(v)] for k,v in globalids.items()],ensure_ascii=False))
+          for k,v in sorted(issues.items()):
+              print('ISSUE_SUMMARY',k,len(v),'pages',len(set(x[0] for x in v)))
+              bypage=collections.defaultdict(list)
+              for p,d in v: bypage[p].append(d)
+              for p,d in bypage.items(): print('ISSUE',k,p,json.dumps(d,ensure_ascii=False))
+          PY
