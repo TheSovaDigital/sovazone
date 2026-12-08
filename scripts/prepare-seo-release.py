@@ -37,7 +37,7 @@ def is_public(path):
  if path.name in ("header.html","footer.html","404.html","post.html"):return False
  # Resolve relative route before excluding prerendered blog pages.
  rel=path.relative_to(ROOT).as_posix() if path.is_absolute() else path.as_posix()
- if rel.startswith(("post/","en/post/")):return False
+ if rel.startswith(("post/","en/post/",".blog/")):return False
  if "admin" in path.parts or path.name.startswith(("google","pinterest","yandex_","zen_")):return False
  raw=path.read_text(encoding="utf-8",errors="replace")
  if re.search(r'<meta\s+name=["\x27]robots["\x27][^>]*noindex',raw,re.I):return False

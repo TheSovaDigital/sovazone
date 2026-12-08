@@ -10,5 +10,6 @@
     "instagram-shadowban-check",
     "instagram-username-change",
     "username-seller-verification"
-  ]
+  ],
+  "retry": 1
 }

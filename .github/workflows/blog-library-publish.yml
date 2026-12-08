@@ -98,7 +98,7 @@ jobs:
           while IFS= read -r slug; do
             git add "image/blog/${slug}.webp" "content/blog/${slug}.md" "en/content/blog/${slug}.md" "post/${slug}.html" "en/post/${slug}.html"
           done < /tmp/sovazone-publish-slugs
-          git add content/blog/index.json en/content/blog/index.json sitemap-blog.xml en/sitemap.xml feed.xml rss.xml blog-feed.xml articles-feed.xml en/feed.xml en/rss.xml en/blog-feed.xml en/articles-feed.xml
+          git add content/blog/index.json en/content/blog/index.json sitemap-pages.xml sitemap-blog.xml sitemap-articles.xml en/sitemap.xml feed.xml rss.xml blog-feed.xml articles-feed.xml en/feed.xml en/rss.xml en/blog-feed.xml en/articles-feed.xml
           git rm .blog/library-publish-request.json
           git diff --cached --stat
           git commit -m "blog: publish validated planned bilingual articles with library covers"
