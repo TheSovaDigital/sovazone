@@ -37,6 +37,8 @@ jobs:
           shared=mod['shared_entities'](mod['read_pages']())
           css="""
           <style>
+          .research-page .page-content{overflow-x:clip}
+          .research-page .page-content::after{right:0;max-width:100%}
           .research-page .doc-wrap{max-width:1120px}
           .research-page .doc-hero{padding-top:32px}
           .research-page .doc-hero h1{max-width:980px}
