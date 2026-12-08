@@ -1,0 +1,62 @@
+name: Read-only GEO crawler and catalog audit
+on:
+  push:
+    branches: ['editorial/qa-geo-claude-2026-12-08']
+    paths: ['.github/workflows/qa-geo-claude.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 -m pip install --quiet beautifulsoup4
+          python3 - <<'PY'
+          from urllib.request import Request,urlopen
+          from urllib.robotparser import RobotFileParser
+          from urllib.error import HTTPError
+          from concurrent.futures import ThreadPoolExecutor
+          from bs4 import BeautifulSoup
+          from pathlib import Path
+          import json,re,statistics
+          base='https://sovazone.com'
+          paths=['/','/en/','/usernames','/en/usernames','/en/about','/en/tools/instagram-username-value','/tools/telegram-username-value','/en/post/buy-short-instagram-username','/post/what-is-username-nickname','/robots.txt','/sitemap.xml']
+          agents=['Mozilla/5.0','Claude-SearchBot','Claude-User','ClaudeBot']
+          with urlopen(base+'/robots.txt',timeout=15) as r:
+              robots=r.read().decode()
+          rp=RobotFileParser()
+          rp.parse(robots.splitlines())
+          def get(task):
+              agent,path=task
+              try:
+                  with urlopen(Request(base+path,headers={'User-Agent':agent,'Accept':'text/html,application/xml,text/plain,*/*'}),timeout=20) as r:
+                      b=r.read()
+                      ct=r.headers.get('Content-Type','')
+                      hdr=r.headers.get('X-Robots-Tag','')
+                      soup=BeautifulSoup(b,'html.parser') if 'html' in ct else None
+                      return {'ua':agent,'path':path,'http':r.status,'final':r.geturl(),'allow_robots':rp.can_fetch(agent,base+path),'xrobots':hdr,'type':ct,'h1':soup.h1.get_text(' ',strip=True) if soup and soup.h1 else None,'meta_robots':soup.find('meta',attrs={'name':'robots'}).get('content','') if soup and soup.find('meta',attrs={'name':'robots'}) else None,'bytes':len(b)}
+              except Exception as e:
+                  return {'ua':agent,'path':path,'error':str(e),'http':getattr(e,'code',None)}
+          with ThreadPoolExecutor(max_workers=4) as ex:
+              rows=list(ex.map(get,[(a,p) for a in agents for p in paths]))
+          for r in rows:print('GEO_HTTP',json.dumps(r,ensure_ascii=False))
+          print('GEO_SUMMARY',json.dumps({'total':len(rows),'http200':sum(r.get('http')==200 for r in rows),'allowed':sum(r.get('allow_robots',False) for r in rows),'h1_html':sum(bool(r.get('h1')) for r in rows)},ensure_ascii=False))
+          def extract(b):
+              soup=BeautifulSoup(b,'html.parser')
+              result=[]
+              for c in soup.select('article.username-card'):
+                  name=c.select_one('.username-name').get_text(strip=True)
+                  price=int(re.search(r'\d+',c.select_one('.username-price').get_text(strip=True)).group())
+                  sold=bool(re.search(r'Продан|Sold',c.get_text(' ',strip=True),re.I))
+                  result.append((name.lower(),price,sold))
+              return sorted(result)
+          for p in ['/usernames','/en/usernames']:
+              with urlopen(Request(base+p,headers={'User-Agent':'Mozilla/5.0'}),timeout=20) as r:
+                  live=extract(r.read())
+              repo=extract(Path(p.lstrip('/')+'.html').read_bytes())
+              assert live==repo,p
+              prices=[v for n,v,sold in live if not sold]
+              print('CATALOG_LIVE',p,json.dumps({'rows':len(live),'not_sold':len(prices),'median':statistics.median(prices),'min':min(prices),'max':max(prices),'mean':round(statistics.mean(prices),2)},ensure_ascii=False))
+          PY
