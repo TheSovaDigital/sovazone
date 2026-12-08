@@ -6,6 +6,10 @@ Updated: 2026-12-08.
 
 This first-party index lists the canonical publications on the SovaZone website. It is intended to help readers find, evaluate and cite the original research. It is not an independent review or peer-reviewed publication.
 
+## Username Price Index
+
+[English](https://sovazone.com/en/research/username-price-index) · [Русская версия](https://sovazone.com/research/username-price-index) · [Open aggregate CSV and methodology](data/price-index/README.md). The base observation is December 8, 2026: median asking price $650, index 100.00, N=31. One seller's catalog; no market-wide or matched-item price inference. The source DOI is 10.5281/zenodo.24968467; no separate DOI is assigned to the companion dataset.
+
 ## Research publications
 
 | English publication | Русская версия | Evidence type |

@@ -1,0 +1,2 @@
+snapshot_date,platform,currency,scope,active_listings,excluded_sold_listings,median_asking_price,mean_asking_price,min_asking_price,max_asking_price,sum_asking_prices,index_base_date,index_value,source_doi
+2026-12-08,instagram,USD,sovazone_catalog,31,1,650,1059.68,250,7000,32850,2026-12-08,100.00,10.5281/zenodo.24968467

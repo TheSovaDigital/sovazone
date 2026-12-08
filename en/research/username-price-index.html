@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="theme-color" content="#0b0b0f">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+  <title>Username Price Index — Instagram | SovaZone</title>
+  <meta name="description" content="Monthly snapshots of Instagram asking prices in the SovaZone catalog: median, distribution, sample size and downloadable aggregate data.">
+  <link rel="canonical" href="https://sovazone.com/en/research/username-price-index">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/en/site.webmanifest">
+    <link rel="alternate" type="application/rss+xml" title="SovaZone RSS" href="https://sovazone.com/en/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="SovaZone Blog RSS" href="https://sovazone.com/en/blog-feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="SovaZone Articles RSS" href="https://sovazone.com/en/articles-feed.xml">
+<link rel="stylesheet" href="/styles.css">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SovaZone">
+  <meta property="og:title" content="Username Price Index — Instagram | SovaZone">
+  <meta property="og:description" content="Monthly snapshots of Instagram asking prices in the SovaZone catalog: median, distribution, sample size and downloadable aggregate data.">
+  <meta property="og:url" content="https://sovazone.com/en/research/username-price-index">
+  <meta property="og:image" content="https://sovazone.com/og-image.png">
+  <meta property="og:image:secure_url" content="https://sovazone.com/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="SovaZone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Username Price Index — Instagram | SovaZone">
+  <meta name="twitter:description" content="Monthly snapshots of Instagram asking prices in the SovaZone catalog: median, distribution, sample size and downloadable aggregate data.">
+  <meta name="twitter:image" content="https://sovazone.com/og-twitter.png">
+  <meta name="twitter:image:alt" content="SovaZone">
+
+  <style>
+    .doc-page{
+      --doc-line: rgba(255,255,255,.08);
+      --doc-line-strong: rgba(198,134,80,.22);
+      --doc-text: #f3f3f8;
+      --doc-muted: #b6b6c8;
+      --doc-accent: #d9b38c;
+      --doc-accent-soft: rgba(217,179,140,.14);
+      --doc-link: #dcdcff;
+    }
+    .doc-page .doc-wrap{
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 10px 0 72px;
+    }
+    .doc-page .doc-hero{
+      position: relative;
+      padding: 20px 0 34px;
+      border-bottom: 1px solid var(--doc-line);
+      margin-bottom: 30px;
+    }
+    .doc-page .doc-kicker{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      font-size:12px;
+      letter-spacing:.16em;
+      text-transform:uppercase;
+      color: var(--doc-accent);
+      margin-bottom:16px;
+    }
+    .doc-page .doc-kicker::before{
+      content:"";
+      width:34px;
+      height:1px;
+      background: linear-gradient(90deg, rgba(217,179,140,.9), rgba(217,179,140,0));
+    }
+    .doc-page .doc-hero h1{
+      margin:0 0 14px;
+      font-size: clamp(32px, 4.2vw, 52px);
+      line-height: 1.02;
+      letter-spacing:-.04em;
+      color: var(--doc-text);
+      max-width: 820px;
+    }
+    .doc-page .doc-lead{
+      margin:0;
+      max-width: 860px;
+      color: var(--doc-muted);
+      font-size: 18px;
+      line-height: 1.72;
+    }
+    .doc-page .doc-meta{
+      margin-top:22px;
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px 12px;
+    }
+    .doc-page .doc-chip{
+      display:inline-flex;
+      align-items:center;
+      min-height:34px;
+      padding:0 14px;
+      border-radius:999px;
+      border:1px solid var(--doc-line);
+      color: var(--doc-muted);
+      font-size: 14px;
+      background: rgba(255,255,255,.02);
+    }
+    .doc-page .doc-chip a{ color: var(--doc-link); }
+    .doc-page .doc-toc{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px 12px;
+      margin: 0 0 30px;
+      padding: 0;
+      border-bottom:0;
+    }
+    .doc-page .doc-toc a{
+      display:inline-flex;
+      align-items:center;
+      min-height:36px;
+      padding:0 14px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.07);
+      background:rgba(255,255,255,.02);
+      color: var(--doc-link);
+      font-size:14px;
+      transition:.18s ease;
+    }
+    .doc-page .doc-toc a:hover{
+      color:#fff;
+      border-color: rgba(217,179,140,.34);
+      background:rgba(255,255,255,.035);
+      transform:translateY(-1px);
+    }
+    .doc-page .doc-section{
+      position:relative;
+      padding: 26px 28px 28px;
+      margin-bottom:18px;
+      border:1px solid rgba(255,255,255,.06);
+      border-radius:22px;
+      background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.015));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.02);
+      overflow:hidden;
+    }
+    .doc-page .doc-section:last-of-type{
+      margin-bottom:0;
+    }
+    .doc-page .doc-section::after{
+      content:"";
+      position:absolute;
+      inset:0 auto auto 0;
+      width:100%;
+      height:1px;
+      background:linear-gradient(90deg, rgba(217,179,140,.26), rgba(217,179,140,0));
+      opacity:.9;
+      pointer-events:none;
+    }
+    .doc-page .doc-section h2{
+      margin:0 0 10px;
+      font-size: clamp(24px, 3vw, 32px);
+      line-height:1.08;
+      letter-spacing:-.03em;
+      color:#fff;
+    }
+    .doc-page .doc-section p{
+      margin: 0 0 12px;
+      color: var(--doc-muted);
+      font-size: 16px;
+      line-height: 1.78;
+    }
+    .doc-page .doc-section p:last-child{ margin-bottom:0; }
+    .doc-page .doc-section strong{ color:#fff; }
+    .doc-page .doc-list{
+      margin: 16px 0 0;
+      padding: 0;
+      list-style: none;
+      display:grid;
+      gap:10px;
+    }
+    .doc-page .doc-list li{
+      position:relative;
+      padding-left:20px;
+      color: var(--doc-muted);
+      line-height:1.8;
+      font-size:16px;
+    }
+    .doc-page .doc-list li::before{
+      content:"";
+      position:absolute;
+      left:0;
+      top:.7em;
+      width:8px;
+      height:8px;
+      border-radius:50%;
+      background: linear-gradient(180deg, rgba(217,179,140,.95), rgba(140,82,255,.95));
+      box-shadow: 0 0 0 6px rgba(217,179,140,.08);
+    }
+    .doc-page .faq-item{
+      padding:18px 0;
+      border-top:1px solid rgba(255,255,255,.05);
+    }
+    .doc-page .faq-item:first-child{ border-top:0; padding-top:0; }
+    .doc-page .faq-q{
+      margin:0 0 10px;
+      font-size:22px;
+      line-height:1.25;
+      color:#fff;
+      letter-spacing:-.02em;
+    }
+    .doc-page .doc-note{
+      margin-top:18px;
+      padding:16px 18px 0 0;
+      border-top:1px dashed var(--doc-line-strong);
+      color: var(--doc-muted);
+      font-size:15px;
+      line-height:1.72;
+    }
+    .doc-page .doc-links{
+      display:grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap:12px 24px;
+      margin-top: 18px;
+    }
+    .doc-page .doc-links a{
+      color: var(--doc-link);
+      padding: 10px 0;
+      border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    .doc-page .doc-links a:hover{
+      color:#fff;
+      border-bottom-color: rgba(217,179,140,.45);
+    }
+    .doc-page .doc-related{
+      margin-top:42px;
+      padding-top:22px;
+      border-top:1px solid var(--doc-line);
+    }
+    .doc-page .doc-related h3{
+      margin:0 0 14px;
+      font-size:18px;
+      letter-spacing:.02em;
+      color:#fff;
+    }
+    .doc-page .doc-related-grid{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px 16px;
+    }
+    .doc-page .doc-related-grid a{
+      color: var(--doc-link);
+      font-size:15px;
+      border-bottom:1px solid rgba(255,255,255,.08);
+      padding-bottom:4px;
+    }
+    .doc-page .doc-chip a,
+    .doc-page .doc-toc a,
+    .doc-page .doc-links a,
+    .doc-page .doc-related-grid a,
+    .doc-page .doc-section a,
+    .doc-page .faq-item a{
+      color: var(--doc-link);
+      text-decoration:none;
+    }
+    .doc-page .doc-chip a:hover,
+    .doc-page .doc-toc a:hover,
+    .doc-page .doc-links a:hover,
+    .doc-page .doc-related-grid a:hover,
+    .doc-page .doc-section a:hover,
+    .doc-page .faq-item a:hover{ color:#fff; }
+    @media (max-width: 760px){
+      .doc-page .doc-wrap{ padding-bottom:48px; }
+      .doc-page .doc-hero h1{ font-size: 34px; }
+      .doc-page .doc-lead{ font-size:16px; }
+      .doc-page .doc-links{ grid-template-columns: 1fr; }
+      .doc-page .doc-section{ padding:20px 18px 22px; border-radius:18px; }
+      .doc-page .doc-toc{ gap:8px 10px; }
+    }
+  </style>
+
+  
+
+  <link rel="alternate" hreflang="en" href="https://sovazone.com/en/research/username-price-index">
+  <link rel="alternate" hreflang="ru" href="https://sovazone.com/research/username-price-index">
+  <link rel="alternate" hreflang="x-default" href="https://sovazone.com/research/username-price-index">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<style>
+.research-page .page-content{overflow-x:clip}
+.research-page .page-content::after{right:0;max-width:100%}
+.research-page .doc-wrap{max-width:1120px}
+.research-page .doc-hero{padding-top:32px}
+.research-page .doc-hero h1{max-width:980px}
+.research-page .research-nav{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 24px}
+.research-page .research-nav a{padding:9px 14px;border:1px solid var(--doc-line);border-radius:12px;color:var(--doc-link);font-size:14px}
+.research-page .research-nav a[aria-current=page]{border-color:var(--doc-accent);color:var(--doc-accent)}
+.research-page .research-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:20px 0}
+.research-page .research-stat{padding:20px;min-width:0;background:rgba(255,255,255,.025);border:1px solid var(--doc-line);border-radius:18px}
+.research-page .research-stat strong{font-size:clamp(24px,3vw,36px);letter-spacing:-.04em;display:block;font-variant-numeric:tabular-nums}
+.research-page .research-stat span{font-size:13px;color:var(--doc-muted)}
+.research-page .research-card{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:22px}
+.research-page .research-chart{display:grid;gap:10px;margin:24px 0}
+.research-page .research-bar{display:grid;grid-template-columns:85px minmax(0,1fr) 28px;align-items:center;gap:12px;font-variant-numeric:tabular-nums}
+.research-page .research-track{height:12px;border-radius:5px;background:rgba(255,255,255,.06);overflow:hidden}
+.research-page .research-fill{height:100%;background:linear-gradient(90deg,#8c52ff,#b49ae4);border-radius:5px}
+.research-page table{border-collapse:collapse;width:100%;font-size:15px;text-align:left;margin-top:16px;font-variant-numeric:tabular-nums}
+.research-page th,.research-page td{padding:12px 8px;border-bottom:1px solid var(--doc-line)}
+.research-page th{color:var(--doc-muted);font-size:13px}
+.research-page .research-note{border-left:2px solid var(--doc-accent);padding:10px 15px;background:rgba(217,179,140,.06);margin:20px 0}
+.research-page .research-note p{margin:0}
+.research-page .doc-section a:not(.btn){text-decoration:underline;text-underline-offset:3px;color:var(--doc-link)}
+.research-page a:focus-visible{outline:2px solid #d9b38c;outline-offset:3px}
+@media(max-width:760px){.research-page .research-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.research-page .research-card{grid-template-columns:1fr}.research-page .research-card .btn{justify-self:start}.research-page .research-stat{padding:15px}}
+@media(max-width:420px){.research-page .research-bar{grid-template-columns:64px minmax(0,1fr) 20px;gap:8px}.research-page th,.research-page td{font-size:13px;padding:10px 4px}}
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://sovazone.com/#organization",
+      "name": "SovaZone",
+      "alternateName": "SovaZone Digital Studio",
+      "url": "https://sovazone.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://sovazone.com/logo.png"
+      },
+      "image": "https://sovazone.com/og-image.png",
+      "sameAs": [
+        "https://t.me/SovaDigital",
+        "https://t.me/SovaDS",
+        "https://sovads.ru/",
+        "https://www.google.com/maps/place/SovaZone/data=!4m2!3m1!1s0x0:0x704ace198e22d559?sa=X&ved=1t:2428&hl=ru-US&ictx=111",
+        "https://yandex.com/profile/184313627616",
+        "https://t.me/SovaUsername",
+        "https://peerlist.io/company/sovazone",
+        "https://wellfound.com/company/sovazone",
+        "https://land-book.com/sovazone",
+        "https://techreviewer.co/companies/sovazone-digital-studio",
+        "https://www.sortlist.com/agency/sovazone",
+        "https://www.rightfirms.co/company/sovazone/",
+        "https://www.goodfirms.co/company/sovazone",
+        "https://clutch.co/profile/sovazone",
+        "https://themanifest.com/company/sovazone",
+        "https://www.crunchbase.com/organization/sovazone",
+        "https://www.f6s.com/company/sovadigital",
+        "https://www.producthunt.com/@sovazone/",
+        "https://github.com/TheSovaZone"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer support",
+        "url": "https://t.me/SovaDS",
+        "availableLanguage": [
+          "en",
+          "ru"
+        ]
+      },
+      "description": [
+        {
+          "@value": "SovaZone — digital-студия, специализирующаяся на цифровой идентичности, премиальных никнеймах и онлайн-присутствии. Каталог готовых никнеймов, индивидуальные заказы для социальных платформ, оценка стоимости username, консультации по аккаунтам, безопасности и верификации. Помогаем личным брендам, компаниям, digital-проектам и стартапам формировать узнаваемую цифровую идентичность и готовиться к запуску.",
+          "@language": "ru"
+        },
+        {
+          "@value": "SovaZone is a digital studio specializing in digital identity, premium usernames and online presence. We offer curated usernames, custom username services across social platforms, username valuation, account support, security and verification consulting. We help creators, brands, businesses and startups establish a distinctive digital identity and prepare for new project launches.",
+          "@language": "en"
+        }
+      ],
+      "founder": {
+        "@type": "Person",
+        "@id": "https://sovazone.com/#founder",
+        "sameAs": [
+          "https://www.linkedin.com/in/sovazone/"
+        ]
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://sovazone.com/#website",
+      "url": "https://sovazone.com/",
+      "name": "SovaZone",
+      "inLanguage": [
+        "ru-RU",
+        "en-US"
+      ],
+      "publisher": {
+        "@id": "https://sovazone.com/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://sovazone.com/en/research/username-price-index#webpage",
+      "url": "https://sovazone.com/en/research/username-price-index",
+      "name": "Username Price Index — Instagram | SovaZone",
+      "description": "Monthly snapshots of Instagram asking prices in the SovaZone catalog: median, distribution, sample size and downloadable aggregate data.",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://sovazone.com/#website"
+      },
+      "publisher": {
+        "@id": "https://sovazone.com/#organization"
+      },
+      "mainEntity": {
+        "@id": "https://sovazone.com/en/research/username-price-index#dataset"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://sovazone.com/en/research/username-price-index#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://sovazone.com/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "SovaZone Research",
+          "item": "https://sovazone.com/en/research"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "SovaZone Username Price Index",
+          "item": "https://sovazone.com/en/research/username-price-index"
+        }
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://sovazone.com/en/research/username-price-index#dataset",
+      "name": "SovaZone Username Price Index: Instagram catalog asking prices",
+      "description": "Dated aggregate asking prices from one seller's public Instagram catalog, not completed transactions. Base date 2026-12-08.",
+      "url": "https://sovazone.com/en/research/username-price-index",
+      "creator": {
+        "@id": "https://sovazone.com/#organization"
+      },
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
+      "temporalCoverage": "2026-12-08",
+      "version": "1.0",
+      "isAccessibleForFree": true,
+      "citation": "https://doi.org/10.5281/zenodo.24968467",
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "name": "monthly-snapshots.csv",
+          "contentUrl": "https://sovazone.com/research/data/price-index/monthly-snapshots.csv",
+          "encodingFormat": "text/csv"
+        },
+        {
+          "@type": "DataDownload",
+          "name": "instagram-price-distribution-2026-12-08.csv",
+          "contentUrl": "https://sovazone.com/research/data/price-index/instagram-price-distribution-2026-12-08.csv",
+          "encodingFormat": "text/csv"
+        },
+        {
+          "@type": "DataDownload",
+          "name": "instagram-length-groups-2026-12-08.csv",
+          "contentUrl": "https://sovazone.com/research/data/price-index/instagram-length-groups-2026-12-08.csv",
+          "encodingFormat": "text/csv"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>.research-page .index-value{display:flex;align-items:baseline;flex-wrap:wrap;gap:12px;margin:14px 0}.index-value strong{font-size:clamp(36px,6vw,60px);color:#d9b38c!important;font-variant-numeric:tabular-nums}.index-value span{color:var(--doc-muted)}.research-page .index-bar{grid-template-columns:92px minmax(0,1fr) 84px}.research-page .index-bar strong{text-align:right}.research-page .research-stat strong{color:#d9b38c}@media(max-width:420px){.research-page .index-bar{grid-template-columns:70px minmax(0,1fr) 62px;gap:6px;font-size:12px}}</style>
+</head>
+<body><div class="site-shell doc-page research-page"><div id="header-placeholder"></div><main class="page-content"><div class="container"><div class="doc-wrap">
+<section class="doc-hero"><div class="doc-kicker">SovaZone / Research</div><h1>SovaZone Username Price Index</h1><p class="doc-lead">A dated measure of asking prices in SovaZone’s own Instagram catalog. First observation: December 8, 2026. Not a market-wide transaction-price index.</p><div class="doc-meta"><span class="doc-chip">Instagram · USD</span><span class="doc-chip">Base: Dec 8, 2026</span><span class="doc-chip">1 observation</span></div></section>
+<nav class="research-nav" aria-label="Research"><a href="/en/research">All research</a><a href="/en/research/username-price-index" aria-current="page">Price index</a><a href="/en/research/instagram-username-prices-2026-12">December report</a><a href="/en/research/methodology">Methodology</a></nav>
+<div class="research-grid"><div class="research-stat"><strong>$650</strong><span>Median asking price</span></div><div class="research-stat"><strong>31</strong><span>Active listings</span></div><div class="research-stat"><strong>$250</strong><span>Minimum</span></div><div class="research-stat"><strong>$7,000</strong><span>Maximum</span></div></div>
+<section class="doc-section"><h2>Index and history</h2><div class="index-value"><strong>100.00</strong><span>Base observation · 8 Dec 2026</span></div><p>The base is 100, calculated from the $650 median. There is only one observed date; percentage change and trends are not available yet.</p><div style="overflow-x:auto"><table><caption>Dated observations</caption><thead><tr><th scope="col">Date</th><th scope="col">N</th><th scope="col">Median, USD</th><th scope="col">Index</th></tr></thead><tbody><tr><th scope="row">2026-12-08</th><td>31</td><td>$650</td><td>100.00</td></tr></tbody></table></div><p class="doc-note">Monthly updates are planned after each verified snapshot. Missing months will remain missing.</p></section>
+<section class="doc-section"><h2>Median asking price by length</h2><div class="research-chart" role="list" aria-label="Median asking price by length in USD with sample counts"><div class="research-bar index-bar" role="listitem"><span>3 · N=1</span><div class="research-track" aria-hidden="true"><div class="research-fill" style="width:100.00%"></div></div><strong>$7,000</strong></div><div class="research-bar index-bar" role="listitem"><span>4 · N=2</span><div class="research-track" aria-hidden="true"><div class="research-fill" style="width:23.21%"></div></div><strong>$1,625</strong></div><div class="research-bar index-bar" role="listitem"><span>5 · N=4</span><div class="research-track" aria-hidden="true"><div class="research-fill" style="width:14.29%"></div></div><strong>$1,000</strong></div><div class="research-bar index-bar" role="listitem"><span>6 · N=6</span><div class="research-track" aria-hidden="true"><div class="research-fill" style="width:9.29%"></div></div><strong>$650</strong></div><div class="research-bar index-bar" role="listitem"><span>7 · N=8</span><div class="research-track" aria-hidden="true"><div class="research-fill" style="width:11.79%"></div></div><strong>$825</strong></div><div class="research-bar index-bar" role="listitem"><span>8–11 · N=10</span><div class="research-track" aria-hidden="true"><div class="research-fill" style="width:5.71%"></div></div><strong>$400</strong></div></div><p>N is the number of listings in each group. The 3- and 4-character groups contain only one and two listings; length alone does not establish value.</p></section>
+<section class="doc-section"><h2>Price distribution</h2><p>Mean asking price: $1,059.68. Eight listings below $500; seventeen below $1,000. One sold listing was excluded; its transaction price is unknown.</p><table><thead><tr><th scope="col">Asking price, USD</th><th scope="col">Listings</th></tr></thead><tbody><tr><th scope="row">$250</th><td>2</td></tr><tr><th scope="row">$400</th><td>6</td></tr><tr><th scope="row">$500</th><td>1</td></tr><tr><th scope="row">$650</th><td>8</td></tr><tr><th scope="row">$1,000</th><td>6</td></tr><tr><th scope="row">$1,250</th><td>1</td></tr><tr><th scope="row">$1,500</th><td>4</td></tr><tr><th scope="row">$2,000</th><td>2</td></tr><tr><th scope="row">$7,000</th><td>1</td></tr></tbody></table></section>
+<section class="doc-section"><h2>Open aggregate data</h2><p>CSV files reproduce the published aggregates, not private records or synthetic individual listings. License: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p><ul class="doc-list"><li><a href="/research/data/price-index/monthly-snapshots.csv" download>Monthly snapshots (CSV)</a></li><li><a href="/research/data/price-index/instagram-price-distribution-2026-12-08.csv" download>Price frequency counts (CSV)</a></li><li><a href="/research/data/price-index/instagram-length-groups-2026-12-08.csv" download>Length groups (CSV)</a></li><li><a href="https://github.com/TheSovaDigital/sovazone/tree/main/research/data/price-index">Dataset documentation and history on GitHub</a></li></ul></section>
+<section class="doc-section"><h2>Methodology and limitations</h2><p>Index = 100 × median asking price (USD) / 650. Deduplicate language versions, exclude sold or inactive listings and retain dated observations. Use the ordinary median of the active listing prices.</p><div class="research-note"><p>SovaZone operates the catalog. Changing inventory composition can change the median even without individual price changes. This is not a matched-item index, not a measure of all sellers or completed transactions, and not a measure of Valuation AI accuracy.</p></div><p>Primary source: <a href="/en/research/instagram-username-prices-2026-12">December 2026 research</a> · <a href="https://doi.org/10.5281/zenodo.24968467">DOI: 10.5281/zenodo.24968467</a>. This DOI belongs to the source report, not the companion CSV dataset.</p><p><a href="/en/research/methodology">Full research methodology</a></p></section>
+<section class="doc-section"><h2>Citation</h2><p>SovaZone Research. (2026). SovaZone Username Price Index: Instagram catalog asking prices, observation 2026-12-08, v1.0. <a href="https://sovazone.com/en/research/username-price-index">https://sovazone.com/en/research/username-price-index</a>. Source report: <a href="https://doi.org/10.5281/zenodo.24968467">10.5281/zenodo.24968467</a>.</p></section>
+</div></div></main><div id="footer-placeholder"></div></div><script src="/en/script.js"></script></body></html>
