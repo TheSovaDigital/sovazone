@@ -151,8 +151,41 @@ function renderEvents(){
     row.append(badge,info,time);box.append(row);
   }
 }
+function renderValuationSources(p){
+  const container=el('valuation-source-metrics'),note=el('valuation-source-note'),days=el('valuation-source-days');
+  if(!container||!note||!days)return;
+  container.replaceChildren();days.replaceChildren();
+  const web=state.stats.website,available=web?.status==='ok'&&web.periods?.[state.period];
+  const w=available?web.periods[state.period]:null;
+  function row(label,value,target=container){
+    const r=node('div','insight');r.append(node('span','',label),node('strong','',value));target.append(r);
+  }
+  function section(label,d,mode){
+    row(label,d?fmt(d.valuations):'Нет данных');
+    if(!d)return;
+    for(const platform of ['instagram','tiktok','telegram'])row(label+' · '+platformLabels[platform],fmt(d.byPlatform?.[platform]));
+    const e=d.execution;
+    if(!e){row(label+' · способ выполнения','Нет данных');return;}
+    row(label+' · успешные с обращением к ИИ',fmt(e.ai));
+    row(label+' · локальные правила',fmt(e.rule));
+    row(label+' · серверный кэш',fmt(e.server_cache));
+    if(mode==='web'){row(label+' · кэш браузера',fmt(e.browser_cache));row(label+' · наблюдаемые ошибки ИИ',fmt(e.ai_failed));}
+    row(label+' · способ неизвестен',fmt(e.unknown));
+    row(label+' · входные токены',e.usageReported?fmt(e.input):'Нет данных');
+    row(label+' · из них кэшированные',e.usageReported?fmt(e.cached):'Нет данных');
+    row(label+' · выходные токены',e.usageReported?fmt(e.output):'Нет данных');
+    row(label+' · ответы с данными о токенах',fmt(e.usageReported)+' / '+fmt(e.ai+(mode==='web'?(e.ai_failed||0):0)));
+  }
+  section('Сайт',w,'web');section('Telegram Mini App',p,'bot');
+  note.textContent=w
+    ?'GA4: '+web.timeZone+'. '+(web.partial?'Отчёт может быть неполным. ':'')+'Данные появляются с момента включения новой аналитики; GA4 обновляется с задержкой.'
+    :web?.status==='unavailable'?'GA4 временно недоступна. Статистика Telegram остаётся доступной.':'Для отображения сайта требуется подключить GA4 Data API с правами чтения. До подключения значения не подменяются нулями.';
+  for(const d of (w?web.series30.slice(-state.period):[]))row('Сайт · '+d.day,fmt(d.valuations),days);
+  for(const d of (state.stats.series30||[]).slice(-state.period))row('Telegram · '+d.day,fmt(d.valuations),days);
+}
 function render(){
   const p=periodData();if(!p)return;
+  renderValuationSources(p);
   const d=new Date(state.stats.asOf);
   el('updated').textContent='Обновлено '+(Number.isFinite(d.getTime())?d.toLocaleString('ru-RU',{dateStyle:'short',timeStyle:'short'}):'—');
   const limited=Boolean(state.stats.eventsTruncated||state.stats.registeredUsersTruncated);
