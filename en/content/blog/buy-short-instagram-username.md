@@ -22,7 +22,7 @@ A four-letter word that fits a brand may be more memorable than a random three-l
 
 Consider length alongside meaning, pronunciation, typing errors, brand relevance and competing alternatives. An advertised price for one name cannot establish a universal price for every handle of that length.
 
-Two equally short usernames may have very different practical value if one has an intuitive meaning and the other requires a spelling explanation. See our [guide to short Instagram usernames](/en/post/short-instagram-usernames-3-4-characters) for the underlying rarity factors.
+Two equally short usernames may have very different practical value if one has an intuitive meaning and the other requires a spelling explanation. See our [guide to username purchase considerations](/en/post/instagram-username-purchase-risks) for the distinction between advertised options and individual requests.
 
 ## Evaluate a shortlist before deciding
 

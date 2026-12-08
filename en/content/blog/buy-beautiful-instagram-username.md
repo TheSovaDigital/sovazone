@@ -25,7 +25,7 @@ For a creator, a name that resembles a real name or stage name can make discover
 
 There is no universal price list. Length, word meaning, pronunciation, brand relevance and alternatives all affect perceived value. An asking price is not evidence of a completed sale. Set a budget before assessing individual names and consider the cost of choosing a different brand name.
 
-A new project with no established audience may find rebranding inexpensive, while an existing business might have packaging, signage and links to replace. Our [Instagram username pricing guide](/en/post/instagram-username-price-2026) explains these valuation factors.
+A new project with no established audience may find rebranding inexpensive, while an existing business might have packaging, signage and links to replace. Use the [SovaZone username valuation tool](/en/tools/username-value) to compare these valuation factors.
 
 ## Compare naming options first
 

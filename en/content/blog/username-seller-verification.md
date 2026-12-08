@@ -30,7 +30,7 @@ If these signs appear, disengage. Do not follow unfamiliar login links or enter 
 
 ## Evaluate the name separately from the offer
 
-Compare length, readability, meaning, brand fit and available alternatives. An asking price is not proof of a completed transaction. See our [username valuation guide](/en/post/how-to-value-username-before-selling) for a structured approach.
+Compare length, readability, meaning, brand fit and available alternatives. An asking price is not proof of a completed transaction. Use the [username valuation tool](/en/tools/username-value) for a structured comparison of these factors.
 
 ## Discuss realistic naming alternatives
 
