@@ -178,9 +178,9 @@ function renderValuationSources(p){
   }
   section('Сайт',w,'web');section('Telegram Mini App',p,'bot');
   note.textContent=w
-    ?'GA4: '+web.timeZone+'. '+(web.partial?'Отчёт может быть неполным. ':'')+'Данные появляются с момента включения новой аналитики; GA4 обновляется с задержкой.'
-    :web?.status==='unavailable'?'GA4 временно недоступна. Статистика Telegram остаётся доступной.':'Для отображения сайта требуется подключить GA4 Data API с правами чтения. До подключения значения не подменяются нулями.';
-  for(const d of (w?web.series30.slice(-state.period):[]))row('Сайт · '+d.day,fmt(d.valuations),days);
+    ?'GA4: '+web.timeZone+'. '+(web.partial?'Отчёт может быть неполным. ':'')+'Первое событие в окне отчёта: '+web.firstObservedDay+'. GA4 обновляется с задержкой.'
+    :web?.status==='awaiting_events'?'GA4 подключена, но в отчёте пока нет наблюдаемых событий нового счётчика.':web?.status==='unavailable'?'GA4 временно недоступна. Статистика Telegram остаётся доступной.':'Для отображения сайта требуется подключить GA4 Data API с правами чтения. До подключения значения не подменяются нулями.';
+  for(const d of (w?web.series30.slice(-state.period):[]))row('Сайт · '+d.day,d.observed?fmt(d.valuations):'Нет данных',days);
   for(const d of (state.stats.series30||[]).slice(-state.period))row('Telegram · '+d.day,fmt(d.valuations),days);
 }
 function render(){
