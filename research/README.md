@@ -55,3 +55,20 @@ SovaZone participates in the market studied. Catalog asking prices, founder esti
 Здесь собраны ссылки на оригинальные исследования SovaZone на русском и английском. При цитировании используйте название, дату и URL конкретного исследования. Учитывайте источник, объём выборки и ограничения. Оценки основателя не являются аудированной статистикой рынка. Данные Telegram принадлежат внешнему источнику NameSniper. Протокол Valuation AI не содержит измеренного процента точности.
 
 Исходные частные записи о клиентах и закрытые коэффициенты оценки не публикуются.
+
+
+## Research PDF collection — December 8, 2026
+
+All PDFs are in English, version 1.0, CC BY 4.0. Archival deposit does not imply independent peer review.
+
+| Report | Decision | DOI / record | PDF |
+| --- | --- | --- | --- |
+| Mathematical username scarcity: 2 to 5 characters | Published on Zenodo | [10.5281/zenodo.24969339](https://doi.org/10.5281/zenodo.24969339) · [Zenodo](https://zenodo.org/records/24969339) | [PDF](https://sovazone.com/research/pdfs/mathematical-scarcity_v1.0.pdf) |
+| Telegram Fragment recorded sales: a secondary analysis of September 2026 aggregates | Published on Zenodo | [10.5281/zenodo.24969347](https://doi.org/10.5281/zenodo.24969347) · [Zenodo](https://zenodo.org/records/24969347) | [PDF](https://sovazone.com/research/pdfs/telegram-fragment_v1.0.pdf) |
+| Valuation AI accuracy: independent evaluation protocol | Published on Zenodo | [10.5281/zenodo.24969363](https://doi.org/10.5281/zenodo.24969363) · [Zenodo](https://zenodo.org/records/24969363) | [PDF](https://sovazone.com/research/pdfs/valuation-protocol_v1.0.pdf) |
+| Username demand and buyer value: practitioner observations and five reported orders | Consolidated practitioner notes; no audited denominators | No DOI assigned | [PDF](https://sovazone.com/research/pdfs/practitioner-observations_v1.0.pdf) |
+| Instagram asking prices by length and semantic category: December 2026 companion analysis | Companion using existing catalog sample; no separate deposit | No DOI assigned | [PDF](https://sovazone.com/research/pdfs/catalog-extensions_v1.0.pdf) |
+
+The practitioner PDF consolidates platform demand, retail/wholesale audiences, personal/business purposes, cross-platform benchmarks, historical Instagram observations, individual buyer value, and five reported order compositions. The catalog companion covers length and semantic category analysis. Neither is presented as a new independent dataset. Original RU and EN article URLs remain unchanged.
+
+NameSniper data: September 24, 2026 release, CC BY 4.0, [source](https://namesniper.pro/research#telegram-username-sales), [archival DOI](https://doi.org/10.5281/zenodo.22904856). The Fragment report pins the source revision and documents SovaZone's derived calculations. No private customer data or Valuation AI coefficients are published. The Valuation AI protocol contains no measured accuracy results.

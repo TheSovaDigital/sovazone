@@ -312,6 +312,162 @@
 @media(max-width:420px){.research-page .research-bar{grid-template-columns:64px minmax(0,1fr) 20px;gap:8px}.research-page th,.research-page td{font-size:13px;padding:10px 4px}}
 </style>
 
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://sovazone.com/#organization","name":"SovaZone","alternateName":"SovaZone Digital Studio","url":"https://sovazone.com/","logo":{"@type":"ImageObject","url":"https://sovazone.com/logo.png"},"image":"https://sovazone.com/og-image.png","sameAs":["https://t.me/SovaDigital","https://t.me/SovaDS","https://sovads.ru/","https://www.google.com/maps/place/SovaZone/data=!4m2!3m1!1s0x0:0x704ace198e22d559?sa=X&ved=1t:2428&hl=ru-US&ictx=111","https://yandex.com/profile/184313627616","https://t.me/SovaUsername","https://peerlist.io/company/sovazone","https://wellfound.com/company/sovazone","https://land-book.com/sovazone","https://techreviewer.co/companies/sovazone-digital-studio","https://www.sortlist.com/agency/sovazone","https://www.rightfirms.co/company/sovazone/","https://www.goodfirms.co/company/sovazone","https://clutch.co/profile/sovazone","https://themanifest.com/company/sovazone","https://www.crunchbase.com/organization/sovazone","https://www.f6s.com/company/sovadigital","https://www.producthunt.com/@sovazone/","https://github.com/TheSovaZone"],"contactPoint":{"@type":"ContactPoint","contactType":"customer support","url":"https://t.me/SovaDS","availableLanguage":["en","ru"]},"description":[{"@value":"SovaZone — digital-студия, специализирующаяся на цифровой идентичности, премиальных никнеймах и онлайн-присутствии. Каталог готовых никнеймов, индивидуальные заказы для социальных платформ, оценка стоимости username, консультации по аккаунтам, безопасности и верификации. Помогаем личным брендам, компаниям, digital-проектам и стартапам формировать узнаваемую цифровую идентичность и готовиться к запуску.","@language":"ru"},{"@value":"SovaZone is a digital studio specializing in digital identity, premium usernames and online presence. We offer curated usernames, custom username services across social platforms, username valuation, account support, security and verification consulting. We help creators, brands, businesses and startups establish a distinctive digital identity and prepare for new project launches.","@language":"en"}],"founder":{"@type":"Person","@id":"https://sovazone.com/#founder","sameAs":["https://www.linkedin.com/in/sovazone/"]}},{"@type":"WebSite","@id":"https://sovazone.com/#website","url":"https://sovazone.com/","name":"SovaZone","inLanguage":["ru-RU","en-US"],"publisher":{"@id":"https://sovazone.com/#organization"}},{"@type":"WebPage","@id":"https://sovazone.com/en/research/valuation-ai-accuracy-methodology#webpage","url":"https://sovazone.com/en/research/valuation-ai-accuracy-methodology","name":"Valuation AI accuracy: independent evaluation protocol | SovaZone","description":"A proposed validation method using completed sales. Empirical accuracy has not yet been measured.","inLanguage":"en-US","isPartOf":{"@id":"https://sovazone.com/#website"},"publisher":{"@id":"https://sovazone.com/#organization"}},{"@type":"BreadcrumbList","@id":"https://sovazone.com/en/research/valuation-ai-accuracy-methodology#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sovazone.com/en/"},{"@type":"ListItem","position":2,"name":"SovaZone Research","item":"https://sovazone.com/en/research"},{"@type":"ListItem","position":3,"name":"Valuation AI accuracy: independent evaluation protocol","item":"https://sovazone.com/en/research/valuation-ai-accuracy-methodology"}]},{"@type":"Article","@id":"https://sovazone.com/en/research/valuation-ai-accuracy-methodology#article","url":"https://sovazone.com/en/research/valuation-ai-accuracy-methodology","headline":"Valuation AI accuracy: independent evaluation protocol","description":"A proposed validation method using completed sales. Empirical accuracy has not yet been measured.","datePublished":"2026-12-08","dateModified":"2026-12-08","author":{"@id":"https://sovazone.com/#organization"},"publisher":{"@id":"https://sovazone.com/#organization"},"mainEntityOfPage":{"@id":"https://sovazone.com/en/research/valuation-ai-accuracy-methodology#webpage"},"inLanguage":"en-US","image":"https://sovazone.com/og-image.png"}]}</script>
-<style>.research-page .research-bar{grid-template-columns:minmax(90px,2fr) minmax(30px,3fr) 45px}.research-page .research-bar span{overflow-wrap:anywhere;font-size:13px}</style></head>
-<body><div class="site-shell doc-page research-page"><div id="header-placeholder"></div><main class="page-content"><div class="container"><div class="doc-wrap"><section class="doc-hero"><div class="doc-kicker">SovaZone / Research</div><h1>Valuation AI accuracy: independent evaluation protocol</h1><p class="doc-lead">A proposed validation method using completed sales. Empirical accuracy has not yet been measured.</p><div class="doc-meta"><span class="doc-chip">SovaZone Research · 2026-12-08</span></div></section><nav class="research-nav"><a href="/en/research">All research</a><a href="/en/research/methodology">Methodology</a></nav><section class="doc-section"><h2>Validation status</h2><p>Valuation AI produces an estimated range, not a promised selling price. As of December 8, 2026, this study has no accessible independent test set containing pre-sale predictions and verified transaction prices. Measured accuracy, interval coverage and systematic error are therefore not reported. Expert calibration is not a substitute for an independent test.</p></section><section class="doc-section"><h2>Building the sample</h2><p>For each transaction record the platform, anonymized identifier, prediction date, model version, lower and upper bounds L and U, sale date, actual price P and currency. Exclude listings, unfinished bids, cancellations and unverified transfers. Group repeat sales of the same name to prevent leakage between training and testing. Compare prices in the same currency using historical rates at the transaction date; document fees and price composition.</p></section><section class="doc-section"><h2>Independent experiment</h2><p>Freeze the model version and inclusion rules before testing. Use a test period after calibration and exclude handles used as pricing anchors. Evaluate Instagram, TikTok and Telegram separately, with length and semantic subgroups. For Telegram distinguish primary and secondary sales. A proposed starting target is at least 100 verified sales per platform and 30 per reported subgroup; these are planning targets, not achieved counts or guarantees of statistical power.</p></section><section class="doc-section"><h2>Metrics</h2><p>Interval coverage: proportion with L ≤ P ≤ U. Test point estimate: M = (L + U) / 2. Median absolute percentage error: median |M − P| / P × 100% for positive P. Signed bias: median (M − P) / P × 100%. Relative interval width: median (U − L) / P. Also report MAE in transaction currency. Record zero or invalid predictions separately and disclose exclusions. Report a 95% Wilson interval for coverage and account for clustering by handle where repeated sales are dependent.</p></section><section class="doc-section"><h2>Comparative baselines</h2><p>Use a platform-level historical median and a length-group median calculated only from earlier observations. Compare all methods on the same test set to determine whether Valuation AI improves on simple benchmarks. Broad ranges can inflate coverage, so coverage must be considered alongside width and error. Publish sample size, dates, model version, metrics and limitations after testing; until then no specific accuracy percentage can be claimed.</p></section><section class="doc-section"><h2>How to cite</h2><p>SovaZone Research. Valuation AI accuracy: independent evaluation protocol. 2026-12-08. <a href="/en/research/valuation-ai-accuracy-methodology">https://sovazone.com/en/research/valuation-ai-accuracy-methodology</a>. Proposed protocol; not a validation result.</p></section><section class="doc-section"><h2>Related research</h2><p><a href="/en/research/methodology">Methodology</a> · <a href="/en/research/username-length-and-price">Length and price</a> · <a href="/en/research/username-semantic-category-prices">Semantic categories</a> · <a href="/en/tools/username-value">Valuation AI</a></p></section></div></div></main><div id="footer-placeholder"></div></div><script src="/script.js"></script></body></html>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://sovazone.com/#organization",
+      "name": "SovaZone",
+      "alternateName": "SovaZone Digital Studio",
+      "url": "https://sovazone.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://sovazone.com/logo.png"
+      },
+      "image": "https://sovazone.com/og-image.png",
+      "sameAs": [
+        "https://t.me/SovaDigital",
+        "https://t.me/SovaDS",
+        "https://sovads.ru/",
+        "https://www.google.com/maps/place/SovaZone/data=!4m2!3m1!1s0x0:0x704ace198e22d559?sa=X&ved=1t:2428&hl=ru-US&ictx=111",
+        "https://yandex.com/profile/184313627616",
+        "https://t.me/SovaUsername",
+        "https://peerlist.io/company/sovazone",
+        "https://wellfound.com/company/sovazone",
+        "https://land-book.com/sovazone",
+        "https://techreviewer.co/companies/sovazone-digital-studio",
+        "https://www.sortlist.com/agency/sovazone",
+        "https://www.rightfirms.co/company/sovazone/",
+        "https://www.goodfirms.co/company/sovazone",
+        "https://clutch.co/profile/sovazone",
+        "https://themanifest.com/company/sovazone",
+        "https://www.crunchbase.com/organization/sovazone",
+        "https://www.f6s.com/company/sovadigital",
+        "https://www.producthunt.com/@sovazone/",
+        "https://github.com/TheSovaZone"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer support",
+        "url": "https://t.me/SovaDS",
+        "availableLanguage": [
+          "en",
+          "ru"
+        ]
+      },
+      "description": [
+        {
+          "@value": "SovaZone — digital-студия, специализирующаяся на цифровой идентичности, премиальных никнеймах и онлайн-присутствии. Каталог готовых никнеймов, индивидуальные заказы для социальных платформ, оценка стоимости username, консультации по аккаунтам, безопасности и верификации. Помогаем личным брендам, компаниям, digital-проектам и стартапам формировать узнаваемую цифровую идентичность и готовиться к запуску.",
+          "@language": "ru"
+        },
+        {
+          "@value": "SovaZone is a digital studio specializing in digital identity, premium usernames and online presence. We offer curated usernames, custom username services across social platforms, username valuation, account support, security and verification consulting. We help creators, brands, businesses and startups establish a distinctive digital identity and prepare for new project launches.",
+          "@language": "en"
+        }
+      ],
+      "founder": {
+        "@type": "Person",
+        "@id": "https://sovazone.com/#founder",
+        "sameAs": [
+          "https://www.linkedin.com/in/sovazone/"
+        ]
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://sovazone.com/#website",
+      "url": "https://sovazone.com/",
+      "name": "SovaZone",
+      "inLanguage": [
+        "ru-RU",
+        "en-US"
+      ],
+      "publisher": {
+        "@id": "https://sovazone.com/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://sovazone.com/en/research/valuation-ai-accuracy-methodology#webpage",
+      "url": "https://sovazone.com/en/research/valuation-ai-accuracy-methodology",
+      "name": "Valuation AI accuracy: independent evaluation protocol | SovaZone",
+      "description": "A proposed validation method using completed sales. Empirical accuracy has not yet been measured.",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://sovazone.com/#website"
+      },
+      "publisher": {
+        "@id": "https://sovazone.com/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://sovazone.com/en/research/valuation-ai-accuracy-methodology#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://sovazone.com/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "SovaZone Research",
+          "item": "https://sovazone.com/en/research"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Valuation AI accuracy: independent evaluation protocol",
+          "item": "https://sovazone.com/en/research/valuation-ai-accuracy-methodology"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://sovazone.com/en/research/valuation-ai-accuracy-methodology#article",
+      "url": "https://sovazone.com/en/research/valuation-ai-accuracy-methodology",
+      "headline": "Valuation AI accuracy: independent evaluation protocol",
+      "description": "A proposed validation method using completed sales. Empirical accuracy has not yet been measured.",
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
+      "author": {
+        "@id": "https://sovazone.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://sovazone.com/#organization"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://sovazone.com/en/research/valuation-ai-accuracy-methodology#webpage"
+      },
+      "inLanguage": "en-US",
+      "image": "https://sovazone.com/og-image.png",
+      "associatedMedia": {
+        "@type": "MediaObject",
+        "name": "Valuation AI accuracy: independent evaluation protocol",
+        "inLanguage": "en",
+        "encodingFormat": "application/pdf",
+        "contentUrl": "https://sovazone.com/research/pdfs/valuation-protocol_v1.0.pdf",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "creator": {
+          "@type": "Organization",
+          "name": "SovaZone Research"
+        },
+        "version": "1.0",
+        "url": "https://doi.org/10.5281/zenodo.24969363",
+        "identifier": {
+          "@type": "PropertyValue",
+          "propertyID": "DOI",
+          "value": "10.5281/zenodo.24969363"
+        }
+      }
+    }
+  ]
+}
+</script>
+<style>.research-page .research-bar{grid-template-columns:minmax(90px,2fr) minmax(30px,3fr) 45px}.research-page .research-bar span{overflow-wrap:anywhere;font-size:13px}</style><meta name="citation_doi" content="10.5281/zenodo.24969363">
+</head>
+<body><div class="site-shell doc-page research-page"><div id="header-placeholder"></div><main class="page-content"><div class="container"><div class="doc-wrap"><section class="doc-hero"><div class="doc-kicker">SovaZone / Research</div><h1>Valuation AI accuracy: independent evaluation protocol</h1><p class="doc-lead">A proposed validation method using completed sales. Empirical accuracy has not yet been measured.</p><div class="doc-meta"><span class="doc-chip">SovaZone Research · 2026-12-08</span></div></section><section class="doc-section" id="research-pdf"><h2>Report and citation</h2><p>Archived report, English · version 1.0 · CC BY 4.0.</p><p><a href="https://doi.org/10.5281/zenodo.24969363">DOI: 10.5281/zenodo.24969363</a> · <a href="https://zenodo.org/records/24969363">Zenodo</a></p><p><a class="btn" href="/research/pdfs/valuation-protocol_v1.0.pdf" download>Download PDF (English)</a></p></section><nav class="research-nav"><a href="/en/research">All research</a><a href="/en/research/methodology">Methodology</a></nav><section class="doc-section"><h2>Validation status</h2><p>Valuation AI produces an estimated range, not a promised selling price. As of December 8, 2026, this study has no accessible independent test set containing pre-sale predictions and verified transaction prices. Measured accuracy, interval coverage and systematic error are therefore not reported. Expert calibration is not a substitute for an independent test.</p></section><section class="doc-section"><h2>Building the sample</h2><p>For each transaction record the platform, anonymized identifier, prediction date, model version, lower and upper bounds L and U, sale date, actual price P and currency. Exclude listings, unfinished bids, cancellations and unverified transfers. Group repeat sales of the same name to prevent leakage between training and testing. Compare prices in the same currency using historical rates at the transaction date; document fees and price composition.</p></section><section class="doc-section"><h2>Independent experiment</h2><p>Freeze the model version and inclusion rules before testing. Use a test period after calibration and exclude handles used as pricing anchors. Evaluate Instagram, TikTok and Telegram separately, with length and semantic subgroups. For Telegram distinguish primary and secondary sales. A proposed starting target is at least 100 verified sales per platform and 30 per reported subgroup; these are planning targets, not achieved counts or guarantees of statistical power.</p></section><section class="doc-section"><h2>Metrics</h2><p>Interval coverage: proportion with L ≤ P ≤ U. Test point estimate: M = (L + U) / 2. Median absolute percentage error: median |M − P| / P × 100% for positive P. Signed bias: median (M − P) / P × 100%. Relative interval width: median (U − L) / P. Also report MAE in transaction currency. Record zero or invalid predictions separately and disclose exclusions. Report a 95% Wilson interval for coverage and account for clustering by handle where repeated sales are dependent.</p></section><section class="doc-section"><h2>Comparative baselines</h2><p>Use a platform-level historical median and a length-group median calculated only from earlier observations. Compare all methods on the same test set to determine whether Valuation AI improves on simple benchmarks. Broad ranges can inflate coverage, so coverage must be considered alongside width and error. Publish sample size, dates, model version, metrics and limitations after testing; until then no specific accuracy percentage can be claimed.</p></section><section class="doc-section"><h2>How to cite</h2><p>SovaZone Research. Valuation AI accuracy: independent evaluation protocol. 2026-12-08. <a href="/en/research/valuation-ai-accuracy-methodology">https://sovazone.com/en/research/valuation-ai-accuracy-methodology</a>. Proposed protocol; not a validation result.</p></section><section class="doc-section"><h2>Related research</h2><p><a href="/en/research/methodology">Methodology</a> · <a href="/en/research/username-length-and-price">Length and price</a> · <a href="/en/research/username-semantic-category-prices">Semantic categories</a> · <a href="/en/tools/username-value">Valuation AI</a></p></section></div></div></main><div id="footer-placeholder"></div></div><script src="/script.js"></script></body></html>
