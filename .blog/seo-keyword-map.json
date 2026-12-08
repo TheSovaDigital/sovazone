@@ -340,29 +340,8 @@
       "rule": "Telegram — оценка и информация о коллекционных именах, не товар SovaZone."
     }
   ],
-  "competitors": [
-    {
-      "url": "https://takehandles.com/instagram-usernames",
-      "finding": "Каталог по длине и словарным именам; локализация RU/EN, отдельные посадочные и статьи."
-    },
-    {
-      "url": "https://usernames.today/instagram-usernames",
-      "finding": "Отдельная посадочная Instagram, каталог и страницы по редкости."
-    },
-    {
-      "url": "https://handles.gg/usernames/instagram",
-      "finding": "Каталог, поиск имени, оповещения и запросы на конкретные варианты."
-    },
-    {
-      "url": "https://www.hopperhq.com/tools/instagram-name-checker/",
-      "finding": "Информационный спрос на проверку имени обслуживается интерактивным инструментом."
-    },
-    {
-      "url": "https://www.toolselite.com/instagram-username-checker/",
-      "finding": "Проверка формата без обещания достоверно определить доступность."
-    }
-  ],
-  "competitor_scope": "Qualitative public search results, not a rank tracker or comprehensive competitor audit. Competitor claims not independently verified.",
+  "competitors": [],
+  "competitor_scope": "No verified direct commercial competitors identified. Search visibility does not establish ownership, successful delivery or legitimacy. Require independent evidence before benchmarking. User-reported concerns and third-party risk signals are not proof of fraud.",
   "rules": {
     "protected": [
       "/",
@@ -374,7 +353,8 @@
     "noindex": "Не создавать новые индексируемые страницы только ради вариации ключа",
     "validation": "Проверить существование локализованных ссылок, уникальный intent, официальные правила платформ, SEO audit",
     "metrics": "GSC query impressions are not monthly market search volume. No estimated volumes invented. Russian/Yandex volumes not verified.",
-    "future": "Проверить каннибализацию после появления новых URL в индексе; не переносить primary URL без доказательств."
+    "future": "Проверить каннибализацию после появления новых URL в индексе; не переносить primary URL без доказательств.",
+    "competitor_validation": "Separate search references from verified commercial competitors. Never use unverified inventory, asking prices or self-reported sales as market transactions."
   },
   "topic_map": [
     {
@@ -2066,6 +2046,53 @@
       "keyword_status": "editorial candidate; volume and overlap require verification",
       "intent": "informational",
       "primary_cluster": "ideas"
+    }
+  ],
+  "unverified_market_sites": [
+    {
+      "url": "https://takehandles.com/instagram-usernames",
+      "classification": "search-overlap-only; excluded from commercial benchmarks",
+      "ownership_and_delivery": "unverified",
+      "user_report": "User reports non-delivery after payment and refusal to demonstrate control; allegations not independently established.",
+      "evidence": [
+        "https://www.scamadviser.com/check-website/takehandles.com"
+      ],
+      "restriction": "Do not use listing prices, inventory, claimed sales, guarantees or reputation as verified data; no endorsement."
+    },
+    {
+      "url": "https://usernames.today/instagram-usernames",
+      "classification": "search-overlap-only; excluded from commercial benchmarks",
+      "ownership_and_delivery": "unverified",
+      "user_report": "User reports non-delivery after payment and refusal to demonstrate control; allegations not independently established.",
+      "evidence": [
+        "https://usernames.today/about?lang=en",
+        "https://gridinsoft.com/online-virus-scanner/url/oge-market",
+        "https://www.trustpilot.com/review/oge.market"
+      ],
+      "restriction": "Do not use listing prices, inventory, claimed sales, guarantees or reputation as verified data; no endorsement."
+    },
+    {
+      "url": "https://handles.gg/usernames/instagram",
+      "classification": "search-overlap-only; excluded from commercial benchmarks",
+      "ownership_and_delivery": "unverified",
+      "user_report": "User reports non-delivery after payment and refusal to demonstrate control; allegations not independently established.",
+      "evidence": [
+        "https://www.trustpilot.com/review/handles.gg",
+        "https://handles.gg/about"
+      ],
+      "restriction": "Do not use listing prices, inventory, claimed sales, guarantees or reputation as verified data; no endorsement."
+    }
+  ],
+  "search_reference_sites": [
+    {
+      "url": "https://www.hopperhq.com/tools/instagram-name-checker/",
+      "finding": "Информационный спрос на проверку имени обслуживается интерактивным инструментом.",
+      "classification": "informational search reference, not verified commercial competitor"
+    },
+    {
+      "url": "https://www.toolselite.com/instagram-username-checker/",
+      "finding": "Проверка формата без обещания достоверно определить доступность.",
+      "classification": "informational search reference, not verified commercial competitor"
     }
   ]
 }
