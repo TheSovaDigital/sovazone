@@ -1,0 +1,71 @@
+name: Apply approved GitHub and founder identity links
+on:
+  push:
+    branches: ['editorial/approved-founder-github-2026-12-08']
+    paths: ['.github/workflows/apply-approved-founder.yml']
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          python3 -m pip install --quiet beautifulsoup4
+          python3 - <<'PY'
+          import runpy,json,copy
+          mod=runpy.run_path('scripts/check-structured-data.py')
+          BLOCK=mod['BLOCK']
+          ORG_ID=mod['ORG_ID']
+          github='https://github.com/TheSovaZone'
+          linkedin='https://www.linkedin.com/in/sovazone/'
+          founder={'@type':'Person','@id':'https://sovazone.com/#founder','sameAs':[linkedin]}
+          pages=mod['read_pages']()
+          mod['check'](pages)
+          prior=mod['shared_entities'](pages)[ORG_ID]
+          assert len(prior['sameAs'])==18 and github not in prior['sameAs']
+          assert 'founder' not in prior and linkedin not in prior['sameAs']
+          expected=copy.deepcopy(prior)
+          expected['sameAs'].append(github)
+          expected['founder']=founder
+          changed=0
+          for url,path,source,title,blocks in pages:
+              def replace(m):
+                  old=json.loads(m[2])
+                  new=copy.deepcopy(old)
+                  found=0
+                  for n in mod['iter_nodes'](new):
+                      if n.get('@id')==ORG_ID and 'Organization' in mod['types'](n):
+                          assert n==prior,(path,'existing organization differs')
+                          n.clear()
+                          n.update(copy.deepcopy(expected))
+                          found+=1
+                  if not found:return m[0]
+                  assert found==1
+                  return m[1]+'\n'+json.dumps(new,ensure_ascii=False,indent=2).replace('<',r'\u003c')+'\n'+m[3]
+              result=BLOCK.sub(replace,source)
+              if result==source:continue
+              assert BLOCK.sub('',result)==BLOCK.sub('',source),path
+              path.write_bytes(result.encode('utf-8'))
+              changed+=1
+          checked=mod['read_pages']()
+          mod['check'](checked)
+          count=0
+          for _,path,_,_,blocks in checked:
+              for n in mod['iter_nodes'](blocks):
+                  if n.get('@id')==ORG_ID and 'Organization' in mod['types'](n):
+                      assert n==expected,path
+                      count+=1
+          assert changed==count and changed>0
+          print('FOUNDER_LINKS_VERIFIED',json.dumps({'pages':len(checked),'changed':changed,'organization_sameAs':len(expected['sameAs']),'founder_sameAs':founder['sameAs']},ensure_ascii=False))
+          PY
+          python3 scripts/site-seo-audit.py
+          node scripts/test-homepage-preview-schema.mjs
+          node scripts/test-static-blog-seo.mjs
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- '*.html'
+          git rm .github/workflows/apply-approved-founder.yml
+          git commit -m "seo: add approved public GitHub and founder LinkedIn identity links"
+          git push origin HEAD:editorial/approved-founder-github-2026-12-08
