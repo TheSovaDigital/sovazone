@@ -70,3 +70,7 @@ Unsuccessful standard recovery attempts over several months do not automatically
 Browse the [username catalogue](/en/usernames) for ready-made options. For **one exact occupied username**, see [Custom Username](/en/services/custom-username). For difficult account issues or destination-account questions, [request a private consultation](/en/services/consultation).
 
 Our approach is built around preliminary assessment, individual terms, and confidential support.
+
+### Research and valuation
+
+For a distinction between asking prices and individual buyer value, see the [December catalog report](/en/research/instagram-username-prices-2026-12) and [research on individual username value](/en/research/premium-username-buyer-value). The [Instagram username valuation tool](/en/tools/instagram-username-value) provides an estimate, not a verified sale price or confirmation of transferability.
