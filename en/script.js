@@ -74,6 +74,77 @@
     else window.addEventListener("load", setFallback, { once: true });
   }
 
+
+  // First-party interaction taxonomy. Never send entered handles, form values,
+  // link query parameters, contact details or user-entered text.
+  function installInteractionAnalytics() {
+    if (window.__sovaInteractionsInstalled) return;
+    window.__sovaInteractionsInstalled = true;
+    function sourceContext() {
+      var path = location.pathname.replace(/\.html$/, "").replace(/\/$/, "") || "/";
+      var lang = /^\/en(?:\/|$)/.test(path) ? "en" : "ru";
+      var route = path.replace(/^\/en(?=\/|$)/, "") || "/";
+      var section = /^\/post(?:\/|$)|^\/articles(?:\/|$)|^\/blog$/.test(route) ? "blog" :
+        /^\/usernames$|^\/username\//.test(route) ? "catalog" :
+        /^\/services(?:\/|$)/.test(route) ? "services" :
+        /^\/tools\//.test(route) ? "valuation" :
+        route === "/" ? "home" : "other";
+      return { sz_language: lang, sz_source_section: section };
+    }
+    function send(name, destination) {
+      try {
+        initAnalytics();
+        var params = sourceContext();
+        params.sz_destination = destination;
+        params.send_to = "G-EWEJZZM70H";
+        window.gtag("event", name, params);
+      } catch (_) { /* Analytics must never interfere with navigation. */ }
+    }
+    function onLink(event) {
+      if (!event.isTrusted || event.type === "auxclick" && event.button !== 1 ||
+          event.type === "click" && event.button !== 0) return;
+      var node = event.target;
+      var anchor = node && typeof node.closest === "function" ? node.closest("a[href]") : null;
+      if (!anchor || anchor.hasAttribute("download")) return;
+      var url;
+      try { url = new URL(anchor.href, location.href); } catch (_) { return; }
+      if (!/^https?:$/.test(url.protocol)) return;
+      var route = url.pathname.replace(/\.html$/, "").replace(/\/$/, "");
+      if (url.hostname === "t.me" || url.hostname === "telegram.me") {
+        var account = route.toLowerCase().replace(/^\//, "");
+        if (account === "sovads") send("sz_telegram_contact_click", "support");
+        else if (["sovazone","sovadigital","sovausername"].indexOf(account) !== -1)
+          send("sz_telegram_channel_click", account === "sovausername" ? "username_channel" : "brand_channel");
+        return;
+      }
+      if (url.origin !== location.origin) return;
+      route = route.replace(/^\/en(?=\/|$)/, "");
+      var current = location.pathname.replace(/\.html$/, "").replace(/\/$/, "").replace(/^\/en(?=\/|$)/, "");
+      if (route === current) return;
+      if (route === "/usernames") send("sz_catalog_click", "catalog");
+      else if (/^\/username\/[^/]+$/.test(route)) send("sz_username_detail_click", "detail");
+      else if (/^\/services(?:\/[a-z-]+)?$/.test(route)) {
+        var service = route.split("/")[2] || "overview";
+        var known = ["custom-username","username-sale","verification","account-help","recovery-after-hack","consultation","overview"];
+        if (known.indexOf(service) !== -1) send("sz_service_click", service);
+      } else if (/^\/tools\/(?:instagram-|tiktok-|telegram-)?username-value$/.test(route)) {
+        var platform = route.match(/\/(instagram|tiktok|telegram)-username-value$/);
+        send("sz_valuation_click", platform ? platform[1] : "overview");
+      } else if (route === "/sell") send("sz_sell_guide_click", "sell_guide");
+    }
+    document.addEventListener("click", onLink, true);
+    document.addEventListener("auxclick", onLink, true);
+    document.addEventListener("submit", function (event) {
+      if (!event.isTrusted) return;
+      var form = event.target;
+      var tool = form && typeof form.closest === "function" ? form.closest("[data-username-value-tool]") : null;
+      if (!tool || !form.matches("form.uv-form")) return;
+      var platform = tool.getAttribute("data-platform");
+      if (["instagram","tiktok","telegram"].indexOf(platform) !== -1)
+        send("sz_valuation_submit", platform);
+    }, true);
+  }
+
   function buildCounterpartPath(targetLang) {
     var path = window.location.pathname || "/";
     var search = window.location.search || "";
@@ -226,6 +297,8 @@
       if (e.key === "Escape" && side.classList.contains("is-open")) closeMenu();
     });
   }
+
+  installInteractionAnalytics();
 
   Promise.all([
     inject("header-placeholder", "/en/header.html"),
