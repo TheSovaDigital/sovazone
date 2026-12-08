@@ -1,0 +1,42 @@
+name: Verify deployed contextual links
+on:
+  push:
+    branches: ['editorial/live-links-check-2026-12-08']
+    paths: ['.github/workflows/live-links-check.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 -m pip install --quiet beautifulsoup4
+          python3 - <<'PY'
+          import json, re, urllib.request, concurrent.futures
+          from pathlib import Path
+          from bs4 import BeautifulSoup
+          base='https://sovazone.com'
+          entries=json.loads(Path('.blog/editorial-calendar.json').read_text())['entries'][:10]
+          def check(item):
+              prefix, slug = item
+              url=base+'/'+prefix+'post/'+slug
+              md=Path(prefix+'content/blog/'+slug+'.md').read_text()
+              expected=set(re.findall(r'\]\((/[^)]+)\)',md.strip().split('\n\n')[-1]))
+              assert expected, 'No contextual links in repository'
+              req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0 SovaZone-Link-QA','Cache-Control':'no-cache'})
+              with urllib.request.urlopen(req,timeout=20) as res:
+                  status=res.status
+                  doc=BeautifulSoup(res.read(),'html.parser')
+              article=doc.select_one('#post-content')
+              assert article is not None
+              actual={n.get('href') for n in article.find_all('a')}
+              assert status==200 and expected.issubset(actual), (url, status, sorted(expected-actual))
+              return (url,status,len(expected))
+          jobs=[(prefix,e['slug']) for e in entries for prefix in ('','en/')]
+          with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+              results=list(pool.map(check,jobs))
+          for r in results: print('LIVE_LINKS_OK',*r)
+          print('VERIFIED',len(results),'pages',sum(r[2] for r in results),'contextual links')
+          PY
