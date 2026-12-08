@@ -1,0 +1,56 @@
+name: Verify live SovaZone launch
+on:
+  push:
+    branches: ['editorial/live-check-2026-12-08']
+    paths: ['.github/workflows/live-check-launch.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check live indexes, twenty articles and ten covers
+        run: |
+          python3 - <<'PY'
+          import concurrent.futures, json, urllib.request, re, hashlib
+          from pathlib import Path
+          base='https://sovazone.com'
+          entries=json.loads(Path('.blog/editorial-calendar.json').read_text())['entries'][:10]
+          def check(job):
+              path,kind,entry=job
+              try:
+                  request=urllib.request.Request(base+path,headers={'User-Agent':'Mozilla/5.0 SovaZone-Release-QA','Cache-Control':'no-cache'})
+                  with urllib.request.urlopen(request, timeout=20) as response:
+                      data=response.read()
+                      status=response.status
+                      mime=response.headers.get('Content-Type','')
+                  assert status==200, status
+                  if kind=='html':
+                      body=data.decode('utf-8')
+                      assert '<link rel="canonical" href="'+base+path+'">' in body, 'canonical mismatch'
+                      assert '/image/blog/'+entry['slug']+'.webp' in body, 'cover mismatch'
+                      assert 'schema-article' in body, 'article schema missing'
+                  elif kind=='image':
+                      assert hashlib.sha256(data).hexdigest()==entry['cover_sha256'], 'image hash mismatch'
+                  else:
+                      ids={x['slug'] for x in json.loads(data)}
+                      assert all(e['slug'] in ids for e in entries), 'missing launch entries'
+                  return (path,status,'PASS',mime)
+              except Exception as err:
+                  return (path,'ERROR',str(err),'')
+          jobs=[]
+          for e in entries:
+              for prefix in ('','/en'):
+                  jobs.append((prefix+'/post/'+e['slug'],'html',e))
+              jobs.append(('/image/blog/'+e['slug']+'.webp','image',e))
+          for prefix in ('','/en'):
+              jobs.append((prefix+'/content/blog/index.json','index',None))
+          with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+              results=list(pool.map(check,jobs))
+          for row in results: print(json.dumps(row,ensure_ascii=False))
+          passed=sum(r[2]=='PASS' for r in results)
+          print('LIVE_VERIFIED',passed,'of',len(results))
+          assert passed==len(results)
+          PY
