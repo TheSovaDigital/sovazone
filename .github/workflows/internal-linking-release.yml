@@ -1,0 +1,39 @@
+name: Validate SovaZone contextual links
+on:
+  push:
+    branches: ['editorial/internal-linking-2026-12-08']
+    paths: ['.github/workflows/internal-linking-release.yml']
+permissions:
+  contents: write
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          python3 -m pip install --quiet beautifulsoup4
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          links=json.loads("{\"buy-beautiful-instagram-username\":[\"Если вы пока определяете стиль имени, начните с [идей красивых никнеймов](/post/instagram-username-ideas). Перед выбором конкретного варианта проверьте [доступность имени](/post/instagram-username-availability) и ознакомьтесь с [разбором рисков покупки](/post/instagram-username-purchase-risks).\",\"If you are still exploring naming styles, start with our [Instagram username ideas](/en/post/instagram-username-ideas). Check [username availability](/en/post/instagram-username-availability) and read the [purchase considerations guide](/en/post/instagram-username-purchase-risks) before deciding.\"],\"buy-short-instagram-username\":[\"Если важна не только длина, сравните [критерии красивого никнейма](/post/buy-beautiful-instagram-username). Для выбранных вариантов используйте [проверку доступности](/post/instagram-username-availability).\",\"If length is not your only priority, compare our [guide to choosing an aesthetic handle](/en/post/buy-beautiful-instagram-username). For shortlisted names, follow the [availability checks](/en/post/instagram-username-availability).\"],\"instagram-username-availability\":[\"Если видимого профиля нет, но имя отклоняется, разберитесь, [почему никнейм может оставаться недоступным](/post/instagram-username-unavailable). Для поиска альтернатив используйте [идеи никнеймов](/post/instagram-username-ideas).\",\"If the profile is not visible but Instagram rejects the handle, learn [why a username may remain unavailable](/en/post/instagram-username-unavailable). Use our [naming ideas](/en/post/instagram-username-ideas) to find alternatives.\"],\"instagram-username-unavailable\":[\"Начните с [проверки доступности никнейма](/post/instagram-username-availability). Если выбрать новое имя всё-таки необходимо, изучите [порядок смены username](/post/instagram-username-change), прежде чем менять действующий профиль.\",\"Start with the [username availability guide](/en/post/instagram-username-availability). If you need a replacement handle, review the [username change process](/en/post/instagram-username-change) before editing an established profile.\"],\"instagram-username-ideas\":[\"Следующий шаг после создания списка — [проверка доступности каждого имени](/post/instagram-username-availability). Если наиболее удачный вариант занят, сравните [критерии выбора премиального никнейма](/post/buy-beautiful-instagram-username).\",\"After creating a shortlist, [check each username's availability](/en/post/instagram-username-availability). If your favorite name is taken, compare our [premium naming considerations](/en/post/buy-beautiful-instagram-username).\"],\"instagram-account-suspended-appeal\":[\"Если ограничение связано с захватом аккаунта, используйте [руководство по восстановлению после смены почты](/post/instagram-hacked-email-changed). Если проблема только в охватах, начните с [диагностики ограничений рекомендаций](/post/instagram-shadowban-check).\",\"If the suspension followed an account takeover, consult our [guide to recovery after an email change](/en/post/instagram-hacked-email-changed). If you can still log in and only reach has declined, start with [recommendation restriction diagnostics](/en/post/instagram-shadowban-check).\"],\"instagram-hacked-email-changed\":[\"Если после взлома появилось уведомление о приостановке, прочитайте [порядок подачи апелляции](/post/instagram-account-suspended-appeal). Для дальнейшей профилактики используйте [руководство по защите аккаунта](/articles/instagram-account-security).\",\"If Instagram suspended the profile after the takeover, review the [appeal process](/en/post/instagram-account-suspended-appeal). For prevention, see our [Instagram security guide](/en/articles/instagram-account-security).\"],\"instagram-shadowban-check\":[\"Если вместо ограничения рекомендаций вы полностью потеряли доступ, используйте [руководство по апелляции при приостановке аккаунта](/post/instagram-account-suspended-appeal).\",\"If you have lost access entirely rather than experiencing a reach restriction, see our [account suspension appeal guide](/en/post/instagram-account-suspended-appeal).\"],\"instagram-username-change\":[\"До подтверждения смены изучите [проверку доступности имени](/post/instagram-username-availability) и [причины недоступности username](/post/instagram-username-unavailable).\",\"Before confirming the change, read our [availability checks](/en/post/instagram-username-availability) and [guide to unavailable usernames](/en/post/instagram-username-unavailable).\"],\"username-seller-verification\":[\"Для оценки конкретного имени полезны [критерии выбора короткого никнейма](/post/buy-short-instagram-username) и [сравнение готового варианта с индивидуальным подбором](/post/instagram-username-purchase-risks).\",\"To assess a particular name, see our [short username selection guide](/en/post/buy-short-instagram-username) and [comparison of listed options and individual naming requests](/en/post/instagram-username-purchase-risks).\"]}")
+          for slug,paras in links.items():
+              for prefix,para in zip(('', 'en/'),paras):
+                  p=Path(prefix+'content/blog/'+slug+'.md')
+                  s=p.read_text()
+                  if para not in s:
+                      p.write_text(s.rstrip()+'\n\n'+para+'\n')
+          
+          PY
+          node scripts/prerender-blog.mjs
+          node scripts/test-static-blog-seo.mjs
+          node scripts/test-homepage-preview-schema.mjs
+          python3 scripts/site-seo-audit.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for slug in buy-beautiful-instagram-username buy-short-instagram-username instagram-username-availability instagram-username-unavailable instagram-username-ideas instagram-account-suspended-appeal instagram-hacked-email-changed instagram-shadowban-check instagram-username-change username-seller-verification; do
+            git add "content/blog/$slug.md" "en/content/blog/$slug.md" "post/$slug.html" "en/post/$slug.html"
+          done
+          git rm .github/workflows/internal-linking-release.yml
+          git commit -m "seo: rebuild validated contextual links in ten bilingual articles"
+          git push origin HEAD:editorial/internal-linking-2026-12-08
