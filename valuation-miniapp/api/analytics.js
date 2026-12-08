@@ -1,6 +1,7 @@
 // Privacy-preserving, append-only metrics for @ValuationAiBot.
 // Username queries, prices, IP addresses and Telegram IDs are never written to analytics blobs.
 import crypto from 'node:crypto';
+import {readWebsiteStats} from '../lib/website-analytics.js';
 
 const PREFIX='valuation-bot/events/';
 const TYPES=new Set(['bot_start','bot_registered','app_open','estimate_success']);
@@ -173,5 +174,6 @@ export async function collectStats({list,get},now=new Date(),caps={users:3000,ev
 }
 export async function readProductionStats(){
   const {list,get}=await import('@vercel/blob');
-  return collectStats({list,get});
+  const [bot,website]=await Promise.all([collectStats({list,get}),readWebsiteStats()]);
+  return {...bot,website};
 }
