@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://sovazone.com/</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://sovazone.com/about</loc>
@@ -22,7 +22,7 @@
   </url>
   <url>
     <loc>https://sovazone.com/faq</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-11-10</lastmod>
   </url>
   <url>
     <loc>https://sovazone.com/guarantees</loc>
@@ -31,6 +31,10 @@
   <url>
     <loc>https://sovazone.com/how-to-buy</loc>
     <lastmod>2026-11-09</lastmod>
+  </url>
+  <url>
+    <loc>https://sovazone.com/miniapp/index</loc>
+    <lastmod>2026-11-25</lastmod>
   </url>
   <url>
     <loc>https://sovazone.com/privacy</loc>
@@ -46,11 +50,11 @@
   </url>
   <url>
     <loc>https://sovazone.com/services</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-11-10</lastmod>
   </url>
   <url>
     <loc>https://sovazone.com/services/account-help</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-11-10</lastmod>
   </url>
   <url>
     <loc>https://sovazone.com/services/consultation</loc>
@@ -58,7 +62,7 @@
   </url>
   <url>
     <loc>https://sovazone.com/services/custom-username</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-11-10</lastmod>
   </url>
   <url>
     <loc>https://sovazone.com/services/recovery-after-hack</loc>
@@ -66,7 +70,7 @@
   </url>
   <url>
     <loc>https://sovazone.com/services/username-sale</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-11-10</lastmod>
   </url>
   <url>
     <loc>https://sovazone.com/services/verification</loc>
@@ -74,22 +78,26 @@
   </url>
   <url>
     <loc>https://sovazone.com/tools/instagram-username-value</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-11-26</lastmod>
   </url>
   <url>
     <loc>https://sovazone.com/tools/telegram-username-value</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-11-26</lastmod>
   </url>
   <url>
     <loc>https://sovazone.com/tools/tiktok-username-value</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-11-26</lastmod>
   </url>
   <url>
     <loc>https://sovazone.com/tools/username-value</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-11-11</lastmod>
   </url>
   <url>
     <loc>https://sovazone.com/usernames</loc>
     <lastmod>2026-11-09</lastmod>
+  </url>
+  <url>
+    <loc>https://sovazone.com/valuation-miniapp/index</loc>
+    <lastmod>2026-11-26</lastmod>
   </url>
 </urlset>
