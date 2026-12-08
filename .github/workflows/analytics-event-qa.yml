@@ -1,0 +1,19 @@
+name: SovaZone interaction analytics QA
+on:
+  pull_request:
+    branches: [main]
+    paths: ['script.js','en/script.js','scripts/test-interaction-analytics.mjs','.github/workflows/analytics-event-qa.yml']
+  push:
+    branches: [main]
+    paths: ['script.js','en/script.js','scripts/test-interaction-analytics.mjs','.github/workflows/analytics-event-qa.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          node --check script.js
+          node --check en/script.js
+          node scripts/test-interaction-analytics.mjs
