@@ -1,7 +1,7 @@
 // Authenticated valuation proxy. Raw username is forwarded but NEVER recorded in analytics.
 import {verifyTelegramInitData} from './verify-telegram.js';
 import {getProductionStore} from './subscriber-store.js';
-import {recordEvent} from './analytics.js';
+import {recordEvent,parseExecutionMetrics} from './analytics.js';
 
 export const config={maxDuration:60};
 export async function handleEstimate(req,res,forcedPlatform=null,{store,upstreamFetch=fetch,record=recordEvent}={}){
@@ -34,7 +34,10 @@ export async function handleEstimate(req,res,forcedPlatform=null,{store,upstream
     if(!result||typeof result!=='object')return res.status(502).json({error:'Valuation engine unavailable'});
     if(!upstream.ok)return res.status(upstream.status>=400&&upstream.status<=599?upstream.status:502).json({error:String(result.error||'Valuation failed').slice(0,180)});
     if(result.username&&('priceMin' in result||'priceMinTon' in result)){
-      try{await record({userId:identity.id,type:'estimate_success',platform,source:'direct'});}
+      try{
+        const raw=upstream.headers?.get('X-Sova-Estimate-Metrics');
+        await record({userId:identity.id,type:'estimate_success',platform,source:'direct',...(parseExecutionMetrics(raw)?{execution:raw}:{})});
+      }
       catch(e){console.error('Valuation analytics write failed',e?.message);}
     }
     return res.status(200).json(result);
