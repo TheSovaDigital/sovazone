@@ -3,6 +3,16 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/research/index",
+      "destination": "/research/",
+      "permanent": true
+    },
+    {
+      "source": "/en/research/index",
+      "destination": "/en/research/",
+      "permanent": true
+    },
+    {
       "source": "/admin",
       "destination": "/admin/",
       "permanent": false
