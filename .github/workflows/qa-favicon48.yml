@@ -1,0 +1,55 @@
+name: Verify existing favicon on public pages
+on:
+  push:
+    branches: ['editorial/qa-favicon48-public-2026-12-08']
+    paths: ['.github/workflows/qa-favicon48.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          python3 - <<'PY'
+          import hashlib,struct,re,time,subprocess,concurrent.futures,xml.etree.ElementTree as ET
+          from pathlib import Path
+          from urllib.request import Request,urlopen
+          BASE='https://sovazone.com'
+          OLD='c7e7743813bce55366d18a31d75f46fb410a4e7c'
+          NEW='d8f8b0f99d541c1ef4d5be1776a3bc4de6405676'
+          tag='<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">'
+          files=subprocess.check_output(['git','diff','--name-only',OLD,NEW],text=True).splitlines()
+          assert len(files)==196 and all(f.endswith('.html') for f in files),files
+          for f in files:
+              old=subprocess.check_output(['git','show',OLD+':'+f]).decode()
+              new=Path(f).read_bytes().decode()
+              assert new.replace(tag,'',1)==old,f
+          print('ONLY_FAVICON_LINK_CHANGED',len(files),flush=True)
+          def get(url):
+              with urlopen(Request(url,headers={'User-Agent':'Mozilla/5.0 SovaZone QA','Cache-Control':'no-cache'}),timeout=15) as r:
+                  assert r.status==200
+                  return r.read()
+          img=get(BASE+'/favicon-48x48.png')
+          assert img==Path('favicon-48x48.png').read_bytes()
+          assert struct.unpack('>II',img[16:24])==(48,48)
+          print('LIVE_PNG_MATCH',hashlib.sha256(img).hexdigest(),flush=True)
+          ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}
+          urls={e.text for f in ['sitemap-pages.xml','sitemap-articles.xml','sitemap-blog.xml','sitemap-usernames.xml','en/sitemap.xml'] for e in ET.parse(f).findall('s:url/s:loc',ns)}
+          pending=sorted(urls)
+          def check(u):
+              try:return u,tag in get(u).decode()
+              except Exception:return u,False
+          for attempt in range(8):
+              with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
+                  result=list(pool.map(check,pending))
+              pending=[u for u,ok in result if not ok]
+              print('PENDING',len(pending),flush=True)
+              if not pending:break
+              time.sleep(10)
+          assert not pending,pending
+          print('LIVE_FAVICON_TOTAL',len(urls),flush=True)
+          PY
