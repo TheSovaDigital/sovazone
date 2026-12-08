@@ -24,6 +24,12 @@ This first-party index lists the canonical publications on the SovaZone website.
 | [Username prices by semantic category](https://sovazone.com/en/research/username-semantic-category-prices) | [Семантические категории](https://sovazone.com/research/username-semantic-category-prices) | Exploratory catalog analysis |
 | [Valuation AI accuracy: evaluation protocol](https://sovazone.com/en/research/valuation-ai-accuracy-methodology) | [Протокол проверки Valuation AI](https://sovazone.com/research/valuation-ai-accuracy-methodology) | Proposed protocol, no measured accuracy |
 
+## Archived report with DOI
+
+SovaZone Research. (2026). *Instagram username prices: December 2026* (Version 1.0). Zenodo. https://doi.org/10.5281/zenodo.24968467
+
+[Public Zenodo record](https://zenodo.org/records/24968467). English PDF, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The PDF includes the DOI and disclosure of AI assistance. This archival deposit does not imply independent peer review. The Russian website article is a companion language version, not a separate sample.
+
 ## Selected findings and their interpretation
 
 - The December 8, 2026 Instagram catalog snapshot contains 31 active listings and a median asking price of USD 650. This describes one seller's catalog, not completed sales or the entire market.
