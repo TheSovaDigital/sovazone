@@ -11,6 +11,12 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Verify static site audit after sitemap fix
+        run: |
+          python3 -m pip install --quiet beautifulsoup4
+          python3 scripts/site-seo-audit.py
       - name: Check public sitemap URLs, canonical and refreshed content
         run: |
           set -euo pipefail
@@ -32,10 +38,14 @@ jobs:
           else:
               raise RuntimeError('Public definition content not yet deployed')
           maps=[x.text for x in ET.fromstring(get(base+'/sitemap.xml')[2]).findall('s:sitemap/s:loc',ns)]
-          urls=set()
-          for sm in maps:
-              assert sm.startswith(base+'/')
-              urls.update(x.text for x in ET.fromstring(get(sm)[2]).findall('s:url/s:loc',ns))
+          for attempt in range(8):
+              urls=set()
+              for sm in maps:
+                  assert sm.startswith(base+'/')
+                  urls.update(x.text for x in ET.fromstring(get(sm)[2]).findall('s:url/s:loc',ns))
+              if not any(urllib.parse.urlsplit(u).path.startswith(('/miniapp/','/valuation-miniapp/')) for u in urls): break
+              time.sleep(8)
+          else: raise RuntimeError('Sitemap correction not yet publicly visible')
           class Head(HTMLParser):
               def __init__(self):
                   super().__init__(); self.canon=[]; self.robots=[]
