@@ -4,7 +4,7 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 from collections import defaultdict, Counter
 from urllib.parse import urlparse, unquote
-import re, json, xml.etree.ElementTree as ET
+import re, json, subprocess, sys, xml.etree.ElementTree as ET
 
 ROOT=Path(".")
 files=sorted(x for x in ROOT.rglob("*.html") if not any(z in x.parts for z in (".git","node_modules","miniapp","valuation-miniapp")))
@@ -147,5 +147,6 @@ found={key:len(entries) for key,entries in issues.items() if key in fatal and en
 if found:
  print("SEO_AUDIT_FAILED",json.dumps(found,ensure_ascii=False))
  raise SystemExit(1)
+subprocess.run([sys.executable, "scripts/check-structured-data.py"], check=True)
 print("SEO_AUDIT_OK",len(public),"public static HTML pages and",len(mdFiles),"blog Markdown files")
 
