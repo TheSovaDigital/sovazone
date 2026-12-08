@@ -1,0 +1,105 @@
+name: Publish planned bilingual articles with approved library covers
+on:
+  push:
+    branches: ['editorial/blog-*', 'draft/blog-*']
+    paths: ['.blog/library-publish-request.json']
+permissions:
+  contents: write
+concurrency:
+  group: planned-blog-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: ${{ github.event.head_commit == null || !contains(github.event.head_commit.removed, '.blog/library-publish-request.json') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Validate calendar, original covers, and article requests
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          git merge-base --is-ancestor origin/main HEAD || { echo 'Branch must include latest main; rebase or recreate'; exit 1; }
+          python3 -m pip install --quiet pillow beautifulsoup4
+          python3 - <<'PY'
+          import json, hashlib, pathlib, re, datetime
+          from PIL import Image
+          from zoneinfo import ZoneInfo
+          P=pathlib.Path
+          plan=json.loads(P('.blog/editorial-calendar.json').read_text())
+          manifest=json.loads(P('.blog/cover-library/manifest.json').read_text())
+          entries={a['slug']:a for a in plan['entries']}
+          assets={a['id']:a for a in manifest['assets']}
+          assert len(entries)==len(assets)==130
+          assert len({e['cover_id'] for e in entries.values()})==130
+          request=json.loads(P('.blog/library-publish-request.json').read_text())
+          slugs=request['slugs']
+          assert isinstance(slugs,list) and 1<=len(slugs)<=10 and len(set(slugs))==len(slugs)
+          reviewed=request.get('editorially_reviewed_cover_ids',[])
+          indexes=[json.loads(P(f'{prefix}content/blog/index.json').read_text()) for prefix in ('','en/')]
+          published={p['slug'] for index in indexes for p in index}
+          # Prevent using identical cover bytes for different slugs, including existing site images.
+          existing_hashes={}
+          for path in P('image/blog').glob('*'):
+              if path.is_file():
+                  existing_hashes[hashlib.sha256(path.read_bytes()).hexdigest()]=path.name
+          today=datetime.datetime.now(ZoneInfo('Asia/Yerevan')).date().isoformat()
+          pending=[]
+          for slug in slugs:
+              assert re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*',slug)
+              assert slug in entries and slug not in published, 'Unknown or already published slug: '+slug
+              e=entries[slug]; a=assets[e['cover_id']]
+              assert e['date']<=today, 'Article is not due'
+              assert a['approval']=='user-approved' and a['status']=='ready'
+              assert e['cover_file']==a['file'] and e['cover_sha256']==a['sha256']
+              if e['cover_match']=='broad':
+                  assert a['id'] in reviewed, 'Check broad visual match before publication'
+              p=P('.blog/cover-library')/a['file']
+              assert p.resolve().is_relative_to(P('.blog/cover-library/covers/ready').resolve())
+              data=p.read_bytes()
+              digest=hashlib.sha256(data).hexdigest()
+              assert digest==a['sha256'] and digest not in existing_hashes, 'Cover checksum/reuse failure'
+              with Image.open(p) as im:
+                  assert im.format=='WEBP' and im.size==(1774,887) and im.info.get('xmp')
+                  im.verify()
+              dest=P('image/blog')/(slug+'.webp')
+              assert not dest.exists()
+              for prefix in ('','en/'):
+                  md=P(prefix+'content/blog')/(slug+'.md')
+                  assert md.is_file(), 'Missing bilingual article: '+str(md)
+                  raw=md.read_text()
+                  front=raw.split('---',2)[1]
+                  assert re.search(r'^date:\s*'+re.escape(today)+r'\s*$',front,re.M), 'Use real release date'
+              existing_hashes[digest]=dest.name
+              pending.append((dest,data))
+          for dest,data in pending:
+              dest.write_bytes(data)
+          P('/tmp/sovazone-publish-slugs').write_text('\n'.join(slugs)+'\n')
+          print('LIBRARY_VALIDATED',len(slugs))
+          PY
+      - name: Build bilingual articles and SEO
+        run: |
+          set -euo pipefail
+          while IFS= read -r slug; do node scripts/publish-blog-bilingual.mjs "$slug"; done < /tmp/sovazone-publish-slugs
+          node scripts/prerender-blog.mjs
+          python3 scripts/prepare-seo-release.py
+          node scripts/generate-feeds.mjs
+          node scripts/test-static-blog-seo.mjs
+          node scripts/test-homepage-preview-schema.mjs
+          python3 scripts/site-seo-audit.py
+          find scripts -name '*.mjs' -type f -print0 | xargs -0 -r -n1 node --check
+      - name: Commit validated release and remove consumed request
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          while IFS= read -r slug; do
+            git add "image/blog/${slug}.webp" "content/blog/${slug}.md" "en/content/blog/${slug}.md" "post/${slug}.html" "en/post/${slug}.html"
+          done < /tmp/sovazone-publish-slugs
+          git add content/blog/index.json en/content/blog/index.json sitemap-blog.xml en/sitemap.xml feed.xml rss.xml blog-feed.xml articles-feed.xml en/feed.xml en/rss.xml en/blog-feed.xml en/articles-feed.xml
+          git rm .blog/library-publish-request.json
+          git diff --cached --stat
+          git commit -m "blog: publish validated planned bilingual articles with library covers"
+          git push origin "HEAD:$GITHUB_REF_NAME"
