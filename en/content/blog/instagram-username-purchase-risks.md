@@ -16,7 +16,7 @@ SovaZone works with listed usernames and individually reviewed custom requests, 
 
 ## Ready-made usernames from the catalogue
 
-If you are open to several names, start with the [SovaZone catalogue](/en/usernames). It features short, rare, and dictionary-style handles for Instagram and other supported platforms.
+If you are open to several names, start with the [Instagram usernames for sale catalog](/en/usernames). For context, see the [SovaZone Username Price Index](/en/research/username-price-index), which tracks dated asking prices from our own catalog, not completed sales. It features short, rare, and dictionary-style handles for Instagram and other supported platforms.
 
 We confirm the specific offering and its conditions before proceeding. A listed handle should not be confused with a custom project aimed at securing one exact name.
 

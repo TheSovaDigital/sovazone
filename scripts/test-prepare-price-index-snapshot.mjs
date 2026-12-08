@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {summarize} from './prepare-price-index-snapshot.mjs';
+const card=(id,price,sold,ru)=>'<article class="username-card"><a class="username-name-link" href="/en/username/'+id+'"><div class="username-name">@'+(sold?'o0*':id)+'</div></a><a class="username-link" href="x">'+(sold?(ru?'Продан':'Sold'):'instagram.com/'+id)+'</a><div class="username-price">'+price+'$</div></article>';
+const fixture=ru=>card('abc',100,false,ru)+card('abcdef',200,false,ru)+card('o05',2500,true,ru);
+const result=summarize(fixture(true),fixture(false),'2027-01-08');
+assert.equal(result.active_listings,2);assert.equal(result.excluded_sold_listings,1);
+assert.equal(result.median_asking_price,150);assert.equal(result.sum_asking_prices,300);
+assert.throws(()=>summarize(fixture(true),fixture(false).replace('200$','201$'),'2027-01-08'));
+assert.throws(()=>summarize(fixture(true),fixture(false)+card('abc',100,false,false),'2027-01-08'));
+assert.throws(()=>summarize(fixture(true),fixture(false),'2027-02-30'));
+assert.ok(!JSON.stringify(result).includes('abcdef'));assert.ok(!JSON.stringify(result).includes('o05'));
+console.log('SOVA_SNAPSHOT_PREPARATION_PASS');

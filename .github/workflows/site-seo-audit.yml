@@ -16,6 +16,8 @@ on:
       - 'scripts/test-static-blog-seo.mjs'
       - 'scripts/test-homepage-preview-schema.mjs'
       - 'scripts/test-price-index.mjs'
+      - 'scripts/prepare-price-index-snapshot.mjs'
+      - 'scripts/test-prepare-price-index-snapshot.mjs'
       - 'research/data/price-index/**'
       - 'scripts/prerender-blog.mjs'
       - '.github/workflows/site-seo-audit.yml'
@@ -44,7 +46,9 @@ jobs:
           node scripts/prerender-blog.mjs
           node scripts/test-static-blog-seo.mjs
       - name: Research price index consistency
-        run: node scripts/test-price-index.mjs
+        run: |
+          node scripts/test-price-index.mjs
+          node scripts/test-prepare-price-index-snapshot.mjs
       - name: JavaScript syntax
         run: |
           find . -path ./.git -prune -o -name '*.js' -type f -print0 | xargs -0 -r -n1 node --check
