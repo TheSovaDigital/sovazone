@@ -1,0 +1,42 @@
+name: Verify approved commercial updates live
+on:
+  push:
+    branches: ['editorial/qa-approved-commercial-2026-12-08']
+    paths: ['.github/workflows/qa-approved-commercial.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from urllib.request import Request, urlopen
+          import time, re, html
+          paths=['en/usernames','services/username-sale','en/services/username-sale','services/custom-username','en/services/custom-username','services/consultation','en/services/consultation']
+          def signature(s):
+              return (re.search(r'<title>(.*?)</title>',s).group(1), re.search(r'<meta name="description" content="([^"]*)"',s).group(1), re.findall(r'<p class="doc-lead"[^>]*>\s*([\s\S]*?)\s*</p>',s), re.findall(r'<a class="service-section-ask"[^>]*>([^<]*)</a>',s))
+          for attempt in range(7):
+              failures=[]
+              for p in paths:
+                  try:
+                      req=Request('https://sovazone.com/'+p,headers={'User-Agent':'Mozilla/5.0 SovaZone QA','Cache-Control':'no-cache'})
+                      with urlopen(req,timeout=15) as r:
+                          status=r.status
+                          body=r.read().decode()
+                      assert status==200
+                      assert signature(body)==signature(Path(p+'.html').read_text()),'metadata or approved copy differs'
+                      print('LIVE_APPROVED',p,status)
+                  except Exception as e:
+                      failures.append((p,str(e)))
+              if not failures:
+                  print('LIVE_APPROVED_TOTAL',len(paths))
+                  break
+              print('RETRY',failures)
+              time.sleep(8)
+          else:
+              raise RuntimeError(str(failures))
+          PY
