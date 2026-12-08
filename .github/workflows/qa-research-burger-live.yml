@@ -1,0 +1,44 @@
+name: Verify Research burger changes on production
+on:
+  push:
+    branches: ['editorial/qa-research-burger-live-2026-12-08']
+    paths: ['.github/workflows/qa-research-burger-live.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from urllib.request import Request,urlopen
+          import concurrent.futures,time,re
+          base='https://sovazone.com'
+          paths=['/header.html','/en/header.html']+[p+'/research'+s for p in ('','/en') for s in ('','/instagram-username-prices-2026-12','/methodology')]
+          def verify(path):
+              try:
+                  with urlopen(Request(base+path,headers={'User-Agent':'Mozilla/5.0 SovaZone QA','Cache-Control':'no-cache'}),timeout=20) as r:
+                      assert r.status==200
+                      s=r.read().decode()
+                  f=Path(path.lstrip('/')+('' if path.endswith('.html') else '.html')).read_text()
+                  if path.endswith('header.html'):
+                      assert s==f,'header differs'
+                      assert 'sz-research-dropdown" data-side-dropdown' in s
+                  else:
+                      assert re.search(r'<main\b[\s\S]*?</main>',s)[0]==re.search(r'<main\b[\s\S]*?</main>',f)[0],'main differs'
+                      assert '<div class="doc-meta">' not in s
+                  return path,None
+              except Exception as e:return path,str(e)
+          pending=paths
+          for i in range(12):
+              with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool: results=list(pool.map(verify,pending))
+              pending=[p for p,e in results if e]
+              for p,e in results:print('LIVE_OK' if e is None else 'RETRY',p,e or '',flush=True)
+              if not pending:break
+              time.sleep(8)
+          assert not pending,pending
+          print('RESEARCH_BURGER_LIVE_VERIFIED',len(paths),flush=True)
+          PY
