@@ -1,0 +1,20 @@
+{
+  "slug": "instagram-username-allowed-characters",
+  "scheduled_date": "2026-12-26",
+  "cover_id": "sz-034",
+  "cover_sha256": "2045d6588d801c7743bd8af4b854283b06f3a75896e418ba65a1c7732097674b",
+  "stage": "draft_review_required",
+  "prepared_on": "2026-12-08",
+  "title_ru": "Какие символы разрешены в никнеймах Instagram",
+  "title_en": "Allowed characters in Instagram usernames",
+  "description_ru": "Разберитесь, какие символы обычно используются в Instagram username, чем отличается отображаемое имя и как проверить формат.",
+  "description_en": "Understand Instagram handle character formats, display names and how to check a candidate before changing your profile.",
+  "body_ru": "Имя пользователя Instagram используется в адресе профиля и упоминаниях. Отображаемое имя — отдельное поле. Именно это различие объясняет, почему красивый текст с эмодзи в шапке профиля не обязательно подходит для username.\n\n## Какие символы используются в username\n\nОбычный формат включает латинские буквы, цифры, точки и нижние подчёркивания. Пробелы и эмодзи не следует считать допустимыми символами адреса. Дополнительные ограничения на длину и размещение знаков проверяйте в актуальном интерфейсе Instagram: требования могут изменяться.\n\n## Почему правильный формат не гарантирует регистрацию\n\nДаже корректная комбинация может быть занята, зарезервирована или ограничена. Внешний сервис способен проверить синтаксис, но не заменить решение платформы. Отдельно проверьте [доступность никнейма](/post/instagram-username-availability).\n\n## Как избежать неудобного написания\n\nСравните простое слово, слово с понятным модификатором и сокращение. Не добавляйте несколько точек или цифр лишь ради формальной уникальности. Попросите другого человека набрать имя на телефоне после устной подсказки.\n\n## Что делать, если Instagram отклоняет имя\n\nСначала проверьте сообщение приложения, точное написание и текущие требования в [справочном центре Instagram](https://help.instagram.com/). Не подтверждайте смену действующего username только ради проверки. Для эстетичного варианта используйте [идеи никнеймов](/post/instagram-username-ideas), а различия между знаками оцените по [руководству о точках и цифрах](/post/username-dots-underscores-numbers-brand).",
+  "body_en": "An Instagram username appears in the profile URL and mentions. The display name is a separate field. Decorative text or emoji that looks good in a profile heading is not necessarily valid in a handle.\n\n## Characters normally used in handles\n\nThe usual format includes Latin letters, numbers, periods and underscores. Do not assume that spaces or emoji can be used in the profile URL. Check the current Instagram interface for additional length and punctuation constraints, because requirements can change.\n\n## Valid format does not mean available\n\nA correctly formatted candidate may still be taken, reserved or restricted. An external tool may validate syntax but cannot replace the platform's decision. Follow our [username availability guide](/en/post/instagram-username-availability) for the separate eligibility question.\n\n## Avoid awkward spelling\n\nCompare a simple word, a word with a meaningful modifier and an abbreviation. Do not add repeated punctuation or numbers just to create a different spelling. Ask someone to type the name on a phone after hearing it aloud.\n\n## If Instagram rejects the candidate\n\nRead the exact in-app notice, verify the spelling and review the current [Instagram Help Center](https://help.instagram.com/). Do not save a change to an established handle merely to test a new one. Use our [username ideas](/en/post/instagram-username-ideas) and [punctuation and numbers guide](/en/post/username-dots-underscores-numbers-brand) to refine the shortlist.",
+  "review_before_publish": [
+    "verify current official sources and localized internal links",
+    "check overlap with existing posts and search intent",
+    "set actual date in public frontmatter",
+    "use approved cover from calendar"
+  ]
+}

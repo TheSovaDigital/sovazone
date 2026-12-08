@@ -1,0 +1,20 @@
+{
+  "slug": "musician-stage-name",
+  "scheduled_date": "2026-12-23",
+  "cover_id": "sz-023",
+  "cover_sha256": "a6848b1ae82e6dda28560979adf4384a03a430b7d6924d5393e01f7ed9f7407d",
+  "stage": "draft_review_required",
+  "prepared_on": "2026-12-08",
+  "title_ru": "Как выбрать сценический псевдоним для музыканта",
+  "title_en": "How to choose a stage name for a musician",
+  "description_ru": "Как музыканту выбрать сценическое имя, проверить звучание, поиск, соцсети и возможные конфликты с другими артистами.",
+  "description_en": "Choose a stage name for music that works in spoken recommendations, search, credits and social media.",
+  "body_ru": "Сценический псевдоним должен работать не только на обложке трека. Его будут произносить ведущие, вводить слушатели в поиск и указывать организаторы концертов. Поэтому название артиста следует выбирать вместе с его цифровой идентичностью.\n\n## Сформулируйте характер проекта\n\nЗапишите три ассоциации с музыкой: настроение, жанр, образ или культурный контекст. Определите, будет ли псевдоним использоваться на одном языке или международно. Не привязывайтесь к одному жанру, если планируете развиваться в разных направлениях.\n\n## Проверьте звучание и поиск\n\nПопросите нескольких людей записать услышанное имя. Затем проверьте, какие артисты и проекты уже появляются по этому запросу в поиске и на музыкальных сервисах. Учитывайте похожие написания и произношение. Свободный username не означает, что сценическое имя уникально.\n\n## Подготовьте единую систему названий\n\nРазделите сценическое имя и технические адреса аккаунтов. Не обязательно менять само имя, если один из username занят. Можно подобрать согласованный доступный модификатор. Сравните варианты через [руководство по единому имени](/post/cross-platform-username).\n\n## Учитывайте юридические риски\n\nДо релиза проверьте совпадения и сходные товарные знаки в [базе ВОИС](https://www.wipo.int/ru/web/global-brand-database/index) и соответствующих национальных реестрах. Отсутствие результата не является гарантией юридической безопасности.\n\nУтвердите написание до оформления дистрибуции и рекламы, сохраните список официальных ссылок. Если нужна помощь с названием, воспользуйтесь [консультацией SovaZone](/services/consultation).",
+  "body_en": "A stage name needs to work beyond the cover art. Radio hosts will say it aloud, listeners will type it into search and promoters will include it in listings. Choose the artist name alongside its digital identity.\n\n## Define the character of the project\n\nWrite down three associations with your music: mood, genre, image or cultural context. Decide whether the name needs to work internationally. Avoid tying your entire identity to one genre if your music may evolve.\n\n## Test pronunciation and discoverability\n\nAsk several people to write the name after hearing it. Search for artists and projects already associated with the same or similar spellings on music services and search engines. An available social handle does not establish a unique artist name.\n\n## Build a coherent naming system\n\nSeparate the artist's display name from account handles. You do not necessarily need to rename the artist because a handle is taken. A consistent, available modifier may be more practical. Read our [cross-platform identity guide](/en/post/cross-platform-username) to compare options.\n\n## Screen legal conflicts\n\nBefore release, search for similar trademarks in the [WIPO Global Brand Database](https://www.wipo.int/en/web/global-brand-database) and relevant national registers. No search result is a guarantee of legal clearance.\n\nFinalize the spelling before distribution and promotional materials, then maintain a list of official links. A [SovaZone consultation](/en/services/consultation) can help you evaluate naming alternatives.",
+  "review_before_publish": [
+    "verify current official sources and localized internal links",
+    "check overlap with existing posts and search intent",
+    "set actual date in public frontmatter",
+    "use approved cover from calendar"
+  ]
+}
