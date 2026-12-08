@@ -1,0 +1,57 @@
+name: Verify approved Research release on production
+on:
+  push:
+    branches: ['editorial/qa-research-live-2026-12-08']
+    paths: ['.github/workflows/qa-research-live.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import re,json,time,concurrent.futures
+          from pathlib import Path
+          from urllib.request import Request,urlopen
+          import xml.etree.ElementTree as ET
+          base='https://sovazone.com'
+          routes=[p+'/research'+s for p in ('','/en') for s in ('','/instagram-username-prices-2026-12','/methodology')]
+          files=['/header.html','/footer.html','/en/header.html','/en/footer.html','/sitemap-pages.xml','/en/sitemap.xml']
+          block=re.compile(r'<script\b[^>]*\btype=["\x27]application/ld\+json["\x27][^>]*>([\s\S]*?)</script\s*>',re.I)
+          def get(path):
+              req=Request(base+path,headers={'User-Agent':'Mozilla/5.0 SovaZone Release QA','Cache-Control':'no-cache'})
+              with urlopen(req,timeout=20) as r:
+                  assert r.status==200
+                  return r.read().decode()
+          def schemas(s):return [json.loads(m[1]) for m in block.finditer(s)]
+          def verify(path):
+              try:
+                  live=get(path)
+                  if path in routes:
+                      repo=Path(path.lstrip('/')+'.html').read_text()
+                      assert schemas(live)==schemas(repo),'schema mismatch'
+                      assert re.search(r'<main\b[\s\S]*?</main>',live)[0]==re.search(r'<main\b[\s\S]*?</main>',repo)[0],'content mismatch'
+                      assert 'noindex' not in re.search(r'<meta name="robots"[^>]*>',live)[0]
+                      assert 'href="'+base+path+'"' in live
+                  elif path.endswith('.xml'):
+                      locs={n.text for n in ET.fromstring(live).findall('{*}url/{*}loc')}
+                      expected={base+p for p in routes if p.startswith('/en/')==path.startswith('/en/')}
+                      assert expected<=locs,'missing sitemap URLs'
+                  else:
+                      root='/en/research' if path.startswith('/en/') else '/research'
+                      assert live.count('href="'+root+'"')==(2 if 'header' in path else 1)
+                  return path,None
+              except Exception as e:return path,str(e)
+          pending=routes+files
+          for attempt in range(12):
+              with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:results=list(pool.map(verify,pending))
+              pending=[p for p,e in results if e]
+              for p,e in results:print('RESEARCH_LIVE_OK' if not e else 'RESEARCH_RETRY',p,e or '',flush=True)
+              if not pending:break
+              time.sleep(8)
+          assert not pending,pending
+          print('RESEARCH_RELEASE_VERIFIED',len(routes),'pages and',len(files),'navigation/sitemap files',flush=True)
+          PY
