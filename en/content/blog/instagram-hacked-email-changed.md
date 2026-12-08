@@ -37,3 +37,5 @@ Have your original username, former contact details and the approximate time of 
 Record the exact error and keep responses from official support. [SovaZone post-hack assistance](/en/services/recovery-after-hack) can help assess your options and organize the case, but successful recovery cannot be guaranteed. Never share login codes, passwords or email access with a third party.
 
 For current instructions, use the [Instagram Help Center](https://help.instagram.com/).
+
+If Instagram suspended the profile after the takeover, review the [appeal process](/en/post/instagram-account-suspended-appeal). For prevention, see our [Instagram security guide](/en/articles/instagram-account-security).

@@ -35,3 +35,5 @@ Avoid chains of username changes intended to transfer a handle to another accoun
 Correct links on your website, other platforms, business listings and replaceable QR codes. Announce the new address to your audience and check old links. A username change alone does not guarantee higher reach.
 
 If the change is part of a rebrand, consider the [full transition cost](/en/post/username-rebrand-cost). A [SovaZone naming consultation](/en/services/consultation) can help you compare candidate names before changing an established profile.
+
+Before confirming the change, read our [availability checks](/en/post/instagram-username-availability) and [guide to unavailable usernames](/en/post/instagram-username-unavailable).

@@ -37,3 +37,5 @@ Our [username effectiveness testing guide](/en/post/username-effectiveness-testi
 Check Instagram and every other platform relevant to your launch. Use the [Instagram Help Center](https://help.instagram.com/) to review the current username requirements. A profile missing from search does not guarantee the name can be registered.
 
 If your favorite spelling is unavailable, avoid adding random numbers by default. Compare meaningful alternatives. Explore the [SovaZone catalog](/en/usernames) for naming styles or request a [consultation](/en/services/consultation) if you need a professional shortlist.
+
+After creating a shortlist, [check each username's availability](/en/post/instagram-username-availability). If your favorite name is taken, compare our [premium naming considerations](/en/post/buy-beautiful-instagram-username).

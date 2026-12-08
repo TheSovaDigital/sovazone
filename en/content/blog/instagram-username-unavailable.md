@@ -35,3 +35,5 @@ If the name is business-critical, assess potential trademark conflicts. Even own
 Try a meaningful brand modifier or another concise spelling. Verify it on your required platforms before ordering printed materials or launching advertising.
 
 For individual naming help, [contact SovaZone](/en/services/custom-username). Instagram's [Terms of Use](https://help.instagram.com/581066165581870) prohibit username purchases and transfers; a consultation cannot override those restrictions.
+
+Start with the [username availability guide](/en/post/instagram-username-availability). If you need a replacement handle, review the [username change process](/en/post/instagram-username-change) before editing an established profile.

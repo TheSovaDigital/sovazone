@@ -38,3 +38,5 @@ Explore the types of names in the [SovaZone catalog](/en/usernames) or request a
 Never give someone your password, backup codes or login tokens. A screenshot showing a handle does not prove that a person has the authority to dispose of it. Guaranteed delivery, claims of immunity from enforcement and high-pressure payment requests are warning signs.
 
 The goal is to choose a memorable digital identity that supports your project. Evaluate available names and the real cost of alternatives before considering an individual naming consultation.
+
+If you are still exploring naming styles, start with our [Instagram username ideas](/en/post/instagram-username-ideas). Check [username availability](/en/post/instagram-username-availability) and read the [purchase considerations guide](/en/post/instagram-username-purchase-risks) before deciding.

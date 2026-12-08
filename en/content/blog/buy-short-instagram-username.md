@@ -38,3 +38,5 @@ The [SovaZone Valuation AI tool](/en/tools/username-value) can help organize eva
 Instagram's [Terms of Use](https://help.instagram.com/581066165581870) prohibit buying, selling or transferring usernames. Short handles are not exempt. Do not give a seller your account password, email access or authentication codes.
 
 Browse the types of names in the [catalog](/en/usernames) and consider a [custom naming consultation](/en/services/custom-username) if you need a shortlist for a specific project. Available alternatives, actual constraints and individual feasibility matter more than a promised transfer.
+
+If length is not your only priority, compare our [guide to choosing an aesthetic handle](/en/post/buy-beautiful-instagram-username). For shortlisted names, follow the [availability checks](/en/post/instagram-username-availability).
