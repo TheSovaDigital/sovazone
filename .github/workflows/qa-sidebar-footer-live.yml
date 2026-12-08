@@ -1,0 +1,39 @@
+name: Verify aligned sidebar and footer in production
+on:
+  push:
+    branches: ['editorial/qa-sidebar-footer-live-2026-12-08']
+    paths: ['.github/workflows/qa-sidebar-footer-live.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from urllib.request import Request,urlopen
+          import concurrent.futures,time
+          paths=['header.html','en/header.html','footer.html','en/footer.html']
+          def verify(p):
+              try:
+                  with urlopen(Request('https://sovazone.com/'+p,headers={'User-Agent':'Mozilla/5.0 SovaZone QA','Cache-Control':'no-cache'}),timeout=20) as r:
+                      assert r.status==200
+                      s=r.read().decode()
+                  assert s==Path(p).read_text(),'not yet updated'
+                  if p.endswith('header.html'):assert 'sz-side__group--research' in s and 'sz-research-dropdown" data-side-dropdown' not in s
+                  else:assert 'https://t.me/ValuationAiBot' in s
+                  return p,None
+              except Exception as e:return p,str(e)
+          pending=paths
+          for i in range(15):
+              with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:results=list(pool.map(verify,pending))
+              pending=[p for p,e in results if e]
+              for p,e in results:print('LIVE_OK' if e is None else 'RETRY',p,e or '',flush=True)
+              if not pending:break
+              time.sleep(8)
+          assert not pending,pending
+          print('SIDEBAR_FOOTER_LIVE_VERIFIED',len(paths),flush=True)
+          PY
