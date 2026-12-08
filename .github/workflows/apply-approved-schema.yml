@@ -10,7 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: |
+      - name: Correct and audit JSON-LD (attribute-order independent)
+        run: |
           set -euo pipefail
           python3 -m pip install --quiet beautifulsoup4
           python3 scripts/check-structured-data.py --fix

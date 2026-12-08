@@ -2,6 +2,7 @@
 """Check page-specific JSON-LD and shared SovaZone identities; --fix is explicit."""
 import argparse, collections, html, json, re
 from pathlib import Path
+from bs4 import BeautifulSoup
 from urllib.parse import urlsplit
 import xml.etree.ElementTree as ET
 
@@ -50,10 +51,10 @@ def read_pages():
     pages=[]
     for url in urls:
         path=pagefile(url)
-        source=path.read_text(encoding="utf-8")
+        source=path.read_bytes().decode("utf-8")
         title=html.unescape(re.search(r"<title>([\s\S]*?)</title>",source,re.I).group(1)).strip()
-        canonical=re.search(r'<link\b[^>]*rel="canonical"[^>]*href="([^"]+)"',source,re.I)
-        assert canonical and norm(html.unescape(canonical[1]))==norm(url),path
+        canonical=BeautifulSoup(source,"html.parser").find("link",rel="canonical")
+        assert canonical and norm(canonical.get("href",""))==norm(url),path
         blocks=[json.loads(m[2]) for m in BLOCK.finditer(source)]
         assert blocks, f"Missing JSON-LD: {path}"
         pages.append((url,path,source,title,blocks))
@@ -102,7 +103,7 @@ def update_blocks(url,title,blocks,shared,allurls):
             if local(v) and norm(base_id(v))!=norm(url):
                 mapping[base_id(v)]=url
     def rewrite_ref(v):
-        if not local(v): return v
+        if not local(v) or v in shared: return v
         base=base_id(v)
         if base not in mapping: return v
         return mapping[base]+v[len(base):]
