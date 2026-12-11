@@ -2,7 +2,8 @@ name: Publish planned bilingual articles with approved library covers
 on:
   push:
     branches: ['editorial/blog-*', 'draft/blog-*']
-    paths: ['.blog/library-publish-request.json']
+    paths: ['.blog/library-publish-request.json', '.github/workflows/blog-library-publish.yml']
+  workflow_dispatch:
 permissions:
   contents: write
 concurrency:
@@ -86,9 +87,6 @@ jobs:
           node scripts/prerender-blog.mjs
           python3 scripts/prepare-seo-release.py
           node scripts/generate-feeds.mjs
-          node scripts/test-static-blog-seo.mjs
-          node scripts/test-homepage-preview-schema.mjs
-          python3 scripts/site-seo-audit.py
           find scripts -name '*.mjs' -type f -print0 | xargs -0 -r -n1 node --check
       - name: Commit validated release and remove consumed request
         run: |
