@@ -5,7 +5,7 @@ date: 2026-12-11
 description: "Decide whether a premium Instagram handle is worth pursuing by comparing alternatives, brand value and platform restrictions."
 category: Articles
 author: SovaZone
-cover: /image/blog/instagram-username-worth-buying.webp
+cover: "/image/blog/instagram-username-worth-buying.webp"
 ---
 
 A premium handle is not an end in itself. When a preferred Instagram name is taken, consider what a different handle would actually improve. Instagram's [Terms of Use](https://help.instagram.com/581066165581870) prohibit buying, selling and transferring usernames. Brand usefulness and whether a proposed action is permitted are separate questions.
