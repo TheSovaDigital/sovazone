@@ -1,0 +1,146 @@
+#!/usr/bin/env python3
+"""Independent, bounded recovery of already reviewed calendar publication requests."""
+import datetime as dt
+import json
+import os
+from pathlib import Path
+import re
+import sys
+import time
+from urllib.error import HTTPError, URLError
+from urllib.parse import quote, urlencode
+from urllib.request import Request, urlopen
+from zoneinfo import ZoneInfo
+
+ROOT = Path(".")
+SITE = "https://sovazone.com"
+WORKFLOW = "blog-library-publish.yml"
+PREFIXES = ("", "en/")
+
+
+def read(path):
+    return json.loads((ROOT / path).read_text(encoding="utf-8"))
+
+
+def api(path, payload=None):
+    req = Request(
+        "https://api.github.com/repos/" + os.environ["GITHUB_REPOSITORY"] + path,
+        data=None if payload is None else json.dumps(payload).encode(),
+        headers={"Authorization": "Bearer " + os.environ["GH_TOKEN"],
+                 "Accept": "application/vnd.github+json",
+                 "X-GitHub-Api-Version": "2022-11-28",
+                 "Content-Type": "application/json"},
+    )
+    with urlopen(req, timeout=20) as resp:
+        data = resp.read()
+        return json.loads(data) if data else None
+
+
+def check_public(entry):
+    slug = entry["slug"]
+    for prefix in PREFIXES:
+        path = prefix + "post/" + slug
+        expected = SITE + "/" + path
+        for attempt in range(2):
+            try:
+                with urlopen(Request(expected, headers={"User-Agent": "SovaZone-Release-Watchdog/1.0", "Cache-Control": "no-cache"}), timeout=20) as resp:
+                    html = resp.read(2_000_000).decode("utf-8", errors="replace")
+                    assert resp.status == 200 and 'text/html' in resp.headers.get("Content-Type", "")
+                    assert resp.url.rstrip("/") == expected
+                    assert re.search(r'<link\b[^>]*rel=["\']canonical["\'][^>]*href=["\']' + re.escape(expected) + r'["\']', html, re.I), path
+                    assert "/image/blog/" + slug + ".webp" in html, path
+                break
+            except (HTTPError, URLError, TimeoutError, AssertionError) as exc:
+                if attempt == 1:
+                    raise RuntimeError(f"Public page failed: {path}: {exc}") from exc
+                time.sleep(5)
+        with urlopen(Request(SITE + "/" + prefix + "content/blog/index.json", headers={"Cache-Control": "no-cache"}), timeout=20) as resp:
+            assert resp.status == 200
+            assert any(p["slug"] == slug for p in json.load(resp)), "Public index missing " + path
+    with urlopen(SITE + "/image/blog/" + slug + ".webp", timeout=20) as resp:
+        header = resp.read(12)
+        assert resp.status == 200 and "image/webp" in resp.headers.get("Content-Type", "")
+        assert header[:4] == b"RIFF" and header[8:12] == b"WEBP"
+    print("PUBLIC_VERIFIED", slug)
+
+
+def recover(entry):
+    slug = entry["slug"]
+    assert re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug)
+    branch = "editorial/blog-" + slug
+    ref = quote(branch, safe="")
+    try:
+        branch_info = api("/branches/" + ref)
+    except HTTPError as exc:
+        if exc.code == 404:
+            raise RuntimeError("Editorial preparation missing; no release branch for " + slug) from exc
+        raise
+    head = branch_info["commit"]["sha"]
+    # The trusted workflow must match main. Do not execute altered workflow code.
+    base = api("/contents/.github/workflows/" + WORKFLOW + "?ref=main")
+    candidate = api("/contents/.github/workflows/" + WORKFLOW + "?ref=" + ref)
+    assert base["sha"] == candidate["sha"], "Release branch workflow differs from main"
+    try:
+        request_file = api("/contents/.blog/library-publish-request.json?ref=" + ref)
+    except HTTPError as exc:
+        if exc.code == 404:
+            raise RuntimeError("No pending request: inspect existing build and PR for " + slug) from exc
+        raise
+    import base64
+    request = json.loads(base64.b64decode(request_file["content"]))
+    assert request["slugs"] == [slug], "Unexpected request"
+    # Never regenerate an outdated request or a draft that lacks editorial approval.
+    today = dt.datetime.now(ZoneInfo("Asia/Yerevan")).date().isoformat()
+    for prefix in PREFIXES:
+        article = api("/contents/" + prefix + "content/blog/" + slug + ".md?ref=" + ref)
+        raw = base64.b64decode(article["content"]).decode()
+        assert re.search(r"^date:\s*" + today + r"\s*$", raw.split("---", 2)[1], re.M), "Release date needs editorial update"
+    query = urlencode({"branch": branch, "head_sha": head, "per_page": 20})
+    runs = api("/actions/workflows/" + WORKFLOW + "/runs?" + query)["workflow_runs"]
+    if any(r["status"] != "completed" for r in runs):
+        print("RELEASE_BUILD_ACTIVE", slug)
+        return
+    if not runs:
+        api("/actions/workflows/" + WORKFLOW + "/dispatches", {"ref": branch})
+        print("RECOVERY_DISPATCHED", slug)
+        return
+    last = max(runs, key=lambda r: r["id"])
+    if last["conclusion"] in ("failure", "cancelled", "timed_out", "startup_failure") and last.get("run_attempt", 1) == 1:
+        api("/actions/runs/" + str(last["id"]) + "/rerun-failed-jobs", {})
+        print("RECOVERY_RETRIED", slug, last["id"])
+        return
+    raise RuntimeError(f"Release requires editor: {slug}, run {last['id']}, conclusion {last['conclusion']}")
+
+
+def main():
+    assert os.environ.get("GITHUB_REPOSITORY") == "TheSovaDigital/sovazone"
+    today = dt.datetime.now(ZoneInfo("Asia/Yerevan")).date().isoformat()
+    calendar = sorted(read(".blog/editorial-calendar.json")["entries"], key=lambda e: (e["date"], e["order"]))
+    indexes = [{p["slug"]: p for p in read(prefix + "content/blog/index.json")} for prefix in PREFIXES]
+    published = []
+    for entry in calendar:
+        if entry["date"] > today:
+            break
+        slug = entry["slug"]
+        in_indexes = [slug in index for index in indexes]
+        artifacts = [(ROOT / (prefix + "post/" + slug + ".html")).is_file() for prefix in PREFIXES]
+        cover = (ROOT / ("image/blog/" + slug + ".webp")).is_file()
+        flags = in_indexes + artifacts + [cover]
+        if all(flags):
+            published.append(entry)
+        elif any(flags):
+            raise RuntimeError("Partial release in main; repair, do not duplicate: " + slug)
+        else:
+            recover(entry)
+            return
+    if published:
+        check_public(published[-1])
+    print("CALENDAR_OK", len(published))
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception as exc:
+        print("::error::" + str(exc).replace("\n", " "), file=sys.stderr)
+        sys.exit(1)

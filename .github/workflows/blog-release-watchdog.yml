@@ -1,0 +1,43 @@
+name: Blog release watchdog
+on:
+  schedule:
+    - cron: '23 7,11,15 * * *'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/blog-release-watchdog.yml'
+      - 'scripts/blog-release-watchdog.py'
+      - 'scripts/test-blog-release-watchdog.py'
+permissions:
+  contents: read
+concurrency:
+  group: blog-release-watchdog-${{ github.event_name == 'pull_request' && github.ref || 'production' }}
+  cancel-in-progress: false
+jobs:
+  test:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/test-blog-release-watchdog.py
+  verify-and-recover:
+    if: github.event_name != 'pull_request'
+    permissions:
+      contents: read
+      actions: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Check calendar and recover interrupted build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/test-blog-release-watchdog.py
+          python3 scripts/blog-release-watchdog.py
