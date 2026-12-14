@@ -74,7 +74,14 @@ descs={
  "services/recovery-after-hack.html":"Помощь после взлома Instagram, Facebook, TikTok и других соцсетей: восстановление доступа и усиление защиты аккаунта.",
  "tools/username-value.html":"Оценка стоимости никнейма Instagram, TikTok или Telegram с SovaZone Valuation AI: длина, редкость, смысл, спрос и паттерны."
 }
+# Identical directory-index aliases serve the same canonical URL as flat pages.
+# Do not emit /section/index as an independent sitemap page.
+def is_identical_alias(p):
+ if p.name!="index.html" or p.parent==Path(".") or p.as_posix()=="en/index.html":return False
+ flat=Path(str(p.parent)+".html")
+ return flat.is_file() and (ROOT/p).read_bytes()==(ROOT/flat).read_bytes()
 pages=sorted(p.relative_to(ROOT) for p in ROOT.rglob("*.html") if is_public(p))
+pages=[p for p in pages if not is_identical_alias(p)]
 pageSet=set(pages)
 stats=Counter()
 # Only add reciprocal language tags when both localized STATIC pages exist.
