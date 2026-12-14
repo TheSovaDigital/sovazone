@@ -10,13 +10,35 @@
     <atom:link href="https://sovazone.com/feed.xml" rel="self" type="application/rss+xml" />
     <description>RSS-лента SovaZone: блог, статьи о никнеймах, digital identity, социальных сетях, безопасности аккаунтов и верификации.</description>
     <language>ru</language>
-    <lastBuildDate>Fri, 11 Dec 2026 09:29:07 GMT</lastBuildDate>
-    <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+    <lastBuildDate>Mon, 14 Dec 2026 13:15:29 GMT</lastBuildDate>
+    <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
     <image>
       <url>https://sovazone.com/logo.png</url>
       <title>SovaZone — статьи и блог</title>
       <link>https://sovazone.com/blog</link>
     </image>
+    <item>
+      <title>Почему Instagram не освобождает заброшенные никнеймы</title>
+      <link>https://sovazone.com/post/instagram-inactive-username-release</link>
+      <guid isPermaLink="true">https://sovazone.com/post/instagram-inactive-username-release</guid>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+      <dc:creator>SovaZone</dc:creator>
+      <category>Статьи</category>
+      <description><![CDATA[Почему отсутствие публикаций не означает освобождение username, как оценить видимость аккаунта и выбрать альтернативное имя.]]></description>
+      <content:encoded><![CDATA[<p>Пустой профиль с давней датой последнего поста может казаться заброшенным. Однако публичная активность — не то же самое, что состояние аккаунта в системах Instagram. Обычный посетитель не знает, когда владелец входил в профиль, переписывался или просматривал контент.</p>
+<h2>Что можно установить самостоятельно</h2>
+<p>Посмотрите, открывается ли профиль, совпадает ли точное написание и не изменился ли адрес. Запишите дату проверки. Не делайте вывод о владельце на основании числа подписчиков, отсутствия аватарки или публикаций.</p>
+<h2>Почему нет гарантированного срока освобождения</h2>
+<p>В <a href="https://help.instagram.com/513717858639392/">справочном центре Instagram</a> для занятого, внешне неактивного имени предлагается выбрать доступный вариант. Это не процедура принудительного освобождения имени и не обещание конкретного срока. Даже удаление профиля не доказывает, что имя немедленно станет доступным. <a href="https://help.instagram.com/581066165581870">Условия использования Instagram</a> также запрещают покупку, продажу и передачу username. Неактивность профиля не отменяет этих ограничений.</p>
+<h2>Как действовать, если имя важно для бренда</h2>
+<p>Составьте список из трёх вариантов: исходный, короткий модификатор деятельности и новое общее название. Для каждого оцените ссылки, произношение и доступность на других площадках. Если существуют реальные основания для защиты товарного знака или жалобы на выдачу себя за другое лицо, используйте только применимый официальный процесс и правдивую информацию. Не подавайте жалобы только ради получения имени.</p>
+<h2>Как избежать зависимости от одного username</h2>
+<p>Определите срок, после которого проект запускается под свободным вариантом. Сохраните основной бренд в отображаемом имени и на сайте. Подробнее — <a href="https://sovazone.com/post/instagram-username-unavailable">почему имя бывает недоступно</a> и <a href="https://sovazone.com/post/instagram-username-availability">как проверить альтернативы</a>.</p>
+<h2>Пример: запуск бренда без ожидания освобождения</h2>
+<p>Представим, что проект готовится к запуску через две недели, а точное имя занято профилем без свежих публикаций. Ожидание без конечной даты задерживает печать материалов и создание ссылок. Выберите свободное написание, которое легко произнести и проверить в приложении. После запуска не меняйте его без понятной причины. Если нужна помощь с выбором стратегии, <a href="https://sovazone.com/services/consultation">обсудите задачу с SovaZone</a>.</p>]]></content:encoded>
+      <enclosure url="https://sovazone.com/image/blog/instagram-inactive-username-release.webp" type="image/webp" length="0" />
+      <media:content url="https://sovazone.com/image/blog/instagram-inactive-username-release.webp" medium="image" />
+    </item>
     <item>
       <title>Стоит ли покупать никнейм в Instagram</title>
       <link>https://sovazone.com/post/instagram-username-worth-buying</link>

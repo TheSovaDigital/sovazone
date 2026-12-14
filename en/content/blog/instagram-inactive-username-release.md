@@ -5,7 +5,7 @@ date: 2026-12-14
 description: "Understand why an apparently inactive Instagram account does not automatically release its username and how to plan alternatives."
 category: Articles
 author: SovaZone
-cover: /image/blog/instagram-inactive-username-release.webp
+cover: "/image/blog/instagram-inactive-username-release.webp"
 ---
 
 A profile with no recent posts may look abandoned. Public activity, however, does not reveal the account's internal state. A visitor cannot reliably determine whether the owner has signed in, messaged someone or viewed content.
