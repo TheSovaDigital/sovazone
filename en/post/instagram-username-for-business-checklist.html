@@ -504,7 +504,7 @@
 
                   <div class="post-meta">
                     <span><span class="post-meta-label">Category</span><strong id="post-category">Articles</strong></span>
-                    <span><span class="post-meta-label">Published</span><strong id="post-date">No date</strong></span>
+                    <span><span class="post-meta-label">Published</span><strong id="post-date">November 10, 2026</strong></span>
                     <span><span class="post-meta-label">Author</span><strong id="post-author">SovaZone</strong></span>
                   </div>
 
@@ -682,7 +682,7 @@
       if (!value) return "No date";
       const date = new Date(value);
       if (Number.isNaN(date.getTime())) return value;
-      return date.toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric" });
+      return date.toLocaleDateString("en-US", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
     }
 
     function parseFrontmatter(text) {

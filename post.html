@@ -657,7 +657,7 @@
       if (!value) return "Без даты";
       const date = new Date(value);
       if (Number.isNaN(date.getTime())) return value;
-      return date.toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric" });
+      return date.toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
     }
 
     function parseFrontmatter(text) {

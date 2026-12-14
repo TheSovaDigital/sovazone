@@ -71,6 +71,9 @@ for(const lang of ['ru','en']){
       h=h.replace(anchor,anchor+'\n  '+alternates.join('\n  '));
     }
     h=h.replace(/(<h1 class="post-title" id="post-title" itemprop="headline">)[\s\S]*?(<\/h1>)/,(_m,a,b)=>a+esc(p.title)+b);
+    assert.match(p.date,/^\d{4}-\d{2}-\d{2}$/);
+    const releaseDate=new Intl.DateTimeFormat(lang==='ru'?'ru-RU':'en-US',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(p.date));
+    h=h.replace(/(<strong id="post-date">)[\s\S]*?(<\/strong>)/,(_m,a,b)=>a+esc(releaseDate)+b);
     h=h.replace(/(<div id="post-content" class="post-content post-state" itemprop="articleBody">)[\s\S]*?(<\/div>)/,(_m,a,b)=>a+markdown(read(pref+'content/blog/'+p.slug+'.md'))+b);
     h=h.replace('(params.get("slug") || "")','(params.get("slug") || window.location.pathname.split("/").filter(Boolean).at(-1) || "")');
     h=h.replace('const canonical = "'+site+'/'+pref+'post?slug=" + encodeURIComponent(slug);','const canonical = "'+site+'/'+pref+'post/" + encodeURIComponent(slug);');
