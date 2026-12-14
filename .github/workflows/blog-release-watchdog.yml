@@ -1,0 +1,26 @@
+name: Blog release watchdog
+on:
+  schedule:
+    - cron: '23 7,11,15 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: blog-release-watchdog
+  cancel-in-progress: false
+jobs:
+  verify-and-recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Check calendar and recover interrupted build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -m py_compile scripts/blog-release-watchdog.py
+          python3 scripts/blog-release-watchdog.py
