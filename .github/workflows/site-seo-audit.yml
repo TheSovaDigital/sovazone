@@ -14,6 +14,7 @@ on:
       - 'en/post/**'
       - 'vercel.json'
       - 'scripts/test-static-blog-seo.mjs'
+      - 'scripts/test-blog-publication-date.mjs'
       - 'scripts/test-homepage-preview-schema.mjs'
       - 'scripts/test-price-index.mjs'
       - 'scripts/prepare-price-index-snapshot.mjs'
@@ -44,6 +45,7 @@ jobs:
       - name: Prerendered blog SEO regressions
         run: |
           node scripts/prerender-blog.mjs
+          node scripts/test-blog-publication-date.mjs
           node scripts/test-static-blog-seo.mjs
       - name: Research price index consistency
         run: |

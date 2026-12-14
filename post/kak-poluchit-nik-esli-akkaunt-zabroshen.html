@@ -505,7 +505,7 @@
 
                   <div class="post-meta">
                     <span><span class="post-meta-label">Категория</span><strong id="post-category">Статьи</strong></span>
-                    <span><span class="post-meta-label">Опубликовано</span><strong id="post-date">Без даты</strong></span>
+                    <span><span class="post-meta-label">Опубликовано</span><strong id="post-date">3 апреля 2026 г.</strong></span>
                     <span><span class="post-meta-label">Автор</span><strong id="post-author">SovaZone</strong></span>
                   </div>
 
@@ -665,7 +665,7 @@
       if (!value) return "Без даты";
       const date = new Date(value);
       if (Number.isNaN(date.getTime())) return value;
-      return date.toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric" });
+      return date.toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
     }
 
     function parseFrontmatter(text) {
