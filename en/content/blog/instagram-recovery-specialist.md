@@ -5,7 +5,7 @@ date: 2026-12-17
 description: "When account recovery advice may help, what information to prepare and which promises are warning signs."
 category: Articles
 author: SovaZone
-cover: /image/blog/instagram-recovery-specialist.webp
+cover: "/image/blog/instagram-recovery-specialist.webp"
 ---
 
 Instagram access problems can arise from forgotten passwords, lost contact details, account takeover or moderation decisions. Identify the actual problem before paying for assistance.
