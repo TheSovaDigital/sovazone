@@ -5,7 +5,7 @@ date: 2026-12-20
 description: "Build a practical naming budget by comparing alternatives, rebranding costs and the business value of a memorable handle."
 category: Articles
 author: SovaZone
-cover: /image/blog/beautiful-username-budget.webp
+cover: "/image/blog/beautiful-username-budget.webp"
 ---
 
 An asking price for a rare handle is not the same as your naming budget. A business should calculate how much it can reasonably spend on its digital identity rather than treating an isolated listing as a benchmark. Instagram's [Terms of Use](https://srt.facebook.com/help/instagram/581066165581870/) prohibit username purchase and transfer.
