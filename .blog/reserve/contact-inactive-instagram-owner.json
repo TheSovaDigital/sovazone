@@ -1,0 +1,20 @@
+{
+  "slug": "contact-inactive-instagram-owner",
+  "scheduled_date": "2027-01-13",
+  "cover_id": "sz-105",
+  "cover_sha256": "1763107d412b0c2d6642ea22045c93213ffe00c73874a20c8e9234701c8d32d3",
+  "stage": "draft_review_required",
+  "prepared_on": "2026-12-21",
+  "title_ru": "Как уважительно связаться с владельцем неактивного аккаунта Instagram",
+  "title_en": "How to contact an inactive Instagram account owner respectfully",
+  "description_ru": "Когда уместно одно сообщение владельцу, чего не стоит запрашивать и как не поставить запуск проекта в зависимость от ответа.",
+  "description_en": "When one message is appropriate, what not to ask for and how to keep a launch from depending on a reply.",
+  "body_ru": "Отсутствие свежих публикаций не означает, что владелец не пользуется аккаунтом. Если причина написать не связана с покупкой или передачей имени, например вы хотите избежать путаницы между двумя проектами, можно использовать общедоступный контакт.\n\n## Выберите один канал\nПодойдёт личное сообщение или рабочая почта, которую владелец сам указал в профиле. Не ищите личный телефон и не пишите родственникам или коллегам. Если контакта нет, на этом остановитесь.\n\n## Коротко объясните причину\nПример: «Здравствуйте! Я запускаю проект с похожим названием и хочу избежать путаницы. Подскажите, этот профиль связан с вашим действующим проектом? Если неудобно отвечать, ничего страшного». Не просите пароль, коды или передачу адреса: [правила Instagram](https://srt.facebook.com/help/instagram/581066165581870/) запрещают попытки купить, продать или передать username.\n\n## Не откладывайте выбор имени\nНет ответа — не повторяйте просьбу и не подавайте жалобу только из-за молчания. Сохраните два свободных варианта и проверьте, как они читаются и ищутся. Что вообще известно об освобождении адресов, объясняем в [разборе политики неактивных имён](/post/instagram-inactive-username-release).",
+  "body_en": "A lack of recent posts does not mean the account is abandoned. If you have a reason unrelated to buying or transferring a handle, such as avoiding confusion between two projects, a single message through a published contact channel can be appropriate.\n\n## Use one channel\nChoose a direct message or an email address the owner has published for business inquiries. Do not hunt for a personal phone number or contact relatives and colleagues. If there is no published way to reach them, stop there.\n\n## Give a specific reason\nTry: “Hi, I’m launching a similarly named project and want to avoid confusion. Is this profile associated with an active project of yours? No worries if you prefer not to respond.” Do not ask for login details, security codes or a transfer. [Instagram's Terms](https://srt.facebook.com/help/instagram/581066165581870/) prohibit attempts to buy, sell or transfer usernames.\n\n## Set a fallback before reaching out\nChoose two alternatives and test their spelling and discoverability. Don't chase a reply or report a profile just because its owner hasn't responded. For the separate question of whether a handle becomes available, read the [inactive username policy guide](/en/post/instagram-inactive-username-release).",
+  "review_before_publish": [
+    "verify current official sources and localized internal links",
+    "check overlap with existing posts and search intent",
+    "set actual date in public frontmatter",
+    "use approved cover from calendar"
+  ]
+}

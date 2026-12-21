@@ -1,0 +1,20 @@
+{
+  "slug": "expensive-username-buying-mistakes",
+  "scheduled_date": "2027-01-19",
+  "cover_id": "sz-110",
+  "cover_sha256": "cbfe3b786a651179ad5f0a3c12153eb20c2f77507e79e3db393d68d5dc8f6efd",
+  "stage": "draft_review_required",
+  "prepared_on": "2026-12-21",
+  "title_ru": "Дорогое имя для бренда: ошибки до того, как вы вложите деньги",
+  "title_en": "Premium username mistakes: what to check before you spend",
+  "description_ru": "Как проверить запоминаемость имени, правила площадки и расходы на переход до того, как вы вложитесь в ребрендинг.",
+  "description_en": "Check recall, platform rules and transition costs before investing in a new brand identity.",
+  "body_ru": "Красивое имя не исправит слабую узнаваемость само по себе. Самые дорогие ошибки часто случаются до запуска: команда утверждает имя, печатает материалы и лишь потом обнаруживает, что пользователи не могут найти нужный профиль.\n\n## Ошибка 1. Оценивать имя только на макете\nПроведите тест без логотипа. Продиктуйте имя, попросите записать его, затем предложите найти нужный профиль. Запишите реальные ошибки: схожие буквы, другой бренд в поиске, лишние уточнения. Сравните с [методикой проверки имени](/post/username-effectiveness-testing).\n\n## Ошибка 2. Путать внешний вид профиля с доступностью адреса\nВидимый профиль не делает его адрес доступным вам. [Правила Instagram](https://srt.facebook.com/help/instagram/581066165581870/) запрещают попытки покупки, продажи или передачи username. Не стройте запуск на обещании, что занятый адрес освободится. Утвердите доступную альтернативу, которую можно использовать на ключевых площадках.\n\n## Ошибка 3. Забывать про переход\nПроверьте, какие адреса уже напечатаны, где размещены QR-коды и кто обновит ссылки у партнёров. Договоритесь, кто отвечает за каждый канал, до закупки материалов. Если замена сбивает аудиторию с пути, оставьте знакомое написание в отображаемом имени. Для сравнения вариантов используйте [консультацию SovaZone](/services/consultation).",
+  "body_en": "A striking name does not create recognition on its own. The expensive mistakes often happen before launch, when a team approves a name, prints materials, then discovers that customers cannot find the right profile.\n\n## Mistake 1: Judging a name only on a mockup\nRun a test without the logo. Read the name aloud, ask people to write it down, then ask them to find the profile. Record the actual errors: look-alike letters, another brand appearing in search or a need for repeated explanation. Use the [name testing guide](/en/post/username-effectiveness-testing) to structure the test.\n\n## Mistake 2: Confusing a visible profile with an available address\nSeeing a profile does not make its address available to you. [Instagram's Terms](https://srt.facebook.com/help/instagram/581066165581870/) prohibit attempts to buy, sell or transfer usernames. Do not stake a launch on the promise that a taken handle will become free. Approve an available fallback that works on your key channels.\n\n## Mistake 3: Ignoring the transition\nInventory printed addresses, QR codes and links controlled by partners. Assign someone to each update before paying for materials. If an address change could confuse existing customers, consider keeping the familiar spelling in the display name. A [SovaZone consultation](/en/services/consultation) can help compare alternatives.",
+  "review_before_publish": [
+    "verify current official sources and localized internal links",
+    "check overlap with existing posts and search intent",
+    "set actual date in public frontmatter",
+    "use approved cover from calendar"
+  ]
+}

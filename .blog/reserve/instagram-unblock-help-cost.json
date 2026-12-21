@@ -1,0 +1,20 @@
+{
+  "slug": "instagram-unblock-help-cost",
+  "scheduled_date": "2027-01-16",
+  "cover_id": "sz-093",
+  "cover_sha256": "e207ad674da3ff2baf66b0580aed5e1a9c1485355bc6f14b6bfd6fc09790f54b",
+  "stage": "draft_review_required",
+  "prepared_on": "2026-12-21",
+  "title_ru": "Из чего складывается стоимость помощи с разблокировкой Instagram",
+  "title_en": "What professional Instagram account recovery help can cost",
+  "description_ru": "Что можно сделать самостоятельно, за какую конкретную работу берётся консультант и как проверить смету без обещаний разблокировки.",
+  "description_en": "Separate self-service recovery from paid advice and compare written scopes without paying for promises of reinstatement.",
+  "body_ru": "Сравнивать предложения о помощи имеет смысл только после того, как понятно, что произошло с аккаунтом. Консультация и решение платформы — разные вещи: оплачивать можно работу по подготовке, а не обещание разблокировки.\n\n## Сначала проверьте уведомление в приложении\nЕсли при входе сказано, что аккаунт отключён, сверьтесь с [инструкцией Instagram по запросу пересмотра](https://srt.facebook.com/help/instagram/366993040048856). Если сменились данные для входа или появился чужой доступ, начните с официальной страницы [восстановления доступа](https://www.instagram.com/hacked/). Это разные ситуации, и у них разные маршруты.\n\n## Запросите смету по этапам\nПопросите отдельно описать разбор уведомления, помощь с подготовкой материалов и сопровождение после подачи. Уточните, сколько обращений включено, при каких условиях работа считается выполненной и за что попросят доплату. Например, консультация по одному уведомлению и сопровождение нескольких обращений — разные объёмы работы. Без этих деталей сравнение по одной цифре неинформативно.\n\n## Сохраните доступ к данным у себя\nНе передавайте пароли, резервные коды и доступ к почте. Не оплачивайте обещания «решить через сотрудника» или гарантии результата. Сверяйте подозрительные обращения с [памяткой Instagram о мошенничестве](https://srt.facebook.com/help/instagram/514187739359208/). О том, где проходит граница полезной консультации, читайте в [руководстве по выбору помощи](/post/instagram-recovery-specialist).",
+  "body_en": "Compare paid help only after you know what happened to the account. A consultation and a platform decision are different: you can pay for clearly defined preparation, not for a guarantee of reinstatement.\n\n## Read the actual login notice\nIf it says the account was disabled, start with [Instagram's review guidance](https://srt.facebook.com/help/instagram/366993040048856). If your login details changed without permission, start at the official [compromised account page](https://www.instagram.com/hacked/). These situations call for different routes.\n\n## Ask for a written breakdown\nSeparate diagnosis, help preparing an appeal and any follow-up. Ask how many reviews are included, what counts as delivery and what incurs an extra charge. A review of a single notice and several rounds of follow-up are not comparable services. Compare deliverables before comparing fees.\n\n## Keep control of your credentials\nNever share passwords, backup codes or email access. Do not pay for a claimed insider channel or a guarantee. Check suspicious messages against [Instagram's scam guidance](https://srt.facebook.com/help/instagram/514187739359208/). Our [recovery help guide](/en/post/instagram-recovery-specialist) explains what an adviser can and cannot do.",
+  "review_before_publish": [
+    "verify current official sources and localized internal links",
+    "check overlap with existing posts and search intent",
+    "set actual date in public frontmatter",
+    "use approved cover from calendar"
+  ]
+}

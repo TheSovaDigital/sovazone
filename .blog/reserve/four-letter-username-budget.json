@@ -1,0 +1,20 @@
+{
+  "slug": "four-letter-username-budget",
+  "scheduled_date": "2027-01-10",
+  "cover_id": "sz-061",
+  "cover_sha256": "745f662d64eb6f33209bd707a8f02e14d0b4133b0c83856f94349d604a52be67",
+  "stage": "draft_review_required",
+  "prepared_on": "2026-12-21",
+  "title_ru": "Как оценить бюджет на четырёхбуквенное имя",
+  "title_en": "How to budget for a four-letter username",
+  "description_ru": "Сравните короткое имя со свободными альтернативами и рассчитайте бюджет на внедрение без выдуманной рыночной цены.",
+  "description_en": "Compare a four-letter handle with available alternatives and set an implementation budget without relying on an invented market price.",
+  "body_ru": "Четыре буквы удобно разместить на афише, но короткое имя не обязательно хорошо запоминается. Оцените пользу именно для вашего проекта, а не редкость сочетания.\n\n## Сравните два реальных сценария\nВозьмите четырёхбуквенное имя и более длинный свободный вариант. Диктуйте оба без подсказки и попросите людей записать их. Затем проверьте, находят ли они нужный профиль. Если короткий вариант чаще приходится повторять по буквам, длина сама по себе не оправдывает дополнительных затрат.\n\n## Составьте смету на запуск\nСложите расходы на разработку и проверку названия, обновление ссылок и материалов, поддержку перехода. Например, для проекта с печатными визитками полезно отдельно посчитать их замену и не менять всё до проверки имени в поиске. Сравните смету с [общим бюджетом на новое имя](/post/beautiful-username-budget); не берите цену единичного объявления за ориентир.\n\n## Отделите название от адреса профиля\n[Правила Instagram](https://srt.facebook.com/help/instagram/581066165581870/) запрещают попытки покупки, продажи и передачи username. Если нужная комбинация недоступна, рассмотрите единый свободный адрес подлиннее, оставив короткое название в поле имени. Сравнить доступные варианты можно на [консультации SovaZone](/services/consultation).",
+  "body_en": "Four letters can fit neatly on a poster, but short does not always mean memorable. Budget for the value to your project rather than scarcity alone.\n\n## Compare two real candidates\nPick the four-letter name and a slightly longer available alternative. Say each aloud and ask a few people to write it down and find the profile. If listeners keep asking you to spell the shorter option, that option may not justify spending more on implementation.\n\n## Estimate launch work\nList naming and screening, link updates, replacement materials and transition support. For a team that uses printed cards, price their replacement separately and test the name in search before changing the print run. Use the [broader naming budget guide](/en/post/beautiful-username-budget) to catch missing costs. One asking price is not a market benchmark.\n\n## Keep the name and profile address separate\n[Instagram's Terms](https://srt.facebook.com/help/instagram/581066165581870/) prohibit attempts to buy, sell or transfer usernames. If the four-letter handle is unavailable, consider a consistent longer handle while retaining the short display name. A [SovaZone consultation](/en/services/consultation) can help compare options.",
+  "review_before_publish": [
+    "verify current official sources and localized internal links",
+    "check overlap with existing posts and search intent",
+    "set actual date in public frontmatter",
+    "use approved cover from calendar"
+  ]
+}
