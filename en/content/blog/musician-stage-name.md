@@ -5,7 +5,7 @@ date: 2026-12-23
 description: "Choose a stage name for music that works in spoken recommendations, search, credits and social media."
 category: Articles
 author: SovaZone
-cover: /image/blog/musician-stage-name.webp
+cover: "/image/blog/musician-stage-name.webp"
 ---
 
 A stage name needs to work beyond the cover art. Radio hosts will say it aloud, listeners will type it into search and promoters will include it in listings. Choose the artist name alongside its digital identity.

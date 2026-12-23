@@ -10,13 +10,35 @@
     <atom:link href="https://sovazone.com/en/feed.xml" rel="self" type="application/rss+xml" />
     <description>SovaZone RSS feed: blog posts and articles about usernames, digital identity, social platforms, account security, and verification.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 20 Dec 2026 17:34:45 GMT</lastBuildDate>
-    <pubDate>Sun, 20 Dec 2026 00:00:00 GMT</pubDate>
+    <lastBuildDate>Wed, 23 Dec 2026 16:07:22 GMT</lastBuildDate>
+    <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
     <image>
       <url>https://sovazone.com/logo.png</url>
       <title>SovaZone — articles and blog</title>
       <link>https://sovazone.com/en/blog</link>
     </image>
+    <item>
+      <title>How to choose a stage name for a musician</title>
+      <link>https://sovazone.com/en/post/musician-stage-name</link>
+      <guid isPermaLink="true">https://sovazone.com/en/post/musician-stage-name</guid>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+      <dc:creator>SovaZone</dc:creator>
+      <category>Articles</category>
+      <description><![CDATA[Choose a stage name for music that works in spoken recommendations, search, credits and social media.]]></description>
+      <content:encoded><![CDATA[<p>A stage name needs to work beyond the cover art. Radio hosts will say it aloud, listeners will type it into search and promoters will include it in listings. Choose the artist name alongside its digital identity.</p>
+<h2>Define the character of the project</h2>
+<p>Write down three associations with your music: mood, genre, image or cultural context. Decide whether the name needs to work internationally. Avoid tying your entire identity to one genre if your music may evolve.</p>
+<h2>Test pronunciation and discoverability</h2>
+<p>Ask several people to write the name after hearing it. Search for artists and projects already associated with the same or similar spellings on music services and search engines. An available social handle does not establish a unique artist name.</p>
+<h2>Build a coherent naming system</h2>
+<p>Separate the artist&#39;s display name from account handles. You do not necessarily need to rename the artist because a handle is taken. A consistent, available modifier may be more practical. Read our <a href="https://sovazone.com/en/post/cross-platform-username">cross-platform identity guide</a> to compare options.</p>
+<h2>Screen legal conflicts</h2>
+<p>Before release, review naming guidance in the <a href="https://tind.wipo.int/record/45019/files/wipo-pub-939-2024-en-how-to-make-a-living-from-music.pdf">WIPO guide for musicians</a> and search relevant national trademark registers. No search result is a guarantee of legal clearance.</p>
+<p>Finalize the spelling before distribution and promotional materials, then maintain a list of official links. A <a href="https://sovazone.com/en/services/consultation">SovaZone consultation</a> can help you evaluate naming alternatives.</p>
+<p>Before your first release, test three candidate names with five listeners and compare spelling errors. Check transliterations if your audience uses more than one alphabet. Record the results and the date, because handle availability can change.</p>]]></content:encoded>
+      <enclosure url="https://sovazone.com/image/blog/musician-stage-name.webp" type="image/webp" length="0" />
+      <media:content url="https://sovazone.com/image/blog/musician-stage-name.webp" medium="image" />
+    </item>
     <item>
       <title>How much to budget for a premium username</title>
       <link>https://sovazone.com/en/post/beautiful-username-budget</link>

@@ -10,13 +10,35 @@
     <atom:link href="https://sovazone.com/feed.xml" rel="self" type="application/rss+xml" />
     <description>RSS-лента SovaZone: блог, статьи о никнеймах, digital identity, социальных сетях, безопасности аккаунтов и верификации.</description>
     <language>ru</language>
-    <lastBuildDate>Sun, 20 Dec 2026 17:34:45 GMT</lastBuildDate>
-    <pubDate>Sun, 20 Dec 2026 00:00:00 GMT</pubDate>
+    <lastBuildDate>Wed, 23 Dec 2026 16:07:22 GMT</lastBuildDate>
+    <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
     <image>
       <url>https://sovazone.com/logo.png</url>
       <title>SovaZone — статьи и блог</title>
       <link>https://sovazone.com/blog</link>
     </image>
+    <item>
+      <title>Как выбрать сценический псевдоним для музыканта</title>
+      <link>https://sovazone.com/post/musician-stage-name</link>
+      <guid isPermaLink="true">https://sovazone.com/post/musician-stage-name</guid>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+      <dc:creator>SovaZone</dc:creator>
+      <category>Статьи</category>
+      <description><![CDATA[Как музыканту выбрать сценическое имя, проверить звучание, поиск, соцсети и возможные конфликты с другими артистами.]]></description>
+      <content:encoded><![CDATA[<p>Сценический псевдоним должен работать не только на обложке трека. Его будут произносить ведущие, вводить слушатели в поиск и указывать организаторы концертов. Поэтому название артиста следует выбирать вместе с его цифровой идентичностью.</p>
+<h2>Сформулируйте характер проекта</h2>
+<p>Запишите три ассоциации с музыкой: настроение, жанр, образ или культурный контекст. Определите, будет ли псевдоним использоваться на одном языке или международно. Не привязывайтесь к одному жанру, если планируете развиваться в разных направлениях.</p>
+<h2>Проверьте звучание и поиск</h2>
+<p>Попросите нескольких людей записать услышанное имя. Затем проверьте, какие артисты и проекты уже появляются по этому запросу в поиске и на музыкальных сервисах. Учитывайте похожие написания и произношение. Свободный username не означает, что сценическое имя уникально.</p>
+<h2>Подготовьте единую систему названий</h2>
+<p>Разделите сценическое имя и технические адреса аккаунтов. Не обязательно менять само имя, если один из username занят. Можно подобрать согласованный доступный модификатор. Сравните варианты через <a href="https://sovazone.com/post/cross-platform-username">руководство по единому имени</a>.</p>
+<h2>Учитывайте юридические риски</h2>
+<p>До релиза изучите рекомендации по выбору имени в <a href="https://tind.wipo.int/record/45019/files/wipo-pub-939-2024-en-how-to-make-a-living-from-music.pdf">руководстве ВОИС для музыкантов</a> и проверьте сходные товарные знаки в соответствующих национальных реестрах. Отсутствие результата не является гарантией юридической безопасности.</p>
+<p>Утвердите написание до оформления дистрибуции и рекламы, сохраните список официальных ссылок. Если нужна помощь с названием, воспользуйтесь <a href="https://sovazone.com/services/consultation">консультацией SovaZone</a>.</p>
+<p>Практический тест перед первым релизом: подготовьте три варианта имени, попросите пять слушателей записать их на слух и сравните число ошибок. Проверьте также написание латиницей и кириллицей, если аудитория двуязычная. Сохраните результаты проверки и дату: доступность адресов может измениться.</p>]]></content:encoded>
+      <enclosure url="https://sovazone.com/image/blog/musician-stage-name.webp" type="image/webp" length="0" />
+      <media:content url="https://sovazone.com/image/blog/musician-stage-name.webp" medium="image" />
+    </item>
     <item>
       <title>Какой бюджет нужен для покупки красивого никнейма</title>
       <link>https://sovazone.com/post/beautiful-username-budget</link>
