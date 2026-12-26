@@ -324,3 +324,11 @@
     scheduleAnalytics();
   });
 })();
+
+// Shared tab animation for both storefront languages.
+(() => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const script = document.createElement('script');
+  script.src = '/owl-gold.js';
+  document.head.append(script);
+})();
