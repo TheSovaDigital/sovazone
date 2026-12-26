@@ -6,6 +6,7 @@
   canvas.width = canvas.height = 32;
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
+  ctx.imageSmoothingQuality = 'high';
   const icon = document.createElement('link');
   icon.rel = 'icon';
   icon.type = 'image/png';
@@ -16,7 +17,8 @@
 
   function show(i) {
     if (!frames[i]) {
-      ctx.drawImage(sheet, i * 32, 0, 32, 32, 0, 0, 32, 32);
+      // Trim the outer padding while keeping the ears and lower tip in frame.
+      ctx.drawImage(sheet, i * 32 + 4, 5, 24, 24, 0, 0, 32, 32);
       frames[i] = canvas.toDataURL();
     }
     icon.href = frames[i];
