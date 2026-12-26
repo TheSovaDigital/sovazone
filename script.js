@@ -329,6 +329,6 @@
 (() => {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const script = document.createElement('script');
-  script.src = '/owl-gold.js?v=portrait-1';
+  script.src = '/owl-gold.js?v=portrait-2';
   document.head.append(script);
 })();
