@@ -279,6 +279,18 @@
 
     if (!burger || !side || !overlay) return;
 
+    // iOS can keep the layout viewport taller than the visible browser area.
+    const viewport = window.visualViewport;
+    let viewportFrame = 0;
+    function fitMenu() {
+      viewportFrame = 0;
+      const height = viewport ? Math.min(window.innerHeight, viewport.height + Math.max(0, viewport.offsetTop)) : window.innerHeight;
+      if (height > 0) side.style.setProperty("--sz-visible-height", Math.floor(height) + "px");
+    }
+    function queueFit() {
+      if (!viewportFrame) viewportFrame = requestAnimationFrame(fitMenu);
+    }
+
     function openMenu() {
       closeNavMenus();
       side.classList.add("is-open");
@@ -288,9 +300,22 @@
       side.setAttribute("aria-hidden", "false");
       document.documentElement.classList.add("sz-lock");
       document.body.classList.add("sz-lock");
+      fitMenu();
+      window.addEventListener("resize", queueFit);
+      if (viewport) {
+        viewport.addEventListener("resize", queueFit);
+        viewport.addEventListener("scroll", queueFit);
+      }
     }
 
     function closeMenu() {
+      window.removeEventListener("resize", queueFit);
+      if (viewport) {
+        viewport.removeEventListener("resize", queueFit);
+        viewport.removeEventListener("scroll", queueFit);
+      }
+      cancelAnimationFrame(viewportFrame);
+      viewportFrame = 0;
       side.classList.remove("is-open");
       overlay.classList.remove("is-visible");
       burger.setAttribute("aria-expanded", "false");
@@ -322,6 +347,12 @@
   ]).then(function () {
     initHeader();
     scheduleAnalytics();
+    if (document.querySelector(".svf-footer__light")) {
+      const light = document.createElement("script");
+      light.src = "/footer-light.js?v=1";
+      light.fetchPriority = "low";
+      document.head.appendChild(light);
+    }
   });
 })();
 
