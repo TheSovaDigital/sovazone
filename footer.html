@@ -27,26 +27,19 @@
       background-size:160% 100%;
       background-position:-25% 50%;
     }
-    .svf-footer { position:relative; isolation:isolate; }
-    .svf-footer .svf-footer__inner { padding-bottom:36px; }
     .svf-footer .svf-footer__intro { text-align:center; }
     .svf-footer .svf-footer__text { margin-left:auto; margin-right:auto; }
     .svf-footer .svf-footer__socials { justify-content:center; }
+    /* Use the existing 64px gap and keep the canvas outside the footer. */
     .svf-footer__light {
-      position:absolute;
-      left:0;
-      bottom:0;
+      display:block;
+      position:relative;
       width:100%;
-      height:clamp(52px,5vw,78px);
-      z-index:-1;
+      height:64px;
       pointer-events:none;
     }
-    @media(max-width:620px) {
-      .svf-footer .svf-footer__inner { padding-bottom:30px; }
-    }
-    @media(min-width:621px) and (max-width:1240px) {
-      .svf-footer .svf-footer__inner { padding-bottom:46px; }
-    }
+    .svf-footer__light + .svf-footer { margin-top:0; }
+    .page-content + #footer-placeholder .svf-footer__light { top:-46px; }
     @media(max-width:374px) {
       .svf-footer .svf-footer__menus {
         grid-template-columns:0.86fr 1.07fr 1.07fr;
@@ -59,8 +52,8 @@
     }
   </style>
 
+<canvas class="svf-footer__light" aria-hidden="true"></canvas>
 <footer class="svf-footer">
-  <canvas class="svf-footer__light" aria-hidden="true"></canvas>
   <div class="container svf-footer__inner">
     <div class="svf-footer__main">
       <div class="svf-footer__intro">
