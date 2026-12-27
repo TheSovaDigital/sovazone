@@ -22,14 +22,16 @@
       .sz-valuation-ai-gradient { animation:none;background-position:53% 50%; }
     }
 
-    .svf-footer .svf-footer__brand {
-      justify-content:center;
-      background-size:160% 100%;
-      background-position:-25% 50%;
+    @media(max-width:620px) {
+      .svf-footer .svf-footer__brand {
+        justify-content:center;
+        background-size:160% 100%;
+        background-position:-25% 50%;
+      }
+      .svf-footer .svf-footer__intro { text-align:center; }
+      .svf-footer .svf-footer__text { margin-left:auto; margin-right:auto; }
+      .svf-footer .svf-footer__socials { justify-content:center; }
     }
-    .svf-footer .svf-footer__intro { text-align:center; }
-    .svf-footer .svf-footer__text { margin-left:auto; margin-right:auto; }
-    .svf-footer .svf-footer__socials { justify-content:center; }
     /* Keep the original 64px spacing even where there is room for more particles. */
     .svf-footer__light {
       display:block;
