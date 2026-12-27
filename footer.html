@@ -21,44 +21,13 @@
     @media(prefers-reduced-motion:reduce) {
       .sz-valuation-ai-gradient { animation:none;background-position:53% 50%; }
     }
-      .svf-footer__brand {
-      container-type:inline-size;
-      background:none;
-    }
-    .svf-footer__brand .svf-wordmark {
-      position:relative;
-      white-space:nowrap;
-      font-size:min(54px,calc((100vw - 104px) / 5.5));
-      font-weight:900;
-      line-height:1;
-      letter-spacing:-.035em;
-    }
-    @supports (width:1cqi) {
-      .svf-footer__brand .svf-wordmark { font-size:min(54px,calc((100cqi - 62px) / 5.5)); }
-    }
-    .svf-footer__brand .svf-wordmark,
-    .svf-footer__brand .svf-wordmark > span {
-      background:linear-gradient(90deg,#f59e0b,#f97316 18%,#ef4444 38%,#ec4899 58%,#d946ef 78%,#a855f7);
-      -webkit-background-clip:text;
-      background-clip:text;
-      -webkit-text-fill-color:transparent;
-      color:transparent;
-    }
-    .svf-footer__brand .svf-wordmark > span::before { content:attr(data-label); }
-    .svf-footer__brand .svf-wordmark > span {
-      position:absolute;
-      inset:0;
-      transform:translateX(.009em);
-      pointer-events:none;
-      user-select:none;
-    }
   </style>
 
 <footer class="svf-footer">
   <div class="container svf-footer__inner">
     <div class="svf-footer__main">
       <div class="svf-footer__intro">
-        <div class="svf-footer__brand" style="display:flex;align-items:center;gap:12px"><img src="/sovazone-footer-owl.svg" width="48" height="48" alt="" aria-hidden="true" decoding="async" style="display:block;flex:0 0 48px;object-fit:contain"><span class="svf-wordmark">SovaZone<span aria-hidden="true" data-label="SovaZone"></span></span></div>
+        <div class="svf-footer__brand" style="display:flex;align-items:center;gap:12px"><img src="/sovazone-footer-owl.svg" width="48" height="48" alt="" aria-hidden="true" decoding="async" style="display:block;flex:0 0 48px;object-fit:contain"><span>SovaZone</span></div>
         <p class="svf-footer__text">
           Digital-экосистема, объединяющая красивые никнеймы, услуги для аккаунтов и полезную информацию о социальных сетях.
         </p>
