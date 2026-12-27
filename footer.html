@@ -30,7 +30,7 @@
     .svf-footer .svf-footer__intro { text-align:center; }
     .svf-footer .svf-footer__text { margin-left:auto; margin-right:auto; }
     .svf-footer .svf-footer__socials { justify-content:center; }
-    /* Use the existing 64px gap and keep the canvas outside the footer. */
+    /* Keep the original 64px spacing even where there is room for more particles. */
     .svf-footer__light {
       display:block;
       position:relative;
@@ -39,7 +39,11 @@
       pointer-events:none;
     }
     .svf-footer__light + .svf-footer { margin-top:0; }
-    .page-content + #footer-placeholder .svf-footer__light { top:-46px; }
+    .page-content + #footer-placeholder .svf-footer__light {
+      top:-46px;
+      height:88px;
+      margin-bottom:-24px;
+    }
     @media(max-width:374px) {
       .svf-footer .svf-footer__menus {
         grid-template-columns:0.86fr 1.07fr 1.07fr;

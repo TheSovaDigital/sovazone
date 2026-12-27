@@ -349,7 +349,7 @@
     scheduleAnalytics();
     if (document.querySelector(".svf-footer__light")) {
       const light = document.createElement("script");
-      light.src = "/footer-light.js?v=1";
+      light.src = "/footer-light.js?v=2";
       light.fetchPriority = "low";
       document.head.appendChild(light);
     }
