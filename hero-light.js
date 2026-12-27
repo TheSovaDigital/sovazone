@@ -69,12 +69,74 @@
     ctx.restore();
   }
 
+  // Distance from the outside edge, with the fold kept inside the free space.
+  function desktopWave(top) {
+    const span = gutter + heroWidth * (top ? .38 : .83);
+    const room = top ? 28 : Math.min(88, gap);
+    if (room < 12) return;
+    const phase = time*.27 + (top ? 1.6 : 0);
+    const fold = (top ? .25 : .42) + .065*Math.sin(phase);
+    const rows = top ? 9 : 12;
+    const steps = Math.ceil(span/6);
+    const lift = Math.min(top ? 94 : 88, gutter*.32);
+    const limit = x => room + lift*Math.pow(Math.max(0,1-span*x/Math.max(1,gutter)),2);
+    function line(x) {
+      const sway = .07*Math.sin(6*x+phase);
+      return room*(.23 + .32*(1-x) + sway) + limit(x)-room;
+    }
+    ctx.save();
+    ctx.translate(top ? width : 0,top ? 0 : height);
+    ctx.scale(top ? -1 : 1, top ? 1 : -1);
+    const color = ctx.createLinearGradient(0,0,span,0);
+    color.addColorStop(0,'#dc9559');
+    color.addColorStop(fold,'#ffd696');
+    color.addColorStop(.69,'#c98172');
+    color.addColorStop(1,'#9966bd');
+    ctx.fillStyle = color;
+    for (let i=0;i<steps;i++) {
+      const x=i/steps;
+      const y=line(x);
+      const envelope = Math.min(1,(1-x)*2)**2;
+      for (let j=1;j<=rows;j++) {
+        const v=j/rows;
+        const px=x*span+v*22*Math.sin(5*x+phase)+2.8*(j%2);
+        const py=y + limit(px/span)*v*(.72*Math.sin(5*(x-fold)+.46*v)+.11*Math.sin(9*x-phase));
+        const fade=Math.min(1,py/15,(limit(px/span)-py)/16);
+        if (fade<=0) continue;
+        ctx.globalAlpha=(top ? .43:.56)*fade*envelope*(1-.88*v*v);
+        ctx.beginPath();
+        ctx.arc(px,py,.54+.48*v,0,Math.PI*2);
+        ctx.fill();
+      }
+    }
+    const glint=ctx.createLinearGradient(0,0,span,0);
+    glint.addColorStop(0,'#e2975666');
+    glint.addColorStop(fold-.11,'#ffb963aa');
+    glint.addColorStop(fold,'#ffe2ac');
+    glint.addColorStop(fold+.12,'#ec9e65a6');
+    glint.addColorStop(.76,'#d37d9438');
+    glint.addColorStop(1,'#a86cc100');
+    ctx.strokeStyle=glint;
+    ctx.beginPath();
+    for (let i=0;i<=steps;i++) ctx.lineTo(span*i/steps,line(i/steps));
+    for (const [size,alpha] of [[16,.025],[7,.05],[2.5,.11],[.95,.68]]) {
+      ctx.globalAlpha=alpha*(top ? .76:1);
+      ctx.lineWidth=size;
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
   let heroWidth;
   function draw() {
     ctx.clearRect(0,0,width,height);
     const small = window.innerWidth <= 680;
-    if (!small) ribbon(true,false);
-    if (gap > 8) ribbon(false,small);
+    if (small) {
+      if (gap > 8) ribbon(false,true);
+    } else {
+      desktopWave(true);
+      desktopWave(false);
+    }
   }
   function tick(now) {
     if (now-last >= 1000/25) {
