@@ -294,6 +294,34 @@
     .hero-more-desktop{
       display:block;
     }
+    /* Local accent below the home actions */
+    .home-page .hero-actions-row { position:relative; }
+    .home-page .hero-actions-row::after {
+      content:"";
+      position:absolute;
+      pointer-events:none;
+      top:calc(100% + 12px);
+      left:0;
+      width:100%;
+      height:15px;
+      background:linear-gradient(100deg,#9061ef 0%,#c36ad9 33%,#ffbb86 50%,#e8739e 67%,#a56afa 100%);
+      background-size:170% 100%;
+      background-position:50% 50%;
+      opacity:.56;
+      -webkit-mask-image:radial-gradient(circle,#000 .8px,transparent 1.15px),radial-gradient(ellipse 50% 55% at center,#000 0%,transparent 100%);
+      -webkit-mask-size:6px 5px,100% 100%;
+      -webkit-mask-composite:source-in;
+      mask-image:radial-gradient(circle,#000 .8px,transparent 1.15px),radial-gradient(ellipse 50% 55% at center,#000 0%,transparent 100%);
+      mask-size:6px 5px,100% 100%;
+      mask-composite:intersect;
+    }
+    @media (prefers-reduced-motion:no-preference) {
+      .home-page .hero-actions-row::after { animation:actionTint 9s ease-in-out infinite alternate; }
+    }
+    @keyframes actionTint {
+      from { background-position:12% 50%; }
+      to { background-position:88% 50%; }
+    }
     .hero-actions-row{
       display:grid;
       grid-template-columns:repeat(4, 160px);
@@ -2372,7 +2400,6 @@
       syncMoreLabel();
     })();
   </script>
-  <script defer src="/hero-light.js?v=desktop-3"></script>
   <script src="/en/script.js"></script>
 </body>
 </html>
