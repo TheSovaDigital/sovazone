@@ -205,8 +205,12 @@
     }
 
     /* Navigation-only typography and gold underline; brand and palette unchanged. */
-    .sz-header .sz-header__nav{column-gap:2px}
-    @media(max-width:1180px){.sz-header .sz-header__nav{column-gap:0}}
+    .sz-header .sz-header__nav{column-gap:1.5px}
+    .sz-header .sz-header__nav .sz-header__link{padding:0 9px}
+    @media(max-width:1180px){
+      .sz-header .sz-header__nav{column-gap:0}
+      .sz-header .sz-header__nav .sz-header__link{padding:0 7.5px}
+    }
     .sz-header .sz-header__nav .sz-header__link,.sz-header .sz-header__nav .sz-header__store{color:#bcb9b5;font-weight:500;font-size:13px;letter-spacing:0}
     .sz-header .sz-header__nav .sz-valuation-ai-text{font-weight:500}
     .sz-header .sz-header__nav .sz-header__link,.sz-header .sz-header__nav .sz-header__store{position:relative}
@@ -220,9 +224,9 @@
     .sz-header .sz-header__brand-text{background:linear-gradient(270deg,#f3f0ea 0%,#f0eae0 36%,#e7cda3 62%,#cca977 100%);color:#e7cda3;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-weight:500;font-size:17px;letter-spacing:.18em;text-transform:none}
     .sz-header .sz-header__brand-text::before{display:none}
     .sz-header .sz-header__brand-text{padding-left:0}
-    .sz-header .sz-header__brand{gap:18px;position:relative}
+    .sz-header .sz-header__brand{gap:9px;position:relative}
     .sz-header .sz-valuation-ai-text,.sz-header .sz-valuation-ai-symbol,.sz-header .sz-valuation-ai-gradient{background-image:linear-gradient(110deg,#a58b65,#e9d4ae,#b59662,#f1dcb5,#a58b65);background-size:220% 100%;font-weight:500;animation:sz-header-ai-colour-flow 8s ease-in-out infinite alternate}
-    @media(max-width:760px){.sz-header .sz-header__brand-text{font-size:15px;letter-spacing:.13em}.sz-header .sz-header__brand{gap:14px}}
+    @media(max-width:760px){.sz-header .sz-header__brand-text{font-size:15px;letter-spacing:.13em}.sz-header .sz-header__brand{gap:7px}}
     @media(prefers-reduced-motion:reduce){.sz-header .sz-valuation-ai-text,.sz-header .sz-valuation-ai-symbol,.sz-header .sz-valuation-ai-gradient{animation:none!important;background-position:50% 50%}}
 
     /* Research: brand-accented analytics icon, sidebar only. */
