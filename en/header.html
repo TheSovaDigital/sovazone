@@ -1,7 +1,13 @@
 <header class="sz-header">
   <style>
     .sz-header__lang{display:flex;align-items:center;margin-left:14px}
-    @media (min-width:1121px){.sz-header__lang + .sz-header__burger{margin-left:2px}}
+    @media (min-width:1121px){
+      .sz-header__inner{column-gap:0}
+      .sz-header__inner > .sz-header__nav{margin-left:18px}
+      .sz-header__lang{margin-left:20px}
+      /* The 17px icon inside the 34px button adds 8.5px of visible space. */
+      .sz-header__lang + .sz-header__burger{margin-left:11.5px}
+    }
     .sz-lang-toggle{
       display:inline-flex;align-items:center;gap:2px;padding:3px;
       border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);border-radius:999px
