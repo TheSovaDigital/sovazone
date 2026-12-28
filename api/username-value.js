@@ -636,6 +636,7 @@ function applyPlatform(parsed,username,platform,lang){
 
 export default async function handler(req,res){
   res.setHeader('Cache-Control','no-store');
+  res.setHeader('X-Content-Type-Options','nosniff');
   res.setHeader('X-Sova-Engine-Version',ENGINE_VERSION);
   res.setHeader('Access-Control-Expose-Headers','X-Sova-Estimate-Metrics');
   const metrics=(mode,usage)=>{
@@ -683,12 +684,12 @@ export default async function handler(req,res){
     const r=await fetch('https://api.openai.com/v1/responses',{method:'POST',headers:{'Authorization':`Bearer ${process.env.OPENAI_API_KEY}`,'Content-Type':'application/json'},body:JSON.stringify(requestBody)});
     const data=await r.json();
     metrics('ai',data?.usage);
-    if(!r.ok){console.error('OpenAI valuation error',r.status,data&&data.error?data.error.message:data);return res.status(502).json({error:lang==='en'?'Valuation service is temporarily unavailable.':'Сервис оценки временно недоступен.'});}
+    if(!r.ok){console.error('OpenAI valuation error',r.status);return res.status(502).json({error:lang==='en'?'Valuation service is temporarily unavailable.':'Сервис оценки временно недоступен.'});}
     const txt=outputText(data);
     if(!txt)throw new Error('Empty model response');
     const parsed=applyPlatform(JSON.parse(txt),username,platform,lang);
     valuationCache.set(cacheKey,parsed);
     if(valuationCache.size>5000){const first=valuationCache.keys().next().value;valuationCache.delete(first);}
     return res.status(200).json(parsed);
-  }catch(e){console.error('username-value v4.0 error',e);return res.status(500).json({error:lang==='en'?'Could not complete the estimate.':'Не удалось выполнить оценку.'});}
+  }catch(e){console.error('username-value v4.0 error');return res.status(500).json({error:lang==='en'?'Could not complete the estimate.':'Не удалось выполнить оценку.'});}
 }

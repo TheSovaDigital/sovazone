@@ -13,6 +13,39 @@ const short=t=>{
   const front=t.split(/[:—–]/)[0].trim();if(front&&front.length+tail.length<=75)return front+tail;
   return (t.slice(0,75-tail.length).replace(/\s+\S*$/,'')||t.slice(0,75-tail.length)).replace(/[\s,;:–—-]+$/,'')+tail;
 };
+// Read only local blog assets. Missing/unknown files keep the existing no-dimensions fallback.
+function coverDimensions(cover) {
+  const url = new URL(cover);
+  if (url.origin !== site || !/^\/image\/blog\/[A-Za-z0-9_.-]+\.(png|jpe?g|webp)$/i.test(url.pathname)) return;
+  const name = path.join('image', 'blog', path.basename(url.pathname));
+  if (!fs.existsSync(name)) return;
+  const b = fs.readFileSync(name);
+  if (b.length < 30) return;
+  const sig = b.toString('ascii', 0, 4);
+  if (b.readUInt32BE(0) === 0x89504e47 && b.toString('ascii', 12, 16) === 'IHDR')
+    return [b.readUInt32BE(16), b.readUInt32BE(20)];
+  if (sig === 'RIFF' && b.toString('ascii', 8, 12) === 'WEBP') {
+    const chunk = b.toString('ascii', 12, 16);
+    if (chunk === 'VP8X') return [1+b.readUIntLE(24,3), 1+b.readUIntLE(27,3)];
+    if (chunk === 'VP8 ') return [b.readUInt16LE(26)&0x3fff, b.readUInt16LE(28)&0x3fff];
+    if (chunk === 'VP8L') {
+      const bits = b.readUInt32LE(21);
+      return [1+(bits&0x3fff), 1+((bits>>>14)&0x3fff)];
+    }
+  }
+  if (b.readUInt16BE(0) === 0xffd8) {
+    for (let pos=2; pos+9 < b.length && b[pos]===0xff;) {
+      const tag=b[pos+1];
+      if ([0xc0,0xc1,0xc2,0xc3].includes(tag))
+        return [b.readUInt16BE(pos+7), b.readUInt16BE(pos+5)];
+      if (tag===0xda || tag===0xd9) break;
+      const len=b.readUInt16BE(pos+2);
+      if (len<2) break;
+      pos += 2+len;
+    }
+  }
+}
+
 function markdown(md){
   const lines=md.replace(/^---\s*\n[\s\S]*?\n---\s*\n/,'').split(/\r?\n/),out=[];
   let text=[],list=null;
@@ -61,6 +94,11 @@ for(const lang of ['ru','en']){
     h=h.replace(/<link rel="canonical" href="[^"]*">/,canonicalTag);
     if(!h.includes(canonicalTag))h=h.replace('<title>',canonicalTag+'\n  <title>');
     h=h.replace(/\s*<meta property="og:image:(?:width|height)"[^>]*>/gi,'');
+    const size=coverDimensions(cover);
+    if (size && size.every(n=>Number.isInteger(n) && n>0)) {
+      const tag='<meta property="og:image:type" content="'+imageType+'">';
+      h=h.replace(tag,tag+'\n  <meta property="og:image:width" content="'+size[0]+'">\n  <meta property="og:image:height" content="'+size[1]+'">');
+    }
     {
       const anchor='<link rel="canonical" href="'+canonical+'">';
       const paired=ids[other].has(p.slug);
@@ -76,7 +114,6 @@ for(const lang of ['ru','en']){
     h=h.replace(/(<strong id="post-date">)[\s\S]*?(<\/strong>)/,(_m,a,b)=>a+esc(releaseDate)+b);
     h=h.replace(/(<div id="post-content" class="post-content post-state" itemprop="articleBody">)[\s\S]*?(<\/div>)/,(_m,a,b)=>a+markdown(read(pref+'content/blog/'+p.slug+'.md'))+b);
     h=h.replace('(params.get("slug") || "")','(params.get("slug") || window.location.pathname.split("/").filter(Boolean).at(-1) || "")');
-    h=h.replace('const canonical = "'+site+'/'+pref+'post?slug=" + encodeURIComponent(slug);','const canonical = "'+site+'/'+pref+'post/" + encodeURIComponent(slug);');
     const param=String.fromCharCode(36,123);
     h=h.replaceAll('/'+pref+'post?slug='+param,'/'+pref+'post/'+param);
     h=schema(h,'schema-article',{'@context':'https://schema.org','@type':'BlogPosting',headline:p.title,description:p.description,datePublished:p.date,image:[cover],mainEntityOfPage:canonical,inLanguage:lang,author:{'@type':'Organization',name:p.author||'SovaZone'},publisher:{'@type':'Organization',name:'SovaZone',url:site+'/'}});

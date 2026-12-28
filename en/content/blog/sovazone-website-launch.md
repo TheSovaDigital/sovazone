@@ -13,7 +13,7 @@ We launched the SovaZone website — a new home for the project where the main d
 
 Creating the site became an important step in the development of the project. Over time the number of directions, tasks, and connected projects grew, and it became necessary to bring everything together in a single system.
 
-Now the core information about our work is available on the [SovaZone website](https://sovazone.com/en/index). The platform was created to make navigation easier and give quicker access to the main sections of the project.
+Now the core information about our work is available on the [SovaZone website](https://sovazone.com/en/). The platform was created to make navigation easier and give quicker access to the main sections of the project.
 
 The site presents the key directions of our work. In the [Services](https://sovazone.com/en/services) section you can find the main solutions and work formats related to accounts, consulting, and project support.
 

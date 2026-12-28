@@ -1543,3 +1543,11 @@ html, body {
 @media(prefers-reduced-motion:reduce){
  .sz-nav-panel,.sz-nav-card,.sz-nav-caret{transition:none!important}
 }
+
+/* Reserve the real header height only while the fragment is loading. */
+@media (scripting: enabled) {
+  #header-placeholder:empty:not([data-unavailable]) { min-block-size: 57px }
+}
+@media (scripting: enabled) and (max-width: 760px) {
+  #header-placeholder:empty:not([data-unavailable]) { min-block-size: 55px }
+}

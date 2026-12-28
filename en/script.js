@@ -205,8 +205,14 @@
       const res = await fetch(path, { cache: "no-cache" });
       if (!res.ok) return;
       el.innerHTML = await res.text();
+      if (id === "header-placeholder") {
+        const closed = el.querySelector('.sz-side[aria-hidden="true"]');
+        if (closed) closed.setAttribute("inert", "");
+      }
     } catch (err) {
       console.error("Failed to load fragment:", path, err);
+    } finally {
+      if (id === "header-placeholder" && !el.firstElementChild) el.setAttribute("data-unavailable", "");
     }
   }
 
@@ -293,6 +299,7 @@
 
     function openMenu() {
       closeNavMenus();
+      side.removeAttribute("inert");
       side.classList.add("is-open");
       overlay.hidden = false;
       requestAnimationFrame(() => overlay.classList.add("is-visible"));
@@ -319,6 +326,8 @@
       side.classList.remove("is-open");
       overlay.classList.remove("is-visible");
       burger.setAttribute("aria-expanded", "false");
+      if (side.contains(document.activeElement)) burger.focus({preventScroll: true});
+      side.setAttribute("inert", "");
       side.setAttribute("aria-hidden", "true");
       document.documentElement.classList.remove("sz-lock");
       document.body.classList.remove("sz-lock");

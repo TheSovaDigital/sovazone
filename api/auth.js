@@ -1,4 +1,8 @@
 export default async function handler(req, res) {
+  res.setHeader("Cache-Control", "no-store");
+  res.setHeader("Referrer-Policy", "no-referrer");
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  res.setHeader("X-Robots-Tag", "noindex");
   const client_id = process.env.GITHUB_CLIENT_ID;
   const redirect_uri = "https://sovazone.vercel.app/api/callback";
 

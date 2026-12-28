@@ -11,7 +11,12 @@
     (function () {
       const slug = new URLSearchParams(window.location.search).get("slug");
       if (slug && /^[A-Za-z0-9_-]+$/.test(slug)) {
-        window.location.replace("/post/" + encodeURIComponent(slug));
+        const destination = "/post/" + encodeURIComponent(slug);
+        const canonical = document.createElement("link");
+        canonical.rel = "canonical";
+        canonical.href = "https://sovazone.com" + destination;
+        document.head.appendChild(canonical);
+        window.location.replace(destination);
       } else {
         // Keep only the bare/invalid legacy template out of the index.
         document.querySelector('meta[name="robots"]').setAttribute("content", "noindex,follow");
@@ -743,7 +748,7 @@
     function applySeo(meta, slug) {
       const title = meta.title ? meta.title + " — SovaZone" : "Статья — SovaZone";
       const description = cleanText(meta.description, "Статья блога SovaZone.");
-      const canonical = "https://sovazone.com/post?slug=" + encodeURIComponent(slug);
+      const canonical = "https://sovazone.com/post/" + encodeURIComponent(slug);
       const image = meta.cover ? "https://sovazone.com" + meta.cover : "https://sovazone.com/og-image.png";
       const published = meta.date || "2026-04-07";
       const modified = meta.updated || meta.date || published;
