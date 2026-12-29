@@ -10,7 +10,7 @@
     <atom:link href="https://sovazone.com/feed.xml" rel="self" type="application/rss+xml" />
     <description>RSS-лента SovaZone: блог, статьи о никнеймах, digital identity, социальных сетях, безопасности аккаунтов и верификации.</description>
     <language>ru</language>
-    <lastBuildDate>Tue, 29 Dec 2026 05:39:36 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 11:47:20 GMT</lastBuildDate>
     <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
     <image>
       <url>https://sovazone.com/logo.png</url>
@@ -2223,10 +2223,7 @@
       <dc:creator>SovaZone Digital Studio</dc:creator>
       <category>Безопасность аккаунтов</category>
       <description><![CDATA[Как защитить аккаунт Instagram: почта, пароль, двухфакторная аутентификация, резервные коды и защита от фишинга.]]></description>
-      <content:encoded><![CDATA[<h1 style="margin-top:0;">Безопасность аккаунта в социальных сетях</h1>
-
-
-              <h2>Безопасность в социальных сетях</h2>
+      <content:encoded><![CDATA[<h1>Безопасность аккаунта в социальных сетях</h1>
 <p><i>В связи с участившимися случаями взломов, мы решили рассказать, как обезопасить свои аккаунты! Данная статья содержит в себе информацию о безопасности в социальных сетях, как обезопасить аккаунты и рекомендации чтобы избегать проблем.</i>
 </p>
 <p></p>
