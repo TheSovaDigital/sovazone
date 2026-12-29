@@ -1,23 +1,23 @@
 [
   {
-    "title": "Покупка трёхбуквенного никнейма в Instagram и его стоимость",
-    "slug": "three-letter-username-buying",
-    "date": "2026-12-29",
-    "description": "Как сравнить трёхбуквенные имена, отличить цену предложения от оценки и понять, оправдана ли переплата за короткий ник для вашего проекта.",
-    "category": "Статьи",
-    "author": "SovaZone",
-    "cover": "/image/blog/three-letter-username-buying.webp",
-    "publishedOrder": 0
-  },
-  {
     "title": "Какие символы разрешены в никнеймах Instagram",
     "slug": "instagram-username-allowed-characters",
     "date": "2026-12-29",
+    "publishedOrder": 0,
     "description": "Какие знаки принимает Instagram в имени пользователя, как проверить лимит в 30 символов и что исправить, если приложение отклоняет никнейм.",
     "category": "Статьи",
     "author": "SovaZone",
-    "cover": "/image/blog/instagram-username-allowed-characters.webp",
-    "publishedOrder": 0
+    "cover": "/image/blog/instagram-username-allowed-characters.webp"
+  },
+  {
+    "title": "Покупка трёхбуквенного никнейма в Instagram и его стоимость",
+    "slug": "three-letter-username-buying",
+    "date": "2026-12-29",
+    "publishedOrder": 0,
+    "description": "Как сравнить трёхбуквенные имена, отличить цену предложения от оценки и понять, оправдана ли переплата за короткий ник для вашего проекта.",
+    "category": "Статьи",
+    "author": "SovaZone",
+    "cover": "/image/blog/three-letter-username-buying.webp"
   },
   {
     "title": "Как выбрать сценический псевдоним для музыканта",
