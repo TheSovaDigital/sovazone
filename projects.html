@@ -43,219 +43,92 @@
   <meta name="twitter:image" content="https://sovazone.com/og-twitter.png">
   <meta name="twitter:image:alt" content="SovaZone">
 
-  <style>
-    .projects-page{
-      --doc-line: rgba(255,255,255,.08);
-      --doc-text:#f3f3f8;
-      --doc-muted:#b6b6c8;
-      --doc-accent:#d9b38c;
-      --doc-link:#dcdcff;
-    }
-    .projects-page .doc-wrap{
-      max-width:1120px;
-      margin:0 auto;
-      padding:10px 0 74px;
-    }
-    .projects-page .doc-hero{
-      position:relative;
-      padding:8px 0 28px;
-      margin-bottom:26px;
-      border-bottom:1px solid var(--doc-line);
-    }
-    .projects-page .doc-breadcrumbs{
-      display:inline-flex;
-      align-items:center;
-      flex-wrap:wrap;
-      gap:10px;
-      margin:0 0 16px;
-      font-size:12px;
-      letter-spacing:.16em;
-      text-transform:uppercase;
-      color:var(--doc-accent);
-    }
-    .projects-page .doc-breadcrumbs::before{
-      content:"";
-      width:34px;
-      height:1px;
-      background:linear-gradient(90deg, rgba(217,179,140,.9), rgba(217,179,140,0));
-      flex:0 0 auto;
-    }
-    .projects-page .doc-breadcrumbs a,
-    .projects-page .doc-breadcrumbs span{
-      color:var(--doc-accent);
-      text-decoration:none;
-    }
-    .projects-page .doc-breadcrumbs-sep{
-      opacity:.68;
-      margin:0 -2px;
-    }
-    .projects-page .doc-breadcrumbs a:hover{
-      color:#f1d2b3;
-    }
-    .projects-page .doc-hero h1{
-      margin:0 0 12px;
-      font-size:clamp(32px,4.2vw,52px);
-      line-height:1.02;
-      letter-spacing:-.04em;
-      color:var(--doc-text);
-      max-width:860px;
-    }
-    .projects-page .doc-lead{
-      margin:0;
-      max-width:920px;
-      color:var(--doc-muted);
-      font-size:18px;
-      line-height:1.72;
-    }
-
-    .projects-page .projects-grid{
-      display:grid;
-      grid-template-columns:repeat(3,minmax(0,1fr));
-      gap:22px;
-    }
+  <style id="sv-projects-style">
+    .projects-page .doc-wrap{max-width:1120px;margin:auto;position:relative;z-index:1;padding-bottom:56px}
+    .projects-page .doc-hero{display:grid;grid-template-columns:minmax(0,1fr) 29%;align-items:center;column-gap:22px;padding:14px 0 28px}
+    .projects-page .doc-hero h1{font-size:clamp(34px,4.4vw,48px);letter-spacing:-.04em;line-height:1.04;margin:0 0 12px}
+    .projects-page .doc-lead{margin:0;max-width:745px;font-size:16px;line-height:1.65;color:#c4c3d1;text-wrap:pretty}
+    .sv-orbit{position:relative;grid-area:1/2/3/3;place-self:center;width:100%;max-width:320px;aspect-ratio:320/138;
+      background:radial-gradient(ellipse closest-side,#d9ae7330,#aa805316 50%,transparent)}
+    .sv-orbit svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+    .sv-orbit img{width:32%;position:absolute;left:34%;top:13%;height:auto;filter:drop-shadow(0 9px 7px #0008)}
+    .projects-page .projects-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
     .projects-page .project-card{
-      position:relative;
-      display:flex;
-      flex-direction:column;
-      min-height:100%;
-      padding:24px 22px 22px;
-      border-radius:24px;
-      border:1px solid rgba(255,255,255,.08);
-      background:
-        radial-gradient(120% 100% at 0% 0%, rgba(168,85,247,.08), transparent 40%),
-        linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.018));
-      box-shadow:inset 0 1px 0 rgba(255,255,255,.03);
-      overflow:hidden;
+      --tint:228,188,139;--ink:#edcc9e;
+      display:flex;flex-direction:column;gap:18px;min-width:0;padding:26px;border-radius:24px;border:1px solid transparent;
+      background:radial-gradient(ellipse 340px 215px at 4% 0%,rgba(var(--tint),.10),transparent) padding-box,
+        linear-gradient(120deg,#191924,#10111b 78%) padding-box,
+        linear-gradient(125deg,rgba(var(--tint),.5),#ffffff21 42%,#ffffff12 79%,rgba(var(--tint),.23)) border-box;
+      box-shadow:inset 0 1px #ffffff06;
     }
-    .projects-page .project-card::before{
-      content:"";
-      position:absolute;
-      inset:0 auto auto 0;
-      width:100%;
-      height:1px;
-      background:linear-gradient(90deg, rgba(236,72,153,.32), rgba(249,115,22,.22), rgba(255,255,255,0));
-      pointer-events:none;
+    .projects-page .project-card--market{--tint:119,192,246;--ink:#9dd8ff}
+    .projects-page .project-card--articles{--tint:180,158,247;--ink:#cec1ff}
+    .projects-page .sv-wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(330px,34%);align-items:center;gap:28px}
+    .projects-page .sv-content{display:grid;gap:12px;align-items:center}
+    .projects-page .sv-wide .sv-content{grid-template-columns:90px minmax(0,1fr);gap:10px 22px}
+    .projects-page .sv-wide .sv-symbol{grid-row:1/3;justify-self:center}
+    .sv-symbol{display:grid;place-items:center;width:50px;height:50px;color:var(--ink);border-radius:16px;
+      background:linear-gradient(150deg,rgba(var(--tint),.16),rgba(var(--tint),.02)),#10111b;
+      border:1px solid rgba(var(--tint),.28);box-shadow:inset 0 1px #ffffff0d}
+    .sv-symbol .sv-price-art{display:block;width:100%;height:auto}
+    .sv-wide .sv-symbol{width:90px;height:90px;border:0;border-radius:50%;background:none;box-shadow:none}
+    .sv-wide .sv-store{width:72px;height:72px;color:#f2d3a8;background:linear-gradient(145deg,#43362f,#171418);
+      box-shadow:inset 0 0 0 1px #dbb48c7a,inset 0 0 0 5px #251f20,inset 0 0 0 6px #ebc3982e,0 0 22px #c9975a1a;
+      outline:1px dashed #e1b58369;outline-offset:5px}
+    .projects-page .project-card h2{color:#faf9fc;font-size:clamp(21px,2.1vw,25px);line-height:1.17;margin:0;letter-spacing:-.032em;text-wrap:balance}
+    .projects-page .project-card p{color:#c3c3d1;line-height:1.6;font-size:14px;text-wrap:pretty}
+    .projects-page .project-actions{display:grid;gap:9px}
+    .projects-page .project-card:not(.sv-wide) .project-actions{margin-top:auto}
+    .projects-page .project-btn{display:flex;margin:0;align-items:center;gap:10px;padding:11px 16px;min-height:46px;border-radius:14px;
+      font-weight:650;line-height:1.32;text-decoration:none;color:#f4f3f9;border:1px solid #ffffff18;
+      background:linear-gradient(145deg,#ffffff0a,#ffffff04),#171823;box-shadow:inset 0 1px #ffffff06;
+      transition:border-color .18s,background-color .18s}
+    .projects-page .project-btn svg{flex:none}
+    .projects-page .sv-next{margin-left:auto;color:var(--ink)}
+    .projects-page .project-btn:hover{border-color:rgba(var(--tint),.5);background-color:rgba(var(--tint),.09)}
+    .projects-page .sv-wide .project-btn:first-child{color:#291c12;border-color:#f4d6af;
+      background:linear-gradient(110deg,#e1ba88,#f8e0bc 54%,#e2bc93)}
+    .projects-page .sv-wide .project-btn:first-child:hover{background:linear-gradient(110deg,#eac99c,#fff1d7 52%,#edcda6)}
+    .projects-page .sv-wide .project-btn:first-child svg{color:inherit}
+    .projects-page .project-btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+    .projects-page .project-card--valuation .project-actions{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .projects-page .project-card--valuation .project-btn:first-child{grid-column:1/-1}
+    .projects-page .project-card--valuation .project-btn:not(:first-child){justify-content:center;flex-direction:column;gap:6px;padding:10px 4px;font-size:13px}
+    .projects-page .sv-price-telegram{color:#7dcbff}
+    .projects-page .sv-price-tiktok{width:18px;color:white;filter:drop-shadow(-1px -.5px #55edeb) drop-shadow(1px .6px #fd4170)}
+    .projects-page .doc-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 12px;margin-top:34px;padding-top:22px;border-top:1px solid #ffffff10}
+    .projects-page .doc-chip a{display:inline-flex;align-items:center;min-height:34px;padding:0 14px;border-radius:999px;
+      border:1px solid #ffffff15;background:#ffffff06;color:#dcdcff;text-decoration:none;font-size:14px}
+    .projects-page .doc-chip a:hover{color:white;border-color:#ebbe8e66}
+    @media(max-width:1010px){
+      .projects-page .sv-wide .sv-content{grid-template-columns:64px minmax(0,1fr);gap:14px}
+      .projects-page .sv-wide .sv-symbol{grid-row:auto;width:64px;height:64px}
+      .projects-page .sv-wide .sv-store{width:50px;height:50px}
+      .projects-page .sv-wide .sv-store svg{width:25px;height:25px}
+      .projects-page .sv-wide p{grid-column:1/-1}
+      .projects-page .project-card{padding:21px;gap:18px}
+      .projects-page .sv-wide{grid-template-columns:minmax(0,1fr) 300px}
     }
-    .projects-page .project-card h2{
-      margin:0 0 12px;
-      font-size:26px;
-      line-height:1.08;
-      letter-spacing:-.03em;
-      color:#fff;
-      max-width:95%;
+    @media(max-width:760px){
+      .projects-page .doc-wrap{padding-bottom:32px}
+      .projects-page .doc-hero{padding:0 0 20px;gap:6px 0;grid-template-columns:minmax(0,1fr) min(40%,165px)}
+      .projects-page .doc-hero h1{margin:0}
+      .projects-page .doc-lead{grid-column:1/-1;font-size:15px}
+      .sv-orbit{grid-row:1}
+      .projects-page .projects-grid,.projects-page .sv-wide{grid-template-columns:minmax(0,1fr);gap:14px}
+      .projects-page .project-card{border-radius:20px;padding:18px}
+      .projects-page .sv-content,.projects-page .sv-wide .sv-content{grid-template-columns:48px minmax(0,1fr);gap:13px}
+      .projects-page .sv-content p{grid-column:1/-1}
+      .projects-page .sv-symbol,.projects-page .sv-wide .sv-store{justify-self:center;width:44px;height:44px}
+      .projects-page .sv-wide .sv-store{outline-offset:3px}
+      .projects-page .sv-wide .sv-symbol:not(.sv-store){width:56px;height:56px}
+      .projects-page .project-card h2{font-size:clamp(18px,5.1vw,22px)}
+      .projects-page .project-btn{min-height:48px}
     }
-    .projects-page .project-card p{
-      margin:0 0 16px;
-      color:var(--doc-muted);
-      font-size:14px;
-      line-height:1.6;
-    }
-    .projects-page .project-actions{
-      display:grid;
-      gap:10px;
-      margin-top:auto;
-    }
-    .projects-page .project-btn{
-      display:inline-flex;
-      align-items:center;
-      justify-content:space-between;
-      min-height:46px;
-      width:100%;
-      padding:0 16px;
-      border-radius:16px;
-      border:1px solid rgba(255,255,255,.08);
-      background:rgba(255,255,255,.03);
-      color:#fff;
-      text-decoration:none;
-      font-size:14px;
-      font-weight:700;
-      transition:.18s ease;
-    }
-    .projects-page .project-btn::after{
-      content:"↗";
-      color:rgba(255,255,255,.72);
-      font-size:15px;
-      line-height:1;
-    }
-    .projects-page .project-btn:hover{
-      transform:translateY(-1px);
-      border-color:rgba(217,179,140,.28);
-      background:rgba(255,255,255,.045);
-      color:#fff;
-    }
-
-    .projects-page .doc-meta{
-      margin-top:34px;
-      padding-top:22px;
-      border-top:1px solid rgba(255,255,255,.06);
-      display:flex;
-      flex-wrap:wrap;
-      gap:10px 12px;
-      justify-content:center;
-    }
-    .projects-page .doc-chip{
-      display:inline-flex;
-      align-items:center;
-      min-height:34px;
-      padding:0 14px;
-      border-radius:999px;
-      border:1px solid var(--doc-line);
-      color:var(--doc-muted);
-      font-size:14px;
-      background:rgba(255,255,255,.02);
-    }
-    .projects-page .doc-chip a,
-    .projects-page .project-btn,
-    .projects-page .article-btn{
-      color:var(--doc-link);
-      text-decoration:none;
-    }
-    .projects-page .doc-chip a:hover,
-    .projects-page .project-btn:hover,
-    .projects-page .article-btn:hover{
-      color:#fff;
-    }
-
-    .projects-page .project-card--valuation{
-      grid-column:1 / -1;
-      background:radial-gradient(85% 150% at 0% 0%, rgba(125,68,201,.13),transparent 55%),linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.018));
-    }
-    .projects-page .project-card--valuation p{max-width:820px}
-    .projects-page .project-card--valuation .project-actions{
-      grid-template-columns:repeat(4,minmax(0,1fr));
-    }
-    @media(max-width:980px){
-      .projects-page .project-card--valuation .project-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
-    }
-    @media(max-width:560px){
-      .projects-page .project-card--valuation .project-actions{grid-template-columns:1fr}
-    }
-    @media (max-width:980px){
-      .projects-page .projects-grid{
-        grid-template-columns:1fr;
-      }
-    }
-    @media (max-width:760px){
-      .projects-page .doc-wrap{
-        padding-bottom:48px;
-      }
-      .projects-page .doc-hero{
-        padding:2px 0 24px;
-        margin-bottom:22px;
-      }
-      .projects-page .doc-hero h1{
-        font-size:34px;
-      }
-      .projects-page .doc-lead{
-        font-size:16px;
-      }
-      .projects-page .project-card{
-        padding:22px 18px 18px;
-        border-radius:18px;
-      }
-      .projects-page .project-card h2{
-        font-size:22px;
-      }
+    @media(max-width:370px){
+      .projects-page .project-card{padding:15px}
+      .projects-page .project-card--valuation .project-actions{gap:6px}
+      .projects-page .project-card--valuation .project-btn:not(:first-child){font-size:12px}
     }
   </style>
 
@@ -383,6 +256,24 @@
         <div class="doc-wrap">
 
           <section class="doc-hero">
+            <div class="sv-orbit" aria-hidden="true">
+              <svg viewBox="0 0 320 138" fill="none">
+                <defs><linearGradient id="sv-arc" x1="0" y1="0" x2="1" y2="1">
+                  <stop stop-color="#c69870" stop-opacity=".05"/><stop offset=".32" stop-color="#ffdaa9" stop-opacity=".65"/>
+                  <stop offset=".65" stop-color="#8b735c" stop-opacity=".3"/><stop offset="1" stop-color="#ffddbd" stop-opacity=".08"/>
+                </linearGradient></defs>
+                <g stroke="url(#sv-arc)" stroke-width=".95">
+                  <ellipse cx="160" cy="69" rx="149" ry="35" transform="rotate(-11 160 69)"/>
+                  <ellipse cx="160" cy="69" rx="143" ry="43" transform="rotate(13 160 69)" stroke-dasharray="1.5 4"/>
+                  <ellipse cx="160" cy="69" rx="123" ry="51" transform="rotate(-16 160 69)" opacity=".6"/>
+                  <circle cx="160" cy="69" r="65" stroke-dasharray="1 5"/>
+                </g>
+                <g fill="#efcb9e"><circle cx="31" cy="75" r="2"/><circle cx="257" cy="24" r="2.3"/><circle cx="233" cy="108" r="1.8"/>
+                  <path d="M81 27q.7 7 8 8-7 .5-8 8-1-7.5-8-8 7-1 8-8Z M286 76q.5 4 5 5-4.5.5-5 5-.5-4.5-5-5 4.5-1 5-5Z"/>
+                </g>
+              </svg>
+              <img width="100" height="100" src="/sovazone-footer-owl.svg" alt="" decoding="async">
+            </div>
 <h1>Проекты</h1>
             <p class="doc-lead">
               Проекты SovaZone: магазин никнеймов SovaDS, площадка продажи SovaUsername, бесплатный инструмент оценки стоимости никнеймов Valuation AI и материалы по безопасности аккаунтов.
@@ -391,48 +282,70 @@
 
           <section class="projects-grid" aria-label="Список проектов">
 
-            <article class="project-card">
-              <h2>SovaDS — магазин никнеймов</h2>
-              <p>
-                Основной проект экосистемы SovaZone. Онлайн магазин красивых и коротких username для Instagram и других социальных сетей. Включает магазин, каталог никнеймов внутри сайта и Telegram-канал SovaDigital.
-              </p>
+            <article class="project-card project-card--store sv-wide">
+              <div class="sv-content">
+                <div class="sv-symbol sv-store"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 6.8h15.6L21 19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M8 9V6a4 4 0 1 1 8 0v3"/></svg></div>
+                <h2>SovaDS — магазин никнеймов</h2>
+                <p>Основной проект экосистемы SovaZone. Онлайн магазин красивых и коротких username для Instagram и других социальных сетей. Включает магазин, каталог никнеймов внутри сайта и Telegram-канал SovaDigital.</p>
+              </div>
               <div class="project-actions">
-                <a class="project-btn" href="https://sovads.ru/" target="_blank" rel="noopener">Онлайн магазин</a>
-                <a class="project-btn" href="/usernames">Каталог никнеймов</a>
-                <a class="project-btn" href="https://t.me/SovaDigital" target="_blank" rel="noopener">Telegram канал</a>
+                <a class="project-btn" href="https://sovads.ru/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 6.8h15.6L21 19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M8 9V6a4 4 0 1 1 8 0v3"/></svg>Онлайн магазин<svg class="sv-next" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+                <a class="project-btn" href="/usernames"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg>Каталог никнеймов<svg class="sv-next" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+                <a class="project-btn" href="https://t.me/SovaDigital" target="_blank" rel="noopener"><svg class="sv-price-telegram" viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M21.2 3.2 2.7 10.4c-1.4.55-1.36 1.34-.18 1.72l4.7 1.47 10.87-6.86c.48-.29.91-.13.55.2L9.8 14.9l-.34 4.8c.5 0 .72-.22 1-.49l2.28-2.22 4.77 3.52c.88.49 1.5.23 1.72-.82l3.11-14.67c.32-1.39-.51-2.06-1.14-1.82Z"/></svg>Telegram канал<svg class="sv-next" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
               </div>
             </article>
 
-            <article class="project-card">
-              <h2>Площадка продажи никнеймов</h2>
-              <p>
-                Отдельное направление для публикации и продажи username. Используется как площадка для размещения предложений и коммуникации по продаже ников через Telegram.
-              </p>
+            <article class="project-card project-card--market">
+              <div class="sv-content">
+                <div class="sv-symbol"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.3 3.5 8.2 8.2a2.2 2.2 0 0 1 0 3.1l-5.7 5.7a2.2 2.2 0 0 1-3.1 0l-8.2-8.2a2 2 0 0 1-.5-1.4V5a2 2 0 0 1 2-2h5.9c.5 0 1 .2 1.4.5Z"/><circle cx="8" cy="8" r="1.35"/></svg></div>
+                <h2>Площадка продажи никнеймов</h2>
+                <p>Отдельное направление для публикации и продажи username. Используется как площадка для размещения предложений и коммуникации по продаже ников через Telegram.</p>
+              </div>
               <div class="project-actions">
-                <a class="project-btn" href="https://t.me/SovaUsername" target="_blank" rel="noopener">Перейти в Telegram</a>
+                <a class="project-btn" href="https://t.me/SovaUsername" target="_blank" rel="noopener"><svg class="sv-price-telegram" viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M21.2 3.2 2.7 10.4c-1.4.55-1.36 1.34-.18 1.72l4.7 1.47 10.87-6.86c.48-.29.91-.13.55.2L9.8 14.9l-.34 4.8c.5 0 .72-.22 1-.49l2.28-2.22 4.77 3.52c.88.49 1.5.23 1.72-.82l3.11-14.67c.32-1.39-.51-2.06-1.14-1.82Z"/></svg>Перейти в Telegram<svg class="sv-next" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
               </div>
             </article>
 
-            <article class="project-card">
-              <h2>Статьи и безопасность аккаунтов</h2>
-              <p>
-                Раздел авторских технических и информационных статей про безопасность, разблокировки аккаунтов и другие важные моменты, связанные с соцсетями и защитой аккаунтов, включая email, номер телефона и двухфакторную аутентификацию.
-              </p>
+            <article class="project-card project-card--articles">
+              <div class="sv-content">
+                <div class="sv-symbol"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 3.9 6v5.2c0 5 3.8 8.7 8.1 10.3 4.3-1.6 8.1-5.3 8.1-10.3V6z"/><path d="m8.5 12 2.3 2.3 4.9-5"/></svg></div>
+                <h2>Статьи и безопасность аккаунтов</h2>
+                <p>Раздел авторских технических и информационных статей про безопасность, разблокировки аккаунтов и другие важные моменты, связанные с соцсетями и защитой аккаунтов, включая email, номер телефона и двухфакторную аутентификацию.</p>
+              </div>
               <div class="project-actions">
-                <a class="project-btn" href="/articles">Перейти к статьям</a>
+                <a class="project-btn" href="/articles"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.4C9.5 4.3 5.7 4 2 4.5v14c3.3-.7 7-.2 10 1.7 3-1.9 6.7-2.4 10-1.7v-14c-3.7-.5-7.5-.2-10 1.9Zm0 0v13.3"/></svg>Перейти к статьям<svg class="sv-next" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
               </div>
             </article>
 
-            <article class="project-card project-card--valuation">
-              <h2>SovaZone Valuation AI — оценка стоимости никнеймов</h2>
-              <p>
-                Бесплатный онлайн-инструмент для ориентировочной оценки никнеймов Instagram, TikTok и Telegram. Учитывает редкость, длину, структуру и потенциальный спрос. Результат — приблизительный диапазон, а не гарантированная цена продажи.
-              </p>
+            <article class="project-card project-card--valuation sv-wide">
+              <div class="sv-content">
+                <div class="sv-symbol"><svg class="sv-price-art" xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 120 120" fill="none" aria-hidden="true" focusable="false">
+                              <defs>
+                                <linearGradient id="svp-metal" x1="33" y1="19" x2="84" y2="97" gradientUnits="userSpaceOnUse">
+                                  <stop stop-color="#a57653"/><stop offset=".23" stop-color="#ffebc8"/><stop offset=".45" stop-color="#d5a87e"/><stop offset=".65" stop-color="#fff1d8"/><stop offset=".88" stop-color="#b88760"/><stop offset="1" stop-color="#f5d4ab"/>
+                                </linearGradient>
+                                <radialGradient id="svp-light"><stop stop-color="#ffe4b5" stop-opacity=".37"/><stop offset="1" stop-color="#ffe4b5" stop-opacity="0"/></radialGradient>
+                                <path id="svp-glyph" d="M76 45l-4 19c-3 16 18 12 20-5 3-20-13-34-32-34a35 35 0 0 0-35 35c0 20 15 35 35 35 8 0 16-2 22-7M74 55c0-7-5-11-12-11-8 0-15 6-17 15-2 10 3 17 12 17 8 0 14-7 16-16"/>
+                              </defs>
+                              <g stroke="url(#svp-metal)" stroke-width=".8">
+                                <circle cx="60" cy="60" r="53" opacity=".16"/><circle cx="60" cy="60" r="45" opacity=".33"/>
+                                <circle cx="60" cy="60" r="49" opacity=".46" stroke-dasharray="1 5.414"/>
+                              </g>
+                              <g fill="none" stroke-linecap="round" stroke-linejoin="round" transform="rotate(-10 60 60)">
+                                <use href="#svp-glyph" y="2" stroke="#6a4228" stroke-width="7"/>
+                                <use href="#svp-glyph" stroke="url(#svp-metal)" stroke-width="6.5"/>
+                              </g>
+                              <circle cx="97" cy="27" r="18" fill="url(#svp-light)"/>
+                              <path fill="#ffeacc" d="M97 17Q98 26 107 27Q98 28 97 37Q96 28 87 27Q96 26 97 17ZM19 77Q20 82 25 83Q20 84 19 89Q18 84 13 83Q18 82 19 77Z"/>
+                            </svg></div>
+                <h2>SovaZone Valuation AI — оценка стоимости никнеймов</h2>
+                <p>Бесплатный онлайн-инструмент для ориентировочной оценки никнеймов Instagram, TikTok и Telegram. Учитывает редкость, длину, структуру и потенциальный спрос. Результат — приблизительный диапазон, а не гарантированная цена продажи.</p>
+              </div>
               <div class="project-actions">
-                <a class="project-btn" href="/tools/username-value">Узнать стоимость</a>
-                <a class="project-btn" href="/tools/instagram-username-value">Instagram</a>
-                <a class="project-btn" href="/tools/tiktok-username-value">TikTok</a>
-                <a class="project-btn" href="/tools/telegram-username-value">Telegram</a>
+                <a class="project-btn" href="/tools/username-value">Узнать стоимость<svg class="sv-next" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+                <a class="project-btn" href="/tools/instagram-username-value"><svg class="sv-price-instagram" viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><defs><linearGradient id="svp-ig" x1="0%" y1="100%" x2="80%" y2="0%"><stop stop-color="#ffcd65"/><stop offset=".45" stop-color="#ff678d"/><stop offset="1" stop-color="#b991ff"/></linearGradient></defs><rect x="2.8" y="2.8" width="18.4" height="18.4" rx="5.3" fill="none" stroke="url(#svp-ig)" stroke-width="2"/><circle cx="12" cy="12" r="4.4" fill="none" stroke="url(#svp-ig)" stroke-width="2"/><circle fill="#dd8df4" cx="17.8" cy="6.3" r="1.25"/></svg>Instagram</a>
+                <a class="project-btn" href="/tools/tiktok-username-value"><svg class="sv-price-tiktok" viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>TikTok</a>
+                <a class="project-btn" href="/tools/telegram-username-value"><svg class="sv-price-telegram" viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M21.2 3.2 2.7 10.4c-1.4.55-1.36 1.34-.18 1.72l4.7 1.47 10.87-6.86c.48-.29.91-.13.55.2L9.8 14.9l-.34 4.8c.5 0 .72-.22 1-.49l2.28-2.22 4.77 3.52c.88.49 1.5.23 1.72-.82l3.11-14.67c.32-1.39-.51-2.06-1.14-1.82Z"/></svg>Telegram</a>
               </div>
             </article>
 

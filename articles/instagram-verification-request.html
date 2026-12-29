@@ -519,6 +519,37 @@
       .article-layout > section.sz-estimate{display:block;text-align:left;padding:18px 22px;background:radial-gradient(260px 165px at 8% 55%,#d79c571c,transparent) padding-box,linear-gradient(115deg,#1c1b24,#10111b 70%) padding-box,linear-gradient(120deg,#c2935e77,#ffffff20 75%) border-box}
     }
   </style>
+  <style id="sv-local-ui">
+    .article-page .article-help.sv-account-help {
+      display:flex;align-items:center;justify-content:space-between;gap:16px;
+      padding:22px;border-radius:22px;
+    }
+    .sv-account-help h2{margin:0;color:#faf9fc;font-size:21px;line-height:1.2;letter-spacing:-.025em}
+    .sv-help-actions{display:flex;align-items:stretch;gap:10px}
+    .article-page .sv-help-actions a{
+      display:inline-flex;align-items:center;justify-content:center;gap:9px;
+      min-height:48px;padding:11px 15px;border-radius:14px;border:1px solid #ffffff1c;
+      background:linear-gradient(155deg,#ffffff0f,#ffffff06),#14151e;color:#f2f1f8;
+      font-size:14px;line-height:1.3;font-weight:600;text-decoration:none;text-align:center;
+    }
+    .sv-help-actions svg{flex:none;color:#e6c194}
+    .article-page .sv-help-actions .sv-help-primary{background:#302722;border-color:#e7ba885c;color:#fce4c4}
+    .sv-help-primary svg{color:#edc291}
+    .article-page .sv-help-actions a:is(:hover,:focus-visible){border-color:#edc6978c;background:#2c2626;color:#fff}
+    .article-page .sv-help-actions .sv-help-primary:is(:hover,:focus-visible){background:#423326;border-color:#edc5979c}
+    .sv-help-actions a:focus-visible{outline:2px solid #e8c69a;outline-offset:2px}
+    @media (max-width:1010px){
+      .article-page .article-help.sv-account-help{align-items:stretch;flex-direction:column}
+      .sv-help-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+      .article-page .sv-help-actions a{padding-inline:8px}
+    }
+    @media (max-width:680px){
+      .article-page .article-help.sv-account-help{padding:18px}
+      .sv-help-actions{grid-template-columns:1fr;gap:8px}
+      .article-page .sv-help-actions a{padding-inline:16px;justify-content:flex-start}
+      .sv-help-actions a::after{content:"→";margin-left:auto;opacity:.7}
+    }
+  </style>
 </head>
 <body>
   <div class="site-shell article-page">
@@ -683,13 +714,12 @@
               </div>
             </section>
 
-            <section class="article-help">
-              <h3>Нужна помощь с аккаунтом?</h3>
-              <p>
-                Если у тебя есть вопросы по верификации Instagram, подготовке заявки, подбору ссылок
-                или оформлению аккаунта — можно написать нам напрямую.
-              </p>
-              <a class="article-btn" href="https://t.me/SovaDS" target="_blank" rel="noopener">Задать вопрос</a>
+            <section class="article-help sv-account-help">
+              <h2>Хотите получить синюю галочку?</h2>
+              <div class="sv-help-actions">
+                <a class="sv-help-primary" href="/services/verification#verification-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.6 2.6 5.7-5.7"/></svg>Верификация Instagram</a>
+                <a href="/services"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg>Все услуги</a>
+              </div>
             </section>
           </section>
 

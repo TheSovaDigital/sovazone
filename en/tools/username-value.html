@@ -31,12 +31,182 @@
   <meta name="twitter:title" content="Username Value | SovaZone Valuation AI">
   <meta name="twitter:description" content="Find your username value for Instagram, TikTok or Telegram with the SovaZone model.">
   <meta name="twitter:image" content="https://sovazone.com/image/og/valuation-ai-twitter.png">
-  <meta name="twitter:image:alt" content="SovaZone Valuation AI — username value estimator"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SovaZone Valuation AI — Username Value","url":"https://sovazone.com/en/tools/username-value","description":"Find your username value for Instagram, TikTok or Telegram with SovaZone Valuation AI. Get an indicative range based on scarcity, meaning, demand and patterns.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"provider":{"@type":"Organization","name":"SovaZone","url":"https://sovazone.com/"}}</script><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png"></head><body><div class="site-shell"><div id="header-placeholder"></div><main class="page-content uv-page"><div class="container"><div class="uv-wrap">
-<section class="uv-hero uv-hero--overview"><div class="uv-hero-kicker"><span></span>SOVAZONE VALUATION AI<span></span></div><h1><span class="uv-title-line">Find your username</span> <span class="uv-title-line">value</span></h1><p>Choose Instagram, TikTok or Telegram and find an indicative username value with the SovaZone model.</p></section>
-<section class="uv-choices"><a class="uv-choice" href="/en/tools/instagram-username-value"><div class="uv-choice-top"><h2>Instagram</h2><span class="uv-choice-arrow">→</span></div><p>Estimate an Instagram username using scarcity, word/name type, language, global demand and SovaZone pricing calibration.</p><div class="uv-choice-meta">Instagram username value</div></a><a class="uv-choice" href="/en/tools/tiktok-username-value"><div class="uv-choice-top"><h2>TikTok</h2><span class="uv-choice-arrow">→</span></div><p>Estimate a TikTok username using the same quality model with a platform-specific demand coefficient.</p><div class="uv-choice-meta">TikTok username value</div></a><a class="uv-choice" href="/en/tools/telegram-username-value"><div class="uv-choice-top"><h2>Telegram</h2><span class="uv-choice-arrow">→</span></div><p>Use a separate Telegram model based on cleaned Fragment evidence, scarcity, meaning and real buyer demand, with ranges in TON and USD.</p><div class="uv-choice-meta">Telegram username value</div></a></section>
-<div class="uv-sell-callout"><div><strong>Learn how to publish a listing in the @SovaUsername Telegram channel.</strong></div><a href="/en/sell">Open guide →</a></div>
+  <meta name="twitter:image:alt" content="SovaZone Valuation AI — username value estimator"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SovaZone Valuation AI — Username Value","url":"https://sovazone.com/en/tools/username-value","description":"Find your username value for Instagram, TikTok or Telegram with SovaZone Valuation AI. Get an indicative range based on scarcity, meaning, demand and patterns.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"provider":{"@type":"Organization","name":"SovaZone","url":"https://sovazone.com/"}}</script><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">  <style id="sv-local-ui">
+    .sv-overview .uv-wrap{position:relative;z-index:1}
+    .sv-overview .uv-hero{position:relative;isolation:isolate;margin:0 0 24px;padding:22px 0 0}
+    .sv-overview .uv-hero-kicker{font-size:11px;letter-spacing:.14em;line-height:1.2;font-weight:700;color:#edca9f;gap:9px}
+    .sv-overview .uv-hero-kicker span{width:33px}
+    .sv-overview .uv-hero h1{letter-spacing:-.044em;line-height:1.1;font-size:clamp(31px,3.5vw,46px);text-wrap:balance;white-space:normal}
+    .sv-overview .uv-title-line:last-child{color:#f7d8ad}
+    @supports (background-clip:text){
+      .sv-overview .uv-title-line:last-child{background:linear-gradient(116deg,#f2c797,#ffecd1 49%,#eabd8e);background-clip:text;color:transparent}
+    }
+    .sv-overview .uv-hero p{color:#c1c1cf;white-space:normal;text-wrap:balance;line-height:1.55}
+    .sv-overview .uv-choices{gap:18px}
+    .sv-overview .uv-choice{
+      --brand:248,136,157;--secondary:181,114,236;
+      display:flex;flex-direction:column;align-items:stretch;isolation:isolate;position:relative;overflow:hidden;
+      padding:24px;min-width:0;border-radius:24px;border:1px solid transparent;
+      background:
+        radial-gradient(ellipse 185px 134px at 8% 0%,rgba(var(--brand),.16),transparent 96%) padding-box,
+        radial-gradient(ellipse 165px 126px at 98% 3%,rgba(var(--secondary),.11),transparent) padding-box,
+        linear-gradient(148deg,#191923,#10101b 78%) padding-box,
+        linear-gradient(128deg,rgba(var(--brand),.5),#ffffff14 58%,rgba(var(--brand),.26)) border-box;
+      box-shadow:inset 0 1px #ffffff08,0 7px 22px #01010a35;
+      transition:box-shadow .2s,transform .2s;
+    }
+    .sv-overview .sv-tiktok{--brand:97,213,210;--secondary:245,80,133}
+    .sv-overview .sv-telegram{--brand:102,194,255;--secondary:88,139,250}
+    .sv-overview .uv-choice-top{position:relative;justify-content:flex-start;gap:14px}
+    .sv-overview .uv-choice h2{font-size:clamp(22px,2.2vw,26px);line-height:1.15;letter-spacing:-.03em}
+    .sv-platform-icon{position:relative;display:grid;place-items:center;width:58px;height:58px;flex:none;border-radius:18px;
+      background:linear-gradient(135deg,#ffffff0a,#ffffff00),#10111a;border:1px solid rgba(var(--brand),.36);
+      box-shadow:inset 0 1px #ffffff1f,0 4px 18px #06050c61,0 0 30px rgba(var(--brand),.10)}
+    .sv-platform-icon svg{width:32px;height:32px;display:block}
+    .sv-platform-icon .sv-price-tiktok{width:27px;height:27px;color:#fff;filter:drop-shadow(-1.45px -.9px #58f4f5) drop-shadow(1.6px 1px #fa3864)}
+    .sv-platform-icon .sv-price-telegram{color:#73ceff;width:34px;height:34px;transform:translateX(-1px)}
+    .sv-wave{position:absolute;z-index:-1;pointer-events:none;right:0;top:0;width:43%;height:auto;opacity:.72;
+      color:rgb(var(--secondary));mask-image:linear-gradient(90deg,transparent,#000 80%)}
+    .sv-overview .uv-choice p{font-size:14px;color:#c6c5d3;line-height:1.6;margin:18px 0 22px;text-wrap:pretty}
+    .sv-overview .uv-choice-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;min-height:48px;
+      padding:11px 15px;border:1px solid rgba(var(--brand),.22);border-radius:14px;font-size:14px;font-weight:650;line-height:1.25;
+      color:#faf9fd;background:linear-gradient(110deg,rgba(var(--brand),.10),rgba(var(--brand),.035));transition:background-color .2s,border-color .2s}
+    .sv-overview .uv-choice-meta .sv-next{color:rgb(var(--brand));flex:none;transition:transform .18s}
+    .sv-overview .uv-choice:is(:hover,:focus-visible){box-shadow:inset 0 0 0 1px rgba(var(--brand),.34),0 8px 26px #0003}
+    .sv-overview .uv-choice:is(:hover,:focus-visible) .uv-choice-meta{background-color:rgba(var(--brand),.085);border-color:rgba(var(--brand),.53)}
+    .sv-overview .uv-choice:is(:hover,:focus-visible) .sv-next{transform:translateX(3px)}
+    .sv-overview .uv-sell-callout{margin-top:18px;padding:17px 22px;border-radius:20px;border:1px solid transparent;
+      background:radial-gradient(ellipse 215px 150px at 0 40%,#ae763523,transparent) padding-box,linear-gradient(115deg,#1b191f,#12121d 76%) padding-box,
+        linear-gradient(104deg,#d8ac7982,#cca58020 72%,#d1ad823d) border-box}
+    .sv-overview .uv-sell-callout>div{display:flex;align-items:center;gap:15px;min-width:0}
+    .sv-overview .uv-sell-callout strong{font-size:15px;line-height:1.5;font-weight:600;color:#f3efe9;text-wrap:pretty;overflow-wrap:anywhere}
+    .sv-overview .uv-sell-callout svg{flex:none;color:#e3b785}
+    .sv-overview .uv-sell-callout a{border:1px solid #f1d3a6;background:linear-gradient(110deg,#e3bc88,#f6dfbb 52%,#e5c097);color:#241a13;
+      font-size:14px;min-height:46px;padding:10px 17px;border-radius:14px;gap:10px}
+    .sv-overview .uv-sell-callout a:is(:hover,:focus-visible){background:#f6ddba;color:#1b130e}
+    .sv-overview .uv-sell-callout a svg{color:inherit}
+    .sv-overview .uv-seo{margin-top:28px}
+    .sv-overview .uv-seo-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);align-items:start;gap:18px}
+    .sv-overview .uv-card{grid-column:auto;padding:26px;border:1px solid #ffffff15;border-radius:22px;background:linear-gradient(135deg,#131420,#0e0e19)}
+    .sv-overview .uv-card--info{border-color:#cbaa7e30;background:radial-gradient(ellipse 210px 178px at 6% 0,#d1995518,transparent),linear-gradient(128deg,#191922,#0d0e18)}
+    .sv-overview .uv-card h2{font-size:22px;letter-spacing:-.03em;line-height:1.2;margin:0 0 14px;text-wrap:balance}
+    .sv-overview .uv-card--info .sv-price-art{display:block;width:94px;height:94px;margin:-4px 0 15px -6px}
+    .sv-overview .uv-card p{line-height:1.68;font-size:14px;color:#c1c1d0}
+    @media(min-width:901px){.sv-overview .uv-card--info p{font-size:15px;line-height:1.72}}
+    .sv-overview .uv-faq details{padding:0}
+    .sv-overview .uv-faq summary{display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:600;
+      color:#e8e8f1;line-height:1.46;gap:16px;min-height:53px;list-style:none;padding:14px 0;cursor:pointer}
+    .sv-overview .uv-faq summary::-webkit-details-marker{display:none}
+    .sv-overview .uv-faq summary::after{content:"";width:16px;height:16px;flex:none;color:#e4be8f;
+      background:linear-gradient(currentColor,currentColor) center/14px 1.5px no-repeat,
+        linear-gradient(currentColor,currentColor) center/1.5px 14px no-repeat}
+    .sv-overview .uv-faq details[open] summary::after{background-size:14px 1.5px,0 0}
+    .sv-overview .uv-faq summary:hover,.sv-overview .uv-faq details[open] summary{color:#f7d8ad}
+    .sv-overview .uv-faq p{margin:0 0 18px}
+    .sv-overview .uv-faq a{color:#f1d2a9;text-decoration:underline;text-underline-offset:3px}
+    .sv-overview :is(a,summary):focus-visible{outline:2px solid #f0c895;outline-offset:3px}
+    @media(max-width:1050px){
+      .sv-overview .uv-choices{gap:14px}
+      .sv-overview .uv-choice,.sv-overview .uv-card{padding:20px}
+      .sv-overview .uv-seo-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
+    }
+    @media(max-width:900px){
+      .sv-overview .uv-choices{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+      .sv-overview .uv-choice{padding:17px}
+      .sv-overview .uv-choice-top{gap:10px}
+      .sv-platform-icon{width:44px;height:44px;border-radius:14px}
+      .sv-platform-icon svg,.sv-platform-icon .sv-price-telegram{width:26px;height:26px}
+      .sv-platform-icon .sv-price-tiktok{width:22px;height:22px}
+      .sv-overview .uv-choice h2{font-size:20px}
+      .sv-overview .uv-choice-meta{font-size:13px;padding:10px}
+      .sv-overview .uv-choice p{margin:14px 0 18px;font-size:13px}
+      .sv-overview .uv-seo-grid{grid-template-columns:1fr}
+      .sv-overview .uv-card--info{display:grid;grid-template-columns:74px minmax(0,1fr);gap:7px 18px}
+      .sv-overview .uv-card--info h2{margin:0}
+      .sv-overview .uv-card--info .sv-price-art{grid-row:1/3;width:74px;height:74px;margin:0;align-self:center}
+    }
+    @media(max-width:740px){
+      .sv-overview .uv-hero{padding-top:17px;margin-bottom:18px}
+      .sv-overview .uv-hero-kicker{font-size:10px;gap:7px}
+      .sv-overview .uv-hero-kicker span{width:20px}
+      .sv-overview .uv-hero p{font-size:14px;max-width:470px}
+      .sv-overview .uv-choices{grid-template-columns:minmax(0,1fr)}
+      .sv-overview .uv-choice{display:grid;grid-template-columns:1fr 46px;align-items:center;gap:12px 8px;padding:18px;border-radius:20px}
+      .sv-overview .uv-choice h2{font-size:22px}
+      .sv-overview .uv-choice p{grid-row:2;grid-column:1/-1;margin:0;font-size:14px;line-height:1.52}
+      .sv-overview .uv-choice-meta{margin:0;min-height:44px;justify-content:center}
+      .sv-overview .uv-choice-meta span{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+      .sv-overview .sv-wave{width:36%;right:10%;opacity:.4}
+      .sv-overview .uv-sell-callout{flex-direction:column;align-items:stretch;gap:13px;padding:18px;margin-top:14px}
+      .sv-overview .uv-sell-callout>div{gap:12px}
+      .sv-overview .uv-sell-callout strong{font-size:14px}
+      .sv-overview .uv-seo{margin-top:20px}
+      .sv-overview .uv-seo-grid{gap:14px}
+      .sv-overview .uv-card{padding:18px;border-radius:20px}
+      .sv-overview .uv-card h2{font-size:20px}
+      .sv-overview .uv-card--info{grid-template-columns:52px minmax(0,1fr);gap:12px}
+      .sv-overview .uv-card--info .sv-price-art{grid-row:1;width:56px;height:56px;margin-left:-4px}
+      .sv-overview .uv-card--info h2{align-self:center}
+      .sv-overview .uv-card--info p{grid-column:1/-1}
+    }
+    @media(max-width:360px){
+      .sv-overview .uv-choice{padding:14px}
+      .sv-overview .uv-choice h2{font-size:20px}
+    }
+    @media(prefers-reduced-motion:reduce){
+      .sv-overview .uv-choice,.sv-overview .uv-choice .sv-next,.sv-overview .uv-choice-meta{transform:none!important;transition:none}
+    }
+    @media(forced-colors:active){
+      .sv-overview .uv-title-line:last-child{color:CanvasText}
+      .sv-overview .uv-faq summary::after{content:"+"}
+      .sv-overview .uv-faq details[open] summary::after{content:"−"}
+    }
+  </style>
+</head><body><div class="site-shell"><div id="header-placeholder"></div><main class="page-content uv-page sv-overview"><div class="container"><div class="uv-wrap">
+<section class="uv-hero uv-hero--overview"><div class="uv-hero-kicker"><span></span><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.2C13.5 8.1 15.9 10.5 22.8 12C15.9 13.5 13.5 15.9 12 22.8C10.5 15.9 8.1 13.5 1.2 12C8.1 10.5 10.5 8.1 12 1.2Z"/></svg>SOVAZONE VALUATION AI<span></span></div><h1><span class="uv-title-line">Find your username</span> <span class="uv-title-line">value</span></h1><p>Choose Instagram, TikTok or Telegram and find an indicative username value with the SovaZone model.</p></section>
+<section class="uv-choices" aria-label="Choose a platform">
+  <a class="uv-choice sv-instagram" href="/en/tools/instagram-username-value" aria-label="Get an estimate · Instagram">
+    <svg class="sv-wave" viewBox="0 0 172 100" fill="none" stroke="currentColor" stroke-linecap="round" stroke-dasharray=".1 4.4" stroke-width="1.45" aria-hidden="true"><path opacity="0.40" d="M0 45C62 5 89 90 180 5"/><path opacity="0.49" d="M0 47C62 11 89 86 180 8"/><path opacity="0.58" d="M0 49C62 17 89 82 180 11"/><path opacity="0.67" d="M0 51C62 23 89 78 180 14"/><path opacity="0.76" d="M0 53C62 29 89 74 180 17"/><path opacity="0.67" d="M0 55C62 35 89 70 180 20"/><path opacity="0.58" d="M0 57C62 41 89 66 180 23"/><path opacity="0.49" d="M0 59C62 47 89 62 180 26"/><path opacity="0.40" d="M0 61C62 53 89 58 180 29"/><path opacity="0.31" d="M0 63C62 59 89 54 180 32"/></svg>
+    <div class="uv-choice-top"><span class="sv-platform-icon"><svg class="sv-price-instagram" viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><defs><linearGradient id="svp-ig" x1="0%" y1="100%" x2="80%" y2="0%"><stop stop-color="#ffcd65"/><stop offset=".45" stop-color="#ff678d"/><stop offset="1" stop-color="#b991ff"/></linearGradient></defs><rect x="2.8" y="2.8" width="18.4" height="18.4" rx="5.3" fill="none" stroke="url(#svp-ig)" stroke-width="2"/><circle cx="12" cy="12" r="4.4" fill="none" stroke="url(#svp-ig)" stroke-width="2"/><circle fill="#dd8df4" cx="17.8" cy="6.3" r="1.25"/></svg></span><h2>Instagram</h2></div>
+    <p>Estimate an Instagram username using scarcity, word/name type, language, global demand and SovaZone pricing calibration.</p>
+    <div class="uv-choice-meta"><span>Get an estimate</span><svg class="sv-next" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></div>
+  </a>
+
+  <a class="uv-choice sv-tiktok" href="/en/tools/tiktok-username-value" aria-label="Get an estimate · TikTok">
+    <svg class="sv-wave" viewBox="0 0 172 100" fill="none" stroke="currentColor" stroke-linecap="round" stroke-dasharray=".1 4.4" stroke-width="1.45" aria-hidden="true"><path opacity="0.40" d="M0 45C62 98 89 8 180 6"/><path opacity="0.49" d="M0 47C62 93 89 12 180 9"/><path opacity="0.58" d="M0 49C62 88 89 16 180 12"/><path opacity="0.67" d="M0 51C62 83 89 20 180 15"/><path opacity="0.76" d="M0 53C62 78 89 24 180 18"/><path opacity="0.67" d="M0 55C62 73 89 28 180 21"/><path opacity="0.58" d="M0 57C62 68 89 32 180 24"/><path opacity="0.49" d="M0 59C62 63 89 36 180 27"/><path opacity="0.40" d="M0 61C62 58 89 40 180 30"/><path opacity="0.31" d="M0 63C62 53 89 44 180 33"/></svg>
+    <div class="uv-choice-top"><span class="sv-platform-icon"><svg class="sv-price-tiktok" viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></span><h2>TikTok</h2></div>
+    <p>Estimate a TikTok username using the same quality model with a platform-specific demand coefficient.</p>
+    <div class="uv-choice-meta"><span>Get an estimate</span><svg class="sv-next" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></div>
+  </a>
+
+  <a class="uv-choice sv-telegram" href="/en/tools/telegram-username-value" aria-label="Get an estimate · Telegram">
+    <svg class="sv-wave" viewBox="0 0 172 100" fill="none" stroke="currentColor" stroke-linecap="round" stroke-dasharray=".1 4.4" stroke-width="1.45" aria-hidden="true"><path opacity="0.40" d="M0 45C62 5 89 90 180 11"/><path opacity="0.49" d="M0 47C62 11 89 86 180 14"/><path opacity="0.58" d="M0 49C62 17 89 82 180 17"/><path opacity="0.67" d="M0 51C62 23 89 78 180 20"/><path opacity="0.76" d="M0 53C62 29 89 74 180 23"/><path opacity="0.67" d="M0 55C62 35 89 70 180 26"/><path opacity="0.58" d="M0 57C62 41 89 66 180 29"/><path opacity="0.49" d="M0 59C62 47 89 62 180 32"/><path opacity="0.40" d="M0 61C62 53 89 58 180 35"/><path opacity="0.31" d="M0 63C62 59 89 54 180 38"/></svg>
+    <div class="uv-choice-top"><span class="sv-platform-icon"><svg class="sv-price-telegram" viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M21.2 3.2 2.7 10.4c-1.4.55-1.36 1.34-.18 1.72l4.7 1.47 10.87-6.86c.48-.29.91-.13.55.2L9.8 14.9l-.34 4.8c.5 0 .72-.22 1-.49l2.28-2.22 4.77 3.52c.88.49 1.5.23 1.72-.82l3.11-14.67c.32-1.39-.51-2.06-1.14-1.82Z"/></svg></span><h2>Telegram</h2></div>
+    <p>Use a separate Telegram model based on cleaned Fragment evidence, scarcity, meaning and real buyer demand, with ranges in TON and USD.</p>
+    <div class="uv-choice-meta"><span>Get an estimate</span><svg class="sv-next" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></div>
+  </a>
+</section>
+<div class="uv-sell-callout"><div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.3 3.5 8.2 8.2a2.2 2.2 0 0 1 0 3.1l-5.7 5.7a2.2 2.2 0 0 1-3.1 0l-8.2-8.2a2 2 0 0 1-.5-1.4V5a2 2 0 0 1 2-2h5.9c.5 0 1 .2 1.4.5Z"/><circle cx="8" cy="8" r="1.35"/></svg><strong>Learn how to publish a listing in the @SovaUsername Telegram channel.</strong></div><a href="/en/sell">Open guide<svg class="sv-next" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div>
 <section class="uv-seo"><div class="uv-seo-grid">
-<div class="uv-card uv-card--wide"><h2>How to find a username value</h2><p>If you are wondering how much your username is worth, there is no single transparent market quote. Choose Instagram, TikTok or Telegram to get an indicative range based on scarcity, structure, language, meaning, demand and the platform-specific SovaZone model. Actual sale prices can differ.</p></div>
+<div class="uv-card uv-card--wide uv-card--info"><svg class="sv-price-art" xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 120 120" fill="none" aria-hidden="true" focusable="false">
+                  <defs>
+                    <linearGradient id="svp-metal" x1="33" y1="19" x2="84" y2="97" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#a57653"/><stop offset=".23" stop-color="#ffebc8"/><stop offset=".45" stop-color="#d5a87e"/><stop offset=".65" stop-color="#fff1d8"/><stop offset=".88" stop-color="#b88760"/><stop offset="1" stop-color="#f5d4ab"/>
+                    </linearGradient>
+                    <radialGradient id="svp-light"><stop stop-color="#ffe4b5" stop-opacity=".37"/><stop offset="1" stop-color="#ffe4b5" stop-opacity="0"/></radialGradient>
+                    <path id="svp-glyph" d="M76 45l-4 19c-3 16 18 12 20-5 3-20-13-34-32-34a35 35 0 0 0-35 35c0 20 15 35 35 35 8 0 16-2 22-7M74 55c0-7-5-11-12-11-8 0-15 6-17 15-2 10 3 17 12 17 8 0 14-7 16-16"/>
+                  </defs>
+                  <g stroke="url(#svp-metal)" stroke-width=".8">
+                    <circle cx="60" cy="60" r="53" opacity=".16"/><circle cx="60" cy="60" r="45" opacity=".33"/>
+                    <circle cx="60" cy="60" r="49" opacity=".46" stroke-dasharray="1 5.414"/>
+                  </g>
+                  <g fill="none" stroke-linecap="round" stroke-linejoin="round" transform="rotate(-10 60 60)">
+                    <use href="#svp-glyph" y="2" stroke="#6a4228" stroke-width="7"/>
+                    <use href="#svp-glyph" stroke="url(#svp-metal)" stroke-width="6.5"/>
+                  </g>
+                  <circle cx="97" cy="27" r="18" fill="url(#svp-light)"/>
+                  <path fill="#ffeacc" d="M97 17Q98 26 107 27Q98 28 97 37Q96 28 87 27Q96 26 97 17ZM19 77Q20 82 25 83Q20 84 19 89Q18 84 13 83Q18 82 19 77Z"/>
+                </svg><h2>How to find a username value</h2><p>If you are wondering how much your username is worth, there is no single transparent market quote. Choose Instagram, TikTok or Telegram to get an indicative range based on scarcity, structure, language, meaning, demand and the platform-specific SovaZone model. Actual sale prices can differ.</p></div>
 <article class="uv-card uv-card--wide"><h2>Frequently asked questions about username value</h2><div class="uv-faq">
 <details><summary>How much is my username worth?</summary><p>There is no fixed price for every username. SovaZone Valuation AI provides an indicative range based on the username itself and demand on the selected platform, not a guaranteed selling price.</p></details>
 <details><summary>How can I check my username value for free?</summary><p>Choose <a href="/en/tools/instagram-username-value">Instagram</a>, <a href="/en/tools/tiktok-username-value">TikTok</a> or <a href="/en/tools/telegram-username-value">Telegram</a>, enter your @username and click “Find value”. The estimate is free and does not require registration.</p></details>
