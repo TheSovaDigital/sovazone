@@ -421,7 +421,78 @@
   ]
 }
 </script>
-<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png"></head>
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <style id="sv-price-style">
+    /* Keep the valuation card and its presentation in the same HTML response. */
+    section.sz-estimate {
+      container-type:inline-size;
+      min-width:0;
+      display:block;
+      padding:20px 18px 18px;
+      border:1px solid transparent;
+      border-radius:24px;
+      text-align:left;
+      background:
+        radial-gradient(185px 125px at 88% 19%,rgba(196,143,92,.13),transparent 85%) padding-box,
+        linear-gradient(145deg,#1c1b24,#10111b 72%) padding-box,
+        linear-gradient(115deg,#85684977,#cfac844d 38%,#ffffff19 80%) border-box;
+      box-shadow:inset 0 1px 0 #ffffff08;
+    }
+    .article-page .article-layout > .sz-estimate + .article-help {margin-top:0}
+    .sz-estimate .sv-price-body{display:grid;align-items:center;gap:16px}
+    .sz-estimate .sv-price-head{display:flex;align-items:center;justify-content:space-between;gap:4px}
+    .sz-estimate .sv-price-copy{min-width:0}
+    .sz-estimate .sv-price-art{display:block;flex:none;width:29%;max-width:92px;height:auto}
+    .sz-estimate .sv-price-brand{display:flex;align-items:center;gap:6px;color:#e8c699;font-size:10px;letter-spacing:.115em;text-transform:uppercase;font-weight:700;line-height:1.4}
+    .sz-estimate .sv-price-brand svg{flex:none}
+    .sz-estimate .sv-price-head h2{color:#faf9fc;font-size:22px;font-size:clamp(17px,7cqi,22px);line-height:1.14;letter-spacing:-.035em;font-weight:700;margin:9px 0 0;text-wrap:balance}
+    .sz-estimate .sv-price-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+    .sz-estimate .sv-price-actions a{
+      display:flex;flex-direction:column;justify-content:center;align-items:center;gap:7px;
+      min-height:70px;min-width:0;padding:10px 2px;border:1px solid #ffffff1d;border-radius:15px;
+      text-decoration:none;color:#f8f7fc;background:linear-gradient(165deg,#ffffff0e,#ffffff05),#151620;
+      font-size:12px;line-height:1.3;font-weight:600;letter-spacing:-.01em;
+      box-shadow:inset 0 1px 0 #ffffff06;transition:border-color .16s,background-color .16s;
+    }
+    .sv-price-actions a svg{display:block;flex:none}
+    .sv-price-actions a:is(:hover,:focus-visible){border-color:#e5c19888;background-color:#29252a}
+    .sv-price-actions a:focus-visible{outline:2px solid #e9c699;outline-offset:2px}
+    .sv-price-actions a:active{background-color:#342c2a}
+    .sv-price-tiktok{color:#fff;width:18px;filter:drop-shadow(-.9px -.6px #56e6e8) drop-shadow(.9px .7px #f7426e)}
+    .sv-price-telegram{color:#71c7fa}
+    @container (max-width:275px){
+      .sz-estimate .sv-price-brand{font-size:9px;letter-spacing:.09em}
+      .sz-estimate .sv-price-art{width:26%}
+    }
+    @container (max-width:233px){
+      .sz-estimate .sv-price-art{display:none}
+      .sz-estimate .sv-price-actions{grid-template-columns:1fr}
+      .sz-estimate .sv-price-actions a{flex-direction:row;min-height:44px;font-size:14px}
+    }
+    @container (min-width:415px){
+      .sz-estimate .sv-price-head{gap:14px;justify-content:center}
+      .sz-estimate .sv-price-art{order:-1;width:72px}
+      .sz-estimate .sv-price-actions{gap:10px}
+      .sz-estimate .sv-price-actions a{flex-direction:row;min-height:50px;gap:9px;font-size:14px}
+    }
+    @container (min-width:800px){
+      .sz-estimate .sv-price-body{grid-template-columns:minmax(0,1fr) 52%;gap:22px}
+      .sz-estimate .sv-price-head{justify-content:flex-start;gap:17px}
+      .sz-estimate .sv-price-art{width:78px}
+      .sz-estimate .sv-price-head h2{font-size:clamp(21px,2.26cqw,25px)}
+      .sz-estimate .sv-price-brand{font-size:11px}
+      .sz-estimate .sv-price-actions{gap:12px}
+      .sz-estimate .sv-price-actions a{min-height:56px}
+    }
+    @container (min-width:930px){
+      .sz-estimate .sv-price-actions a{justify-content:flex-start;padding:0 10px;gap:8px}
+      .sz-estimate .sv-price-actions a::after{content:'↗';margin-left:auto;color:#bcbacb;font-size:15px}
+    }
+    @media(min-width:880px){
+      .article-layout > section.sz-estimate{display:block;text-align:left;padding:18px 22px;background:radial-gradient(260px 165px at 8% 55%,#d79c571c,transparent) padding-box,linear-gradient(115deg,#1c1b24,#10111b 70%) padding-box,linear-gradient(120deg,#c2935e77,#ffffff20 75%) border-box}
+    }
+  </style>
+</head>
 <body>
   <div class="site-shell article-page">
     <div id="header-placeholder"></div>
@@ -550,6 +621,50 @@
 <p>Чем естественнее выглядит аккаунт с точки зрения его истории и поведения, тем ниже риск получить ограничения там, где пользователь даже не видит явной причины.</p>
 
 </article>
+
+            <section class="sz-estimate" aria-labelledby="sz-estimate-title">
+              <div class="sv-price-body">
+                <div class="sv-price-head">
+                  <div class="sv-price-copy">
+                    <span class="sv-price-brand"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.2C13.5 8.1 15.9 10.5 22.8 12C15.9 13.5 13.5 15.9 12 22.8C10.5 15.9 8.1 13.5 1.2 12C8.1 10.5 10.5 8.1 12 1.2Z"/></svg>SovaZone Valuation AI</span>
+                    <h2 id="sz-estimate-title">Оцените никнейм бесплатно</h2>
+                  </div>
+                  <svg class="sv-price-art" xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 120 120" fill="none" aria-hidden="true" focusable="false">
+                    <defs>
+                      <linearGradient id="svp-metal" x1="33" y1="19" x2="84" y2="97" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#a57653"/><stop offset=".23" stop-color="#ffebc8"/><stop offset=".45" stop-color="#d5a87e"/><stop offset=".65" stop-color="#fff1d8"/><stop offset=".88" stop-color="#b88760"/><stop offset="1" stop-color="#f5d4ab"/>
+                      </linearGradient>
+                      <radialGradient id="svp-light"><stop stop-color="#ffe4b5" stop-opacity=".37"/><stop offset="1" stop-color="#ffe4b5" stop-opacity="0"/></radialGradient>
+                      <path id="svp-glyph" d="M76 45l-4 19c-3 16 18 12 20-5 3-20-13-34-32-34a35 35 0 0 0-35 35c0 20 15 35 35 35 8 0 16-2 22-7M74 55c0-7-5-11-12-11-8 0-15 6-17 15-2 10 3 17 12 17 8 0 14-7 16-16"/>
+                    </defs>
+                    <g stroke="url(#svp-metal)" stroke-width=".8">
+                      <circle cx="60" cy="60" r="53" opacity=".16"/><circle cx="60" cy="60" r="45" opacity=".33"/>
+                      <circle cx="60" cy="60" r="49" opacity=".46" stroke-dasharray="1 5.414"/>
+                    </g>
+                    <g fill="none" stroke-linecap="round" stroke-linejoin="round" transform="rotate(-10 60 60)">
+                      <use href="#svp-glyph" y="2" stroke="#6a4228" stroke-width="7"/>
+                      <use href="#svp-glyph" stroke="url(#svp-metal)" stroke-width="6.5"/>
+                    </g>
+                    <circle cx="97" cy="27" r="18" fill="url(#svp-light)"/>
+                    <path fill="#ffeacc" d="M97 17Q98 26 107 27Q98 28 97 37Q96 28 87 27Q96 26 97 17ZM19 77Q20 82 25 83Q20 84 19 89Q18 84 13 83Q18 82 19 77Z"/>
+                  </svg>
+                </div>
+                <div class="sv-price-actions">
+                  <a href="/tools/instagram-username-value" aria-label="Оценить никнейм в Instagram">
+                    <svg class="sv-price-instagram" viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><defs><linearGradient id="svp-ig" x1="0%" y1="100%" x2="80%" y2="0%"><stop stop-color="#ffcd65"/><stop offset=".45" stop-color="#ff678d"/><stop offset="1" stop-color="#b991ff"/></linearGradient></defs><rect x="2.8" y="2.8" width="18.4" height="18.4" rx="5.3" fill="none" stroke="url(#svp-ig)" stroke-width="2"/><circle cx="12" cy="12" r="4.4" fill="none" stroke="url(#svp-ig)" stroke-width="2"/><circle fill="#dd8df4" cx="17.8" cy="6.3" r="1.25"/></svg>
+                    Instagram
+                  </a>
+                  <a href="/tools/tiktok-username-value" aria-label="Оценить никнейм в TikTok">
+                    <svg class="sv-price-tiktok" viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+                    TikTok
+                  </a>
+                  <a href="/tools/telegram-username-value" aria-label="Оценить никнейм в Telegram">
+                    <svg class="sv-price-telegram" viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M21.2 3.2 2.7 10.4c-1.4.55-1.36 1.34-.18 1.72l4.7 1.47 10.87-6.86c.48-.29.91-.13.55.2L9.8 14.9l-.34 4.8c.5 0 .72-.22 1-.49l2.28-2.22 4.77 3.52c.88.49 1.5.23 1.72-.82l3.11-14.67c.32-1.39-.51-2.06-1.14-1.82Z"/></svg>
+                    Telegram
+                  </a>
+                </div>
+              </div>
+            </section>
 
             <section class="article-help">
               <h3>Нужна помощь с аккаунтом?</h3>
