@@ -132,6 +132,7 @@ function niceUsd(n){
   return Math.round(n/step)*step;
 }
 
+let pendingRate;
 async function tonUsdRate(){
   const now=Date.now();
   if(now-fxCache.at<30*60*1000)return fxCache;
@@ -141,7 +142,7 @@ async function tonUsdRate(){
   ];
   for(const source of sources){
     try{
-      const r=await fetch(source.url,{headers:{Accept:'application/json'}});
+      const r=await fetch(source.url,{headers:{Accept:'application/json'},signal:AbortSignal.timeout(3000)});
       if(!r.ok)continue;
       const data=await r.json();
       const rate=source.parse(data);
@@ -360,9 +361,16 @@ function applyRange(username,classification,lang,fx,surnameEvidence){
     fourCharReferenceAsOf:four?'2026-11-24':null,
     disclaimer:lang==='en'?'Indicative estimate, not a guaranteed sale. Four-character benchmarks refer to a dated selection of sales, not the absolute Fragment listing minimum. Exact NFT status and bids were not verified.':'Ориентировочная оценка, не гарантия сделки. База для четырёх символов отражает датированную выборку продаж, а не абсолютный минимум Fragment. Точный статус NFT и ставки не проверялись.'};
 }
+// Share concurrent work only within the same function instance. The existing
+// rate check runs first and only successful results enter the regular cache.
+const inFlight = new Map();
+
 export default async function handler(req,res){
   res.setHeader('Cache-Control','no-store');
   res.setHeader('X-Content-Type-Options','nosniff');
+  res.setHeader('X-Robots-Tag','noindex');
+  res.setHeader('Referrer-Policy','no-referrer');
+  res.setHeader('Content-Security-Policy',"default-src 'none'; frame-ancestors 'none'; base-uri 'none'");
   res.setHeader('X-Sova-Engine-Version',ENGINE_VERSION);
   res.setHeader('Access-Control-Expose-Headers','X-Sova-Estimate-Metrics');
   const metrics=(mode,usage)=>{
@@ -387,7 +395,8 @@ export default async function handler(req,res){
   if(username.length<4)return res.status(400).json({error:lang==='en'?'Telegram collectible valuation currently supports usernames from 4 characters.':'Оценка collectible username Telegram сейчас поддерживает ники от 4 символов.'});
   if(username.startsWith('_')||username.endsWith('_'))return res.status(200).json(invalidUsernameResponse(username,lang));
 
-  const fx=await tonUsdRate();
+  if (!pendingRate) pendingRate = tonUsdRate().finally(() => { pendingRate = null; });
+  const fx = await pendingRate;
   const brand=brandResponse(username,lang,fx.rate);
   if(brand){metrics('rule');return res.status(200).json(brand);}
 
@@ -401,17 +410,32 @@ export default async function handler(req,res){
   const languageRule=lang==='en'?'Return category and factors in concise natural English.':'Верни category и факторы на коротком естественном русском языке.';
   const signals={length:username.length,hasUnderscore:username.includes('_'),allNumeric:/^\d+$/.test(username),lettersOnly:/^[a-z]+$/i.test(username),uniqueChars:new Set(username.toLowerCase()).size};
   const requestBody={model:process.env.VALUATION_MODEL||'gpt-5.6-luna',store:false,reasoning:{effort:'none'},temperature:0,instructions:MARKET_EVIDENCE+'\n'+languageRule,input:`Classify Telegram username @${username}. Deterministic signals: ${JSON.stringify(signals)}. Do not estimate price; only classify demand/quality.`,max_output_tokens:550,text:{verbosity:'low',format:{type:'json_schema',name:'telegram_username_classification_v2',strict:true,schema}}};
-  try{
-    metrics('ai');
-    const r=await fetch('https://api.openai.com/v1/responses',{method:'POST',headers:{Authorization:`Bearer ${process.env.OPENAI_API_KEY}`,'Content-Type':'application/json'},body:JSON.stringify(requestBody)});
-    const data=await r.json();
-    metrics('ai',data?.usage);
-    if(!r.ok){console.error('Telegram valuation OpenAI error',r.status);return res.status(502).json({error:lang==='en'?'Valuation service is temporarily unavailable.':'Сервис оценки временно недоступен.'});}
-    const txt=outputText(data);if(!txt)throw new Error('Empty model response');
-    const classification=JSON.parse(txt);
-    const surnameEvidence=classification.categoryCode==='surname'?await verifySurname(username):{verified:false,source:null};
-    const parsed=applyRange(username,classification,lang,fx,surnameEvidence);
-    valuationCache.set(cacheKey,parsed);if(valuationCache.size>5000){const first=valuationCache.keys().next().value;valuationCache.delete(first);}
+  async function calculate() {
+      const r=await fetch('https://api.openai.com/v1/responses',{method:'POST',signal:AbortSignal.timeout(30000),headers:{Authorization:`Bearer ${process.env.OPENAI_API_KEY}`,'Content-Type':'application/json'},body:JSON.stringify(requestBody)});
+      const data=await r.json();
+      metrics('ai',data?.usage);
+      if(!r.ok){console.error('Telegram valuation OpenAI error',r.status);return null;}
+      const txt=outputText(data);if(!txt)throw new Error('Empty model response');
+      const classification=JSON.parse(txt);
+      if (!classification || typeof classification.categoryCode !== 'string' ||
+          !Number.isFinite(classification.demandScore)) throw new Error('Incomplete estimate');
+      const surnameEvidence=classification.categoryCode==='surname'?await verifySurname(username):{verified:false,source:null};
+      const parsed=applyRange(username,classification,lang,fx,surnameEvidence);
+      valuationCache.set(cacheKey,parsed);if(valuationCache.size>5000){const first=valuationCache.keys().next().value;valuationCache.delete(first);}
+      return parsed;
+  }
+
+  const workKey = cacheKey + ':' + username;
+  const pending = inFlight.get(workKey);
+  try {
+    metrics(pending ? 'server_cache' : 'ai');
+    const work = pending || calculate();
+    if (!pending) inFlight.set(workKey,work);
+    const parsed = await work;
+    if (!parsed) return res.status(502).json({error:lang==='en'?'Valuation service is temporarily unavailable.':'Сервис оценки временно недоступен.'});
     return res.status(200).json(parsed);
   }catch(e){console.error('telegram-username-value error');return res.status(500).json({error:lang==='en'?'Could not complete the estimate.':'Не удалось выполнить оценку.'});}
+  finally {
+    if (!pending) inFlight.delete(workKey);
+  }
 }

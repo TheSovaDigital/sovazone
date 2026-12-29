@@ -44,6 +44,42 @@ class CalendarTest(unittest.TestCase):
                 recover.assert_not_called()
 
 
+
+    def test_backlog_does_not_hide_last_release_or_block_today(self):
+        today = dt.datetime.now(w.ZoneInfo("Asia/Yerevan")).date().isoformat()
+        recent = {"slug": "published", "date": "2020-01-01", "order": 1}
+        missed = {"slug": "overdue", "date": "2020-01-02", "order": 2}
+        due = {"slug": "today", "date": today, "order": 3}
+        with tempfile.TemporaryDirectory() as tmp, patch.object(w, "ROOT", Path(tmp)), patch.dict(os.environ, {"GITHUB_REPOSITORY": "TheSovaDigital/sovazone"}):
+            for name in ("post/published.html", "en/post/published.html", "image/blog/published.webp"):
+                f = Path(tmp) / name
+                f.parent.mkdir(parents=True,exist_ok=True)
+                f.touch()
+            def load(name):
+                return {"entries": [recent, missed, due]} if name.endswith("calendar.json") else [recent]
+            with patch.object(w, "read", side_effect=load), patch.object(w, "check_public") as check, patch.object(w, "recover") as recover:
+                w.main()
+                check.assert_called_once_with(recent)
+                recover.assert_called_once_with(due)
+
+    def test_distribution_requires_archive_map_and_dated_feeds(self):
+        for prefix in w.PREFIXES:
+            path = "/" + prefix + "post/example"
+            url = w.SITE + path
+            sitemap = "en/sitemap.xml" if prefix else "sitemap-blog.xml"
+            files = {prefix+"blog": f'<a href="{path}">A</a>'.encode(),
+                     sitemap: f'<urlset><url><loc>{url}</loc></url></urlset>'.encode()}
+            for name in ("feed.xml", "blog-feed.xml", "rss.xml"):
+                files[prefix+name] = (f'<rss><channel><item><link>{url}</link><pubDate>'
+                    'Wed, 23 Dec 2026 00:00:00 GMT</pubDate></item></channel></rss>').encode()
+            with patch.object(w, "public_file", side_effect=files.__getitem__):
+                w.check_distribution(prefix, "example", "2026-12-23")
+                with self.assertRaisesRegex(AssertionError,"RSS date"):
+                    w.check_distribution(prefix, "example", "2026-12-24")
+                files[prefix + "blog"] = b'<html></html>'
+                with self.assertRaisesRegex(AssertionError,"Archive missing"):
+                    w.check_distribution(prefix, "example", "2026-12-23")
+
 class RecoveryTest(unittest.TestCase):
     def run_recovery(self, runs, mismatch=False):
         today = dt.datetime.now(w.ZoneInfo("Asia/Yerevan")).date().isoformat()

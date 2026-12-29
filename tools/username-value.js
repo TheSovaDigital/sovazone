@@ -68,6 +68,15 @@
   function qualityLabel(score){score=Number(score||0);if(score>=80)return t('Высокое качество','High quality');if(score>=55)return t('Хорошее качество','Good quality');if(score>=30)return t('Среднее качество','Average quality');return t('Низкое качество','Low quality');}
   function liquidityLabel(data){var v=String(data.liquidity||'low');if(v==='high')return t('Высокая ликвидность','High liquidity');if(v==='medium')return t('Средняя ликвидность','Medium liquidity');return t('Низкая ликвидность','Low liquidity');}
   function cacheKey(username){return ['sova-valuation',CACHE_VERSION,platform,lang,String(username||'').toLowerCase()].join(':');}
+  function completeEstimate(data,username){
+    if(!data||typeof data.username!=='string'||data.username.toLowerCase()!==username.toLowerCase()||data.platform!==platform)return false;
+    if(data.specialCase==='global_brand'||data.specialCase==='invalid_username')return true;
+    function valid(a,b){return Number.isFinite(a)&&Number.isFinite(b)&&a>=0&&b>=a;}
+    var usd=valid(data.priceMin,data.priceMax);
+    if(platform!=='telegram')return usd;
+    var ton=valid(data.priceMinTon,data.priceMaxTon);
+    return (usd||ton)&&(usd||(data.priceMin===null&&data.priceMax===null))&&(ton||(data.priceMinTon===null&&data.priceMaxTon===null));
+  }
   function readCache(username){try{var raw=localStorage.getItem(cacheKey(username));if(!raw)return null;var data=JSON.parse(raw);if(!data||data.engineVersion!==CACHE_VERSION)return null;return data;}catch(e){return null;}}
   function writeCache(username,data){try{if(data&&data.engineVersion===CACHE_VERSION)localStorage.setItem(cacheKey(username),JSON.stringify(data));}catch(e){}}
   function render(data){
@@ -85,7 +94,7 @@
   }
 
   form.addEventListener('submit',async function(e){
-    e.preventDefault();hideError();
+    e.preventDefault();if(button.disabled)return;hideError();
     var username=cleanUsername(input.value);
     if(!username){showError(t('Введите никнейм.','Enter a username.'));return;}
     if(username.length>(platform==='telegram'?32:30)){showError(t('Никнейм слишком длинный.','Username is too long.'));return;}
@@ -94,15 +103,18 @@
     if(!/[a-zA-Z0-9]/.test(username)){showError(t('Никнейм не может состоять только из точек или подчёркиваний.','A username cannot consist only of dots or underscores.'));return;}
     if(platform==='telegram'&&username.length<4){showError(t('Коллекционный никнейм Telegram должен содержать минимум 4 символа.','A Telegram collectible username must contain at least 4 characters.'));return;}
     if(platform==='telegram'&&(username.charAt(0)==='_'||username.charAt(username.length-1)==='_')){showError(t('Никнейм Telegram не может начинаться или заканчиваться символом _.','A Telegram username cannot start or end with _.'));return;}
-    var cached=readCache(username);if(cached){render(cached);reportMetrics(null,true,true);return;}
+    var cached=readCache(username);if(completeEstimate(cached,username)){render(cached);reportMetrics(null,true,true);return;}
     var now=Date.now();if(now-lastRun<1800){showError(t('Подождите пару секунд перед новой оценкой.','Wait a couple of seconds before another estimate.'));return;}
     lastRun=now;setLoading(true);result.classList.remove('is-visible');
+    var controller=typeof AbortController==='function'?new AbortController():null;
+    var timeout=controller?setTimeout(function(){controller.abort();},50000):null;
     try{
-      var res=await fetch(API_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:username,platform:platform,lang:lang,website:''})});
+      var res=await fetch(API_ENDPOINT,{signal:controller?controller.signal:undefined,method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:username,platform:platform,lang:lang,website:''})});
       var data=await res.json().catch(function(){return {};});
       if(!res.ok){reportMetrics(res,false,false);throw new Error(data.error||t('Не удалось выполнить оценку.','Could not complete the estimate.'));}
+      if(!completeEstimate(data,username))throw new Error(t('Не удалось выполнить оценку.','Could not complete the estimate.'));
       writeCache(username,data);render(data);if(data&&data.username&&data.specialCase!=='invalid_username'&&('priceMin' in data||'priceMinTon' in data))reportMetrics(res,true,false);
-    }catch(err){showError(err&&err.message?err.message:t('Ошибка. Попробуйте ещё раз.','Error. Please try again.'));}
-    finally{setLoading(false);}
+    }catch(err){showError(controller&&controller.signal.aborted?t('Не удалось выполнить оценку.','Could not complete the estimate.'):err&&err.message?err.message:t('Ошибка. Попробуйте ещё раз.','Error. Please try again.'));}
+    finally{clearTimeout(timeout);setLoading(false);}
   });
 })();
