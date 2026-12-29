@@ -10,6 +10,9 @@ on:
       - "articles/*.html"
       - "en/articles/*.html"
       - "scripts/generate-blog-index.mjs"
+      - "scripts/refresh-blog-archive.mjs"
+      - "post/*.html"
+      - "en/post/*.html"
       - "scripts/generate-feeds.mjs"
       - ".github/workflows/build-blog-index.yml"
   workflow_dispatch:
@@ -33,6 +36,9 @@ jobs:
       - name: Generate blog indexes
         run: node scripts/generate-blog-index.mjs
 
+      - name: Refresh static links to published RU and EN posts
+        run: node scripts/refresh-blog-archive.mjs
+
       - name: Generate RSS feeds
         run: node scripts/generate-feeds.mjs
 
@@ -40,4 +46,4 @@ jobs:
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "Auto-update blog indexes and RSS feeds"
-          file_pattern: content/blog/index.json en/content/blog/index.json feed.xml rss.xml blog-feed.xml articles-feed.xml en/feed.xml en/rss.xml en/blog-feed.xml en/articles-feed.xml
+          file_pattern: blog.html en/blog.html content/blog/index.json en/content/blog/index.json feed.xml rss.xml blog-feed.xml articles-feed.xml en/feed.xml en/rss.xml en/blog-feed.xml en/articles-feed.xml
