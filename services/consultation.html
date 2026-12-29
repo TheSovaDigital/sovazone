@@ -43,287 +43,7 @@
   <meta name="twitter:image" content="https://sovazone.com/og-twitter.png">
   <meta name="twitter:image:alt" content="SovaZone">
 
-  <style>
-    .service-page{
-      --doc-line: rgba(255,255,255,.08);
-      --doc-line-strong: rgba(198,134,80,.22);
-      --doc-text: #f3f3f8;
-      --doc-muted: #b6b6c8;
-      --doc-accent: #d9b38c;
-      --doc-link: #dcdcff;
-    }
-    .service-page .doc-wrap{
-      max-width:1120px;
-      margin:0 auto;
-      padding:10px 0 74px;
-    }
-    .service-page .doc-hero{
-      position:relative;
-      padding:20px 0 34px;
-      margin-bottom:28px;
-      border-bottom:1px solid var(--doc-line);
-    }
-    .service-page .doc-breadcrumbs{
-      display:inline-flex;
-      align-items:center;
-      flex-wrap:wrap;
-      gap:10px;
-      margin:0 0 16px;
-      font-size:12px;
-      letter-spacing:.16em;
-      text-transform:uppercase;
-      color:var(--doc-accent);
-    }
-    .service-page .doc-breadcrumbs::before{
-      content:"";
-      width:34px;
-      height:1px;
-      background:linear-gradient(90deg, rgba(217,179,140,.9), rgba(217,179,140,0));
-      flex:0 0 auto;
-    }
-    .service-page .doc-breadcrumbs a,
-    .service-page .doc-breadcrumbs span{
-      color:var(--doc-accent);
-      text-decoration:none;
-    }
-    .service-page .doc-breadcrumbs-sep{
-      opacity:.68;
-      margin:0 -2px;
-    }
-    .service-page .doc-breadcrumbs a:hover{
-      color:#f1d2b3;
-    }
-    .service-page .doc-hero h1{
-      margin:0 0 14px;
-      font-size:clamp(32px, 4.2vw, 52px);
-      line-height:1.02;
-      letter-spacing:-.04em;
-      color:var(--doc-text);
-      max-width:900px;
-    }
-    .service-page .doc-lead{
-      margin:0;
-      max-width:920px;
-      color:var(--doc-muted);
-      font-size:18px;
-      line-height:1.72;
-    }
-
-    .service-page .service-note{
-      margin-bottom:24px;
-      padding:18px 20px;
-      border:1px solid rgba(255,255,255,.07);
-      border-radius:20px;
-      background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.015));
-    }
-    .service-page .service-note p{
-      margin:0;
-      color:var(--doc-muted);
-      font-size:14px;
-      line-height:1.6;
-    }
-
-    .service-page .service-section{
-      margin-bottom:28px;
-    }
-    .service-page .service-section-head{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:14px;
-      margin:0 0 14px;
-      padding-bottom:10px;
-      border-bottom:1px solid rgba(255,255,255,.06);
-      position:relative;
-    }
-    .service-page .service-section-head::after{
-      content:"";
-      position:absolute;
-      left:0;
-      bottom:-1px;
-      width:min(240px, 46%);
-      height:1px;
-      background:linear-gradient(90deg, rgba(217,179,140,.9), rgba(236,72,153,.38), rgba(255,255,255,0));
-    }
-    .service-page .service-section-title-wrap{
-      display:flex;
-      align-items:center;
-      gap:12px;
-      min-width:0;
-    }
-    .service-page .service-section-icon{
-      display:inline-flex;
-      align-items:center;
-      justify-content:center;
-      width:36px;
-      height:36px;
-      border-radius:12px;
-      border:1px solid rgba(255,255,255,.08);
-      background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
-      color:#fff;
-      flex:0 0 auto;
-    }
-    .service-page .service-section-icon svg{
-      width:18px;
-      height:18px;
-      display:block;
-    }
-    .service-page .service-section-title{
-      margin:0;
-      font-size:clamp(24px, 3vw, 34px);
-      line-height:1.08;
-      letter-spacing:-.03em;
-      color:#fff;
-    }
-    .service-page .service-section-ask{
-      display:inline-flex;
-      align-items:center;
-      justify-content:center;
-      min-height:38px;
-      padding:0 14px;
-      border-radius:999px;
-      border:1px solid rgba(255,255,255,.08);
-      background:rgba(255,255,255,.025);
-      color:#fff;
-      font-size:13px;
-      font-weight:700;
-      white-space:nowrap;
-      text-decoration:none;
-      transition:.18s ease;
-    }
-    .service-page .service-section-ask:hover{
-      border-color:rgba(217,179,140,.28);
-      background:rgba(255,255,255,.04);
-      color:#fff;
-    }
-
-    .service-page .service-grid{
-      display:grid;
-      grid-template-columns:repeat(2, minmax(0,1fr));
-      gap:22px;
-    }
-    .service-page .service-card{
-      position:relative;
-      display:flex;
-      flex-direction:column;
-      min-height:100%;
-      padding:24px 22px 22px;
-      border-radius:24px;
-      border:1px solid rgba(255,255,255,.08);
-      background:
-        radial-gradient(120% 100% at 0% 0%, rgba(168,85,247,.08), transparent 40%),
-        linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.018));
-      box-shadow:inset 0 1px 0 rgba(255,255,255,.03);
-      overflow:hidden;
-    }
-    .service-page .service-card::before{
-      content:"";
-      position:absolute;
-      inset:0 auto auto 0;
-      width:100%;
-      height:1px;
-      background:linear-gradient(90deg, rgba(236,72,153,.32), rgba(249,115,22,.22), rgba(255,255,255,0));
-      pointer-events:none;
-    }
-    .service-page .service-card h3{
-      margin:0 0 12px;
-      font-size:21px;
-      line-height:1.1;
-      letter-spacing:-.03em;
-      color:#fff;
-      max-width:95%;
-    }
-    .service-page .service-list{
-      margin:0;
-      padding:0;
-      list-style:none;
-      display:grid;
-      gap:10px;
-      flex:1;
-    }
-    .service-page .service-list li{
-      position:relative;
-      padding-left:18px;
-      color:var(--doc-muted);
-      font-size:13px;
-      line-height:1.45;
-    }
-    .service-page .service-list li::before{
-      content:"";
-      position:absolute;
-      left:0;
-      top:.66em;
-      width:7px;
-      height:7px;
-      border-radius:50%;
-      background:linear-gradient(180deg, rgba(217,179,140,.95), rgba(140,82,255,.95));
-      box-shadow:0 0 0 6px rgba(217,179,140,.08);
-    }
-
-    .service-page .doc-meta{
-      margin-top:34px;
-      padding-top:22px;
-      border-top:1px solid rgba(255,255,255,.06);
-      display:flex;
-      flex-wrap:wrap;
-      gap:10px 12px;
-      justify-content:center;
-    }
-    .service-page .doc-chip{
-      display:inline-flex;
-      align-items:center;
-      min-height:34px;
-      padding:0 14px;
-      border-radius:999px;
-      border:1px solid var(--doc-line);
-      color:var(--doc-muted);
-      font-size:14px;
-      background:rgba(255,255,255,.02);
-    }
-    .service-page .doc-chip a,
-    .service-page .service-section-ask,
-    .service-page .service-btn,
-    .service-page .service-btn--primary{
-      text-decoration:none;
-    }
-    .service-page .doc-chip a{
-      color:var(--doc-link);
-    }
-    .service-page .doc-chip a:hover{
-      color:#fff;
-    }
-
-    @media (max-width:980px){
-      .service-page .service-grid{
-        grid-template-columns:1fr;
-      }
-    }
-    @media (max-width:760px){
-      .service-page .doc-wrap{
-        padding-bottom:48px;
-      }
-      .service-page .doc-hero h1{
-        font-size:34px;
-      }
-      .service-page .doc-lead{
-        font-size:16px;
-      }
-      .service-page .service-section-head{
-        align-items:flex-start;
-        flex-direction:column;
-      }
-      .service-page .service-section-title-wrap{
-        width:100%;
-      }
-      .service-page .service-card{
-        padding:22px 18px 18px;
-        border-radius:18px;
-      }
-      .service-page .service-card h3{
-        font-size:22px;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="/services/layout.css?v=1">
 
   <script type="application/ld+json">
 {
@@ -464,17 +184,17 @@
   <div class="site-shell service-page">
     <div id="header-placeholder"></div>
 
-    <main class="page-content">
+    <main class="page-content sv-services">
       <div class="container">
         <div class="doc-wrap">
 
           <section class="doc-hero">
             <nav class="doc-breadcrumbs" aria-label="Навигация по разделу">
-              <a href="/">Главная</a>
-              <span class="doc-breadcrumbs-sep">/</span>
+              <a aria-label="Главная" href="/"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 3l9 7V19a2 2 0 0 1-2 2h-4.5v-7h-5v7H5a2 2 0 0 1-2-2z"/></svg><span class="sv-long">Главная</span></a>
+              <span class="doc-breadcrumbs-sep" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></span>
               <a href="/services">Услуги</a>
-              <span class="doc-breadcrumbs-sep">/</span>
-              <span>Консультация</span>
+              <span class="doc-breadcrumbs-sep" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></span>
+              <span aria-current="page">Консультация</span>
             </nav>
 
             <h1>Консультация</h1>
@@ -486,14 +206,10 @@
           <section class="service-section" aria-labelledby="faq-title">
             <div class="service-section-head">
               <div class="service-section-title-wrap">
-                <span class="service-section-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 15h-2v-2h2v2zm1.7-7.2l-.9.9c-.7.7-.8 1-.8 2.3h-2v-.5c0-1.1.1-1.9 1-2.8l1.2-1.2a1.8 1.8 0 10-3.1-1.2H8a4 4 0 117 2.5z"/>
-                  </svg>
-                </span>
+                <span class="svc-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 11.6c0 5-4.2 8.6-9 8.6a10.4 10.4 0 0 1-4.1-.9l-5 1.7 1.6-5.2a8.1 8.1 0 0 1-1.2-4.2C3.1 6.8 7.1 3 12 3s8.8 3.8 8.8 8.6ZM8 10h8m-8 4h5"/></svg></span>
                 <h2 class="service-section-title" id="faq-title">С чем обращаются чаще всего</h2>
               </div>
-              <a class="service-section-ask" href="https://t.me/SovaDS" target="_blank" rel="noopener">Задать вопрос</a>
+              <a class="service-section-ask" href="https://t.me/SovaDS" target="_blank" rel="noopener"><svg class="svc-plane" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M21.2 3.2 2.7 10.4c-1.4.55-1.36 1.34-.18 1.72l4.7 1.47 10.87-6.86c.48-.29.91-.13.55.2L9.8 14.9l-.34 4.8c.5 0 .72-.22 1-.49l2.28-2.22 4.77 3.52c.88.49 1.5.23 1.72-.82l3.11-14.67c.32-1.39-.51-2.06-1.14-1.82Z"/></svg>Задать вопрос</a>
             </div>
 
             <div class="service-grid">
@@ -522,23 +238,19 @@
           <section class="service-section" aria-labelledby="flow-title">
             <div class="service-section-head">
               <div class="service-section-title-wrap">
-                <span class="service-section-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M12 1l9 4v6c0 5-3.5 9.7-9 12-5.5-2.3-9-7-9-12V5l9-4z"/>
-                  </svg>
-                </span>
+                <span class="svc-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6h10m-10 6h10m-10 6h10M3 6l1.3 1.3 2.3-2.6M3 12l1.3 1.3 2.3-2.6M3 18l1.3 1.3 2.3-2.6"/></svg></span>
                 <h2 class="service-section-title" id="flow-title">Как проходит консультация</h2>
               </div>
             </div>
 
             <div class="service-grid">
               <article class="service-card">
-                <ul class="service-list">
+                <ol class="service-list svc-steps">
                   <li>Ты описываешь свою ситуацию</li>
                   <li>Мы оцениваем возможные варианты решения</li>
                   <li>Объясняем риски и перспективы</li>
                   <li>Даём рекомендации по дальнейшим действиям</li>
-                </ul>
+                </ol>
               </article>
 
               <article class="service-card">
@@ -553,6 +265,7 @@
           </section>
 
           <section class="service-note">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M12 11v5m0-9v.15"/></svg>
             <p>
               Все консультации бесплатные до момента, когда ситуация требует конкретных действий, проверок или выполнения работы.
             </p>

@@ -42,318 +42,7 @@
   "description": "Username sourcing and sales, account help, consulting, verification, and digital support."
 }
 </script>
-  <style>
-    .services-page{
-      --doc-line: rgba(255,255,255,.08);
-      --doc-line-strong: rgba(198,134,80,.22);
-      --doc-text: #f3f3f8;
-      --doc-muted: #b6b6c8;
-      --doc-accent: #d9b38c;
-      --doc-link: #dcdcff;
-      --doc-panel: linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.016));
-    }
-    .services-page .doc-wrap{
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 10px 0 74px;
-    }
-    .services-page .doc-hero{
-      position: relative;
-      padding: 8px 0 28px;
-      margin-bottom: 26px;
-      border-bottom: 1px solid var(--doc-line);
-    }
-    .services-page .doc-breadcrumbs{
-      display:inline-flex;
-      align-items:center;
-      flex-wrap:wrap;
-      gap:10px;
-      margin:0 0 16px;
-      font-size:12px;
-      letter-spacing:.16em;
-      text-transform:uppercase;
-      color: var(--doc-accent);
-    }
-    .services-page .doc-breadcrumbs::before{
-      content:"";
-      width:34px;
-      height:1px;
-      background: linear-gradient(90deg, rgba(217,179,140,.9), rgba(217,179,140,0));
-      flex:0 0 auto;
-    }
-    .services-page .doc-breadcrumbs a,
-    .services-page .doc-breadcrumbs span{
-      color: var(--doc-accent);
-      text-decoration:none;
-    }
-    .services-page .doc-breadcrumbs-sep{
-      opacity:.68;
-      margin:0 -2px;
-    }
-    .services-page .doc-breadcrumbs a:hover{
-      color:#f1d2b3;
-    }
-    .services-page .doc-hero h1{
-      margin:0 0 12px;
-      font-size: clamp(32px, 4.2vw, 52px);
-      line-height:1.02;
-      letter-spacing:-.04em;
-      color: var(--doc-text);
-      max-width: 860px;
-    }
-    .services-page .doc-lead{
-      margin:0;
-      max-width: 920px;
-      color: var(--doc-muted);
-      font-size: 16px;
-      line-height: 1.68;
-    }
-    .services-page .doc-meta{
-      margin-top:22px;
-      display:flex;
-      flex-wrap:wrap;
-      gap:10px 12px;
-    }
-    .services-page .doc-chip{
-      display:inline-flex;
-      align-items:center;
-      min-height:34px;
-      padding:0 14px;
-      border-radius:999px;
-      border:1px solid var(--doc-line);
-      color: var(--doc-muted);
-      font-size:14px;
-      background: rgba(255,255,255,.02);
-    }
-    .services-page .doc-meta--bottom{
-      margin-top:34px;
-      padding-top:22px;
-      border-top:1px solid rgba(255,255,255,.06);
-      justify-content:center;
-    }
-    .services-page .doc-chip a,
-    .services-page .services-links a,
-    .services-page .service-card .service-link,
-    .services-page .doc-wrap > div a{
-      color: var(--doc-link);
-      text-decoration:none;
-    }
-    .services-page .doc-chip a:hover,
-    .services-page .services-links a:hover,
-    .services-page .service-card .service-link:hover,
-    .services-page .doc-wrap > div a:hover{
-      color:#fff;
-    }
-    .services-page .services-intro{
-      display:grid;
-      grid-template-columns: 1.14fr .86fr;
-      gap:18px;
-      margin-top: 26px;
-      margin-bottom: 0;
-    }
-    .services-page .services-panel{
-      position:relative;
-      overflow:hidden;
-      padding:24px 26px;
-      border:1px solid var(--doc-line);
-      border-radius:24px;
-      background:
-        radial-gradient(120% 100% at 0% 0%, rgba(168,85,247,.08), transparent 40%),
-        linear-gradient(180deg, rgba(255,255,255,.038), rgba(255,255,255,.016));
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.03);
-    }
-    .services-page .services-panel--accent{
-      border-color: var(--doc-line-strong);
-    }
-    .services-page .services-panel::after{
-      content:"";
-      position:absolute;
-      inset:0 auto auto 0;
-      width:100%;
-      height:1px;
-      background:linear-gradient(90deg, rgba(217,179,140,.30), rgba(217,179,140,0));
-      pointer-events:none;
-    }
-    .services-page .services-panel h2{
-      margin:0 0 10px;
-      font-size: clamp(24px, 3vw, 32px);
-      line-height:1.08;
-      letter-spacing:-.03em;
-      color:#fff;
-    }
-    .services-page .services-panel p{
-      margin:0 0 10px;
-      color: var(--doc-muted);
-      font-size:16px;
-      line-height:1.78;
-    }
-    .services-page .services-panel p:last-child{
-      margin-bottom:0;
-    }
-    .services-page .services-panel-note{
-      margin-top:14px;
-      padding-top:14px;
-      border-top:1px dashed rgba(217,179,140,.22);
-      color: var(--doc-muted);
-      font-size:14px;
-      line-height:1.72;
-    }
-    .services-page .services-links{
-      display:grid;
-      gap:12px;
-      margin-top:4px;
-    }
-    .services-page .services-links a{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:14px;
-      min-height:48px;
-      padding:0 16px;
-      border-radius:14px;
-      border:1px solid rgba(255,255,255,.07);
-      background:rgba(255,255,255,.02);
-      transition:.18s ease;
-      color:#fff;
-      font-size:15px;
-      font-weight:600;
-    }
-    .services-page .services-links a span:last-child{
-      color: var(--doc-muted);
-      font-weight:500;
-      font-size:14px;
-    }
-    .services-page .services-links a:hover{
-      transform:translateY(-1px);
-      border-color: rgba(217,179,140,.28);
-      background:rgba(255,255,255,.035);
-    }
-    .services-page .services-grid{
-      display:grid;
-      grid-template-columns:repeat(3,minmax(0,1fr));
-      gap:22px;
-    }
-    .services-page .service-card{
-      position:relative;
-      display:flex;
-      flex-direction:column;
-      min-height:100%;
-      padding:26px 24px 24px;
-      border-radius:26px;
-      border:1px solid rgba(255,255,255,.08);
-      background:
-        radial-gradient(140% 120% at 0% 0%, rgba(168,85,247,.12), transparent 42%),
-        radial-gradient(120% 120% at 100% 0%, rgba(236,72,153,.10), transparent 44%),
-        linear-gradient(180deg, rgba(255,255,255,.048), rgba(255,255,255,.018));
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.04);
-      overflow:hidden;
-      transition: transform .22s ease, border-color .22s ease, background .22s ease;
-    }
-    .services-page .service-card::before{
-      content:"";
-      position:absolute;
-      top:0;
-      left:0;
-      right:0;
-      height:1px;
-      background:linear-gradient(90deg, rgba(255,255,255,0), rgba(236,72,153,.45), rgba(249,115,22,.36), rgba(255,255,255,0));
-      opacity:.9;
-      pointer-events:none;
-    }
-    .services-page .service-card:hover{
-      transform:translateY(-4px);
-      border-color: rgba(236,72,153,.22);
-      background:
-        radial-gradient(140% 120% at 0% 0%, rgba(168,85,247,.15), transparent 42%),
-        radial-gradient(120% 120% at 100% 0%, rgba(236,72,153,.13), transparent 44%),
-        linear-gradient(180deg, rgba(255,255,255,.055), rgba(255,255,255,.02));
-    }
-    .services-page .service-card h3{
-      margin:0 0 12px;
-      font-size:26px;
-      line-height:1.08;
-      letter-spacing:-.03em;
-      color:#fff;
-      max-width:90%;
-    }
-    .services-page .service-card p{
-      margin:0 0 18px;
-      color: var(--doc-muted);
-      font-size:15.5px;
-      line-height:1.74;
-      flex:1;
-      max-width:95%;
-    }
-    .services-page .service-card .service-link{
-      display:inline-flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:12px;
-      width:100%;
-      min-height:46px;
-      padding:0 16px;
-      border-radius:16px;
-      border:1px solid rgba(255,255,255,.08);
-      background:rgba(255,255,255,.03);
-      color:#fff;
-      font-size:14px;
-      font-weight:700;
-      letter-spacing:.01em;
-    }
-    .services-page .service-card .service-link::after{
-      content:"↗";
-      color: rgba(255,255,255,.72);
-      font-size:15px;
-      line-height:1;
-    }
-    .services-page .service-card .service-link:hover{
-      border-color: rgba(236,72,153,.22);
-      background:rgba(255,255,255,.045);
-    }
-    @media (max-width: 980px){
-      .services-page .services-intro{
-        grid-template-columns:1fr;
-      }
-      .services-page .services-grid{
-        grid-template-columns:repeat(2,minmax(0,1fr));
-      }
-    }
-    @media (max-width: 760px){
-      .services-page .doc-wrap{
-        padding-bottom:48px;
-      }
-      .services-page .doc-hero{
-        padding: 2px 0 24px;
-        margin-bottom: 22px;
-      }
-      .services-page .doc-hero h1{
-        font-size:34px;
-      }
-      .services-page .doc-lead{
-        max-width: 720px;
-        font-size:14px;
-        line-height:1.62;
-      }
-      .services-page .services-grid{
-        grid-template-columns:1fr;
-      }
-      .services-page .services-panel,
-      .services-page .service-card{
-        border-radius:18px;
-      }
-      .services-page .service-card{
-        padding:22px 18px 18px;
-      }
-      .services-page .service-card h3{
-        font-size:22px;
-        max-width:100%;
-      }
-      .services-page .service-card .service-link{
-        min-height:44px;
-        border-radius:14px;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="/services/layout.css?v=1">
 
   <link rel="alternate" hreflang="en" href="https://sovazone.com/en/services">
   <link rel="alternate" hreflang="ru" href="https://sovazone.com/services">
@@ -454,7 +143,7 @@
 <body>
   <div class="site-shell services-page">
     <div id="header-placeholder"></div>
-    <main class="page-content">
+    <main class="page-content sv-services">
       <div class="container">
         <div class="doc-wrap">
           <section class="doc-hero">
@@ -464,39 +153,39 @@
 
           <section class="services-grid" aria-label="Services list">
             <article class="service-card">
-              <h3>Username sales</h3>
+              <h3><span class="svc-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 6.8h15.6L21 19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM8 9V6a4 4 0 1 1 8 0v3"/></svg></span>Username sales</h3>
               <p>Ready-made username options for Instagram and other social platforms. For those who need a strong, rare, and visually memorable asset for a personal brand or project.</p>
-              <a class="service-link" href="/en/services/username-sale">Details</a>
+              <a class="service-link" aria-label="Details — Username sales" href="/en/services/username-sale">Details<svg class="svc-arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
             </article>
 
             <article class="service-card">
-              <h3>Custom username</h3>
+              <h3><span class="svc-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M14 5l5 5M4 15 16.7 2.3a2.2 2.2 0 0 1 3.1 0l1.9 1.9a2.2 2.2 0 0 1 0 3.1L9 20l-6 1z"/></svg></span>Custom username</h3>
               <p>Username sourcing around a specific task, niche, and positioning. For cases where a random option is not enough and the name must actually support the image and perception of the project.</p>
-              <a class="service-link" href="/en/services/custom-username">Details</a>
+              <a class="service-link" aria-label="Details — Custom username" href="/en/services/custom-username">Details<svg class="svc-arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
             </article>
 
             <article class="service-card">
-              <h3>Verification</h3>
+              <h3><span class="svc-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.1 3.6a3.4 3.4 0 0 1 5.8 0 4 4 0 0 1 5.5 5.5 3.4 3.4 0 0 1 0 5.8 4 4 0 0 1-5.5 5.5 3.4 3.4 0 0 1-5.8 0 4 4 0 0 1-5.5-5.5 3.4 3.4 0 0 1 0-5.8 4 4 0 0 1 5.5-5.5Zm-.8 8.3 2.5 2.5 4.9-5"/></svg></span>Verification</h3>
               <p>Support and consulting around profile verification. Relevant for those who want to build a more serious and higher-status presence.</p>
-              <a class="service-link" href="/en/services/verification">Details</a>
+              <a class="service-link" aria-label="Details — Verification" href="/en/services/verification">Details<svg class="svc-arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
             </article>
 
             <article class="service-card">
-              <h3>Account help</h3>
+              <h3><span class="svc-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="7" r="4"/><path d="M2 21v-1a6 6 0 0 1 6-6h3.2M18 13v8m-4-4h8"/></svg></span>Account help</h3>
               <p>Technical issue solving, recovery, and account-related help. A practical format for situations where careful handling, logic, and experience matter.</p>
-              <a class="service-link" href="/en/services/account-help">Details</a>
+              <a class="service-link" aria-label="Details — Account help" href="/en/services/account-help">Details<svg class="svc-arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
             </article>
 
             <article class="service-card">
-              <h3>Recovery after a hack</h3>
+              <h3><span class="svc-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="11" rx="3"/><path d="M8 10V6.5a4 4 0 0 1 7.9-1M12 15v2"/></svg></span>Recovery after a hack</h3>
               <p>Step-by-step help and consulting around access recovery. Designed for situations where quick orientation and a clear next-step plan matter most.</p>
-              <a class="service-link" href="/en/services/recovery-after-hack">Details</a>
+              <a class="service-link" aria-label="Details — Recovery after a hack" href="/en/services/recovery-after-hack">Details<svg class="svc-arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
             </article>
 
             <article class="service-card">
-              <h3>Consulting</h3>
+              <h3><span class="svc-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 11.6c0 5-4.2 8.6-9 8.6a10.4 10.4 0 0 1-4.1-.9l-5 1.7 1.6-5.2a8.1 8.1 0 0 1-1.2-4.2C3.1 6.8 7.1 3 12 3s8.8 3.8 8.8 8.6ZM8 10h8m-8 4h5"/></svg></span>Consulting</h3>
               <p>A focused review of the situation and the right launch or solution format. Useful when a generic tip is not enough and you need a clear direction for a specific task.</p>
-              <a class="service-link" href="/en/services/consultation">Details</a>
+              <a class="service-link" aria-label="Details — Consulting" href="/en/services/consultation">Details<svg class="svc-arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
             </article>
           </section>
 
@@ -535,14 +224,14 @@
 
           <div class="services-intro">
             <section class="services-panel services-panel--accent">
-              <h2>Service format</h2>
+              <h2><span class="svc-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg></span>Service format</h2>
               <p>SovaZone brings together several directions: ready-made usernames, sourcing for a specific task, consulting, account help, support, and related digital services.</p>
               <p>Each direction is structured separately and presented in a clean, understandable format — without overload, with a focus on substance, usability, and visual quality.</p>
               <div class="services-panel-note">Choose the direction that fits your task and move on to discussing the details.</div>
             </section>
 
             <section class="services-panel">
-              <h2>Quick links</h2>
+              <h2><span class="svc-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a4.5 4.5 0 0 0 6.7.5l3.3-3.3a4.5 4.5 0 0 0-6.4-6.4l-2 2M14 11a4.5 4.5 0 0 0-6.7-.5L4 13.8a4.5 4.5 0 1 0 6.4 6.4l2-2"/></svg></span>Quick links</h2>
               <div class="services-links">
                 <a href="/en/how-to-buy"><span>How to buy</span><span>Deal flow</span></a>
                 <a href="/en/sell"><span>How to sell</span><span>SovaUsername platform</span></a>
