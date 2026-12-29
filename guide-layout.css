@@ -1,0 +1,110 @@
+/* SovaZone guides and support */
+.sv-guide{
+  --ink:#f5f4fa;
+  --gold:#edc799;
+  --copy:#c8c6d4;
+  --line:#ffffff17;
+  --glass:radial-gradient(ellipse 270px 150px at 0 0,#e9ab6812,transparent) padding-box,
+    linear-gradient(145deg,#191923,#0e0f19 82%) padding-box,
+    linear-gradient(125deg,#e0ba854a,#ffffff15 60%) border-box;
+}
+.sv-guide .doc-wrap{position:relative;z-index:1;max-width:1040px;margin:auto;padding:10px 0 64px}
+.sv-guide .doc-hero{margin:0 0 23px;padding:9px 0 0;border:0}
+.sv-guide .doc-kicker{margin-bottom:12px;letter-spacing:.12em;font-size:11px;font-weight:700;color:var(--gold)}
+.sv-guide .doc-hero h1{margin:0 0 14px;letter-spacing:-.04em;font-size:clamp(32px,4.1vw,46px);line-height:1.1}
+.sv-guide .doc-lead{max-width:850px;line-height:1.65;font-size:16px;color:var(--copy);text-wrap:pretty}
+.sv-guide .doc-meta{gap:8px;margin-top:16px}
+.sv-guide .doc-chip{padding:0}
+.sv-guide .doc-chip a{display:inline-flex;align-items:center;min-height:36px;padding:7px 13px;font-size:13px}
+.sv-guide .doc-toc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;border:0;margin:0 0 18px;padding:0}
+.sv-guide .doc-toc a{display:flex;align-items:center;gap:10px;padding:12px 14px;min-height:56px;line-height:1.4;color:#edecf3;font-size:14px;font-weight:600;border:1px solid var(--line);border-radius:15px;background:#151520}
+.sv-guide .doc-toc span,.sv-guide .faq-item summary::before{color:var(--gold);font-size:13px;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.sv-guide .doc-toc svg,.sv-guide .doc-links svg{margin-left:auto;flex:none;color:var(--gold)}
+.sv-guide .doc-step-card,.sv-guide .contacts-card{position:relative;padding:24px 26px;background:var(--glass);border-radius:23px;border:1px solid transparent;box-shadow:inset 0 1px #ffffff06}
+.sv-guide .doc-step-card{scroll-margin-top:22px;margin:0 0 16px}
+.sv-guide .doc-step-card:target,.sv-guide .faq-item:target{border-color:#eac39575}
+.sv-guide .doc-step-card h2,.sv-guide .contacts-card :is(h1,h2){
+ display:flex;align-items:center;gap:13px;color:var(--ink);margin:0 0 14px;font-size:clamp(20px,2.3vw,25px);
+ line-height:1.2;letter-spacing:-.03em;text-wrap:pretty
+}
+.sv-guide .guide-icon{
+ display:inline-grid;place-items:center;flex:none;color:var(--gold);width:42px;height:42px;border-radius:14px;
+ border:1px solid #e4b07438;background:linear-gradient(125deg,#e4b07422,#e4b07408)
+}
+.sv-guide .doc-step-card p,.sv-guide .contacts-card p,.sv-guide .faq-a p{font-size:15px;line-height:1.7;color:var(--copy);margin:0 0 10px;text-wrap:pretty}
+.sv-guide .doc-step-card p:last-child{margin-bottom:0}
+.sv-guide .doc-step-card p a,.sv-guide .doc-note a,.sv-guide .faq-a a{color:#9dd5ff;font-weight:600}
+.sv-guide .doc-note,.sv-guide .contacts-mini-note{border-top:1px solid var(--line);font-size:14px;line-height:1.6;color:#b9b7c6;margin:16px 0 0;padding:15px 0 0}
+.sv-guide .doc-links,.sv-guide .doc-related-grid{display:flex;flex-wrap:wrap;gap:9px}
+.sv-guide .doc-links{margin-top:18px}
+.sv-guide .doc-links a,.sv-guide .doc-related-grid a{
+ display:flex;gap:10px;align-items:center;background:#ffffff08;border:1px solid var(--line);border-radius:14px;
+ font-size:14px;color:var(--ink);line-height:1.35;font-weight:600;padding:12px 15px;min-height:46px;overflow-wrap:anywhere
+}
+.sv-guide .doc-related{padding-top:22px;margin-top:28px}
+.sv-guide .doc-related h3{font-size:18px;margin:0 0 12px}
+.sv-guide .doc-related-grid a{font-size:13px;min-height:38px;padding:9px 13px;border-radius:12px;font-weight:500;color:var(--copy)}
+.sv-guide .doc-wrap :is(.doc-toc,.doc-links,.doc-related-grid) a:hover,.sv-guide .contacts-link-btn:hover,.sv-guide .guide-directory summary:hover{
+  color:#fff;background:#23222c;border-color:#e6bc8a75
+}
+.sv-guide :is(a,summary):focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.sv-guide .contacts-premium-grid{display:grid;grid-template-columns:1fr 1.06fr;gap:18px;align-items:stretch}
+.sv-guide .contacts-card{min-width:0}
+.sv-guide .contacts-card h1{font-size:clamp(26px,3vw,32px)}
+.sv-guide .contacts-card h2>.guide-icon{display:none}
+.sv-guide .contacts-card h2{min-height:42px}
+.sv-guide .contacts-actions{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px;margin-top:22px}
+.sv-guide .contacts-btn{gap:8px;padding:12px 14px;min-height:48px;font-size:14px;flex:auto}
+.sv-guide .contacts-btn--primary{color:#221811;background:linear-gradient(114deg,#f4d5ad,#dcb17f);border:1px solid #edc496}
+.sv-guide .contacts-btn--primary:hover{filter:brightness(1.08)}
+.sv-guide .contacts-btn--primary svg{width:18px;height:18px}
+.sv-guide .contacts-links{gap:0;margin:0}
+.sv-guide .contacts-link-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;padding:16px 0}
+.sv-guide .guide-row .guide-icon{width:38px;height:38px;border-radius:12px}
+.sv-guide .guide-row:first-child .guide-icon{color:#97d8ff;background:#6dbaff12;border-color:#6dbaff35}
+.sv-guide .guide-row:nth-child(3) .guide-icon{color:#ccb9ff;background:#a07aff15;border-color:#a07aff30}
+.sv-guide .contacts-link-label{font-size:12px;line-height:1.4}
+.sv-guide .contacts-link-value a{font-size:15px;font-weight:650;color:#f3f3f8;overflow-wrap:anywhere}
+.sv-guide .contacts-link-btn{background:#ffffff08;border:1px solid var(--line);color:#efeff7;gap:9px;min-height:42px;padding:10px 12px;line-height:1.25;font-size:13px;font-weight:600;border-radius:12px}
+.sv-guide .contacts-link-btn svg{flex:none;color:var(--gold)}
+.sv-guide .guide-directory{margin:0 0 18px}
+.sv-guide .guide-directory summary{display:inline-flex;align-items:center;gap:10px;list-style:none;cursor:pointer;font-weight:650;font-size:14px;line-height:1.3;min-height:44px;padding:11px 15px;border-radius:13px;border:1px solid #e4b07440;color:var(--gold);background:#e4b0740d}
+.sv-guide .guide-directory summary::-webkit-details-marker{display:none}
+.sv-guide .guide-directory summary::after{content:'';width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);margin-left:6px}
+.sv-guide .guide-directory[open] summary::after{transform:translateY(2px) rotate(225deg)}
+.sv-guide .guide-directory .doc-toc{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:14px}
+.sv-guide .faq-item{background:linear-gradient(120deg,#161620,#10101b);border:1px solid var(--line);border-radius:17px;margin-bottom:10px;scroll-margin-top:20px}
+.sv-guide .faq-item[open]{background:var(--glass);border-color:#e4b07445}
+.sv-guide .faq-item summary{align-items:center;gap:15px;padding:18px 20px;border-radius:16px}
+.sv-guide .faq-item summary::before{content:attr(data-index);font-weight:600}
+.sv-guide .faq-item summary::after{display:grid;place-items:center;align-self:center;color:var(--gold);width:26px;height:26px;border-radius:50%;font-weight:400;line-height:1;background:#e6bc8a10;font-size:20px}
+.sv-guide .faq-item .faq-q{flex:1;font-size:17px;line-height:1.4;text-wrap:pretty}
+.sv-guide .faq-item .faq-a{padding:0 56px 12px 53px;overflow-wrap:anywhere}
+.sv-guide .faq-item summary:hover h2{color:#f3d9bb}
+@media(max-width:980px){
+ .sv-guide .doc-toc{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sv-guide .contacts-premium-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:700px){
+ .sv-guide .doc-wrap{padding:6px 0 40px}
+ .sv-guide .doc-hero{padding:0}
+ .sv-guide .doc-meta{gap:6px}
+ .sv-guide .doc-chip a{font-size:12px;padding:8px 10px}
+ .sv-guide .doc-step-card,.sv-guide .contacts-card{padding:18px;border-radius:19px}
+ .sv-guide .doc-lead,.sv-guide .doc-step-card p,.sv-guide .faq-a p,.sv-guide .contacts-card p{font-size:14px}
+ .sv-guide .doc-step-card h2{gap:11px;font-size:20px;overflow-wrap:anywhere}
+ .sv-guide .guide-icon{width:36px;height:36px;border-radius:12px}
+ .sv-guide .doc-toc,.sv-guide .guide-directory .doc-toc{grid-template-columns:1fr;gap:7px}
+ .sv-guide .doc-toc a{min-height:46px;padding:10px 13px;border-radius:13px}
+ .sv-guide .faq-item summary{padding:14px;gap:10px}
+ .sv-guide .faq-item .faq-q{font-size:15px}
+ .sv-guide .faq-item .faq-a{padding:0 15px 6px}
+ .sv-guide .contacts-card h2{min-height:0}
+ .sv-guide .contacts-link-row{gap:10px}
+ .sv-guide .contacts-link-btn{width:auto}
+}
+@media(max-width:480px){
+ .sv-guide .contacts-link-row{grid-template-columns:auto minmax(0,1fr)}
+ .sv-guide .contacts-link-btn{grid-column:1/-1}
+ .sv-guide .contacts-actions{flex-direction:column}
+}

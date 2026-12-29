@@ -1,0 +1,64 @@
+/* Individual valuation pages. The form, loader and result states are handled by username-value.js. */
+.sv-eval{--brand:246,138,169;--gold:#efc999}
+.sv-eval.eval-tiktok{--brand:101,224,213}
+.sv-eval.eval-telegram{--brand:98,191,255}
+.sv-eval .uv-wrap{position:relative;z-index:1;max-width:1040px;margin:0 auto}
+.sv-eval .uv-hero{padding:18px 0 0;margin-bottom:20px}
+.sv-eval .uv-hero-kicker{font-size:11px;letter-spacing:.14em;font-weight:700;color:var(--gold)}
+.sv-eval .uv-hero h1{font-size:clamp(30px,3.5vw,45px);line-height:1.11;letter-spacing:-.042em;text-wrap:balance;white-space:normal}
+.sv-eval .eval-name{color:#f4d7b4}
+.sv-eval .uv-hero p{white-space:normal;text-wrap:balance;color:#c4c3d2}
+.sv-eval .uv-tabs{width:min(100%,590px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:18px auto 22px;gap:8px;padding:0;background:none;border:0}
+.sv-eval .uv-tab{min-width:0;height:50px;gap:10px;background:#151520;border:1px solid #ffffff1c;border-radius:15px;color:#d7d5e1;line-height:1.3;font-weight:620}
+.sv-eval .uv-tab.is-active{background:linear-gradient(130deg,rgba(var(--brand),.16),rgba(var(--brand),.05));color:#fff;border-color:rgba(var(--brand),.53);box-shadow:inset 0 1px #ffffff0d}
+.sv-eval .uv-tab:hover{background-color:#272737;color:#fff}
+.sv-eval .uv-tab svg{display:block;flex:none}
+.sv-eval .sv-price-tiktok{color:#fff;filter:drop-shadow(-1.3px -.8px #58f4f5) drop-shadow(1.3px .8px #fe3260);width:18px;height:18px}
+.sv-eval .sv-price-telegram{color:#73ceff}
+.sv-eval .uv-tool{position:relative;isolation:isolate;overflow:hidden;border:1px solid transparent;border-radius:24px;
+ background:radial-gradient(ellipse 350px 200px at 0 0,#e8ac6320,transparent) padding-box,radial-gradient(ellipse 330px 215px at 100% 0,rgba(var(--brand),.12),transparent) padding-box,linear-gradient(130deg,#191923,#0f101a 80%) padding-box,linear-gradient(130deg,#ebbf8a59,#ffffff15 48%,rgba(var(--brand),.3)) border-box}
+.sv-eval .uv-tool-head{display:block;padding:22px 26px 0}
+.sv-eval .sv-wave{pointer-events:none;position:absolute;right:-1%;top:0;z-index:-1;color:rgb(var(--brand));width:25%;height:auto;opacity:.45;mask-image:linear-gradient(180deg,#000 15%,transparent 88%)}
+.sv-eval .eval-heading{display:flex;align-items:center;gap:17px}
+.sv-eval .sv-price-art{display:block;width:68px;height:68px;flex:none}
+.sv-eval .uv-tool-head h2{font-weight:780;letter-spacing:-.03em;white-space:normal;font-size:clamp(21px,2.4vw,26px);line-height:1.2}
+.sv-eval .uv-tool-head p{text-align:left;max-width:700px;line-height:1.5;font-size:14px;color:#c9c8d6;margin:4px 0 0;text-wrap:pretty}
+.sv-eval .uv-form{padding:18px 26px 24px}
+.sv-eval .uv-submit{display:flex;align-items:center;justify-content:center;gap:14px;line-height:1.3;background:linear-gradient(115deg,#f8deb9,#deb484);box-shadow:0 5px 20px #d4985012;color:#221913}
+.sv-eval .uv-submit:not(:disabled):hover{filter:brightness(1.06)}
+.sv-eval .uv-hint{color:#b7b5c5;font-size:13px;line-height:1.4}
+.sv-eval .uv-result{overflow-wrap:anywhere}
+.sv-eval .uv-sell-callout,.sv-eval .uv-card{border:1px solid #ffffff16;border-radius:19px;background:linear-gradient(136deg,#171720,#0f101a)}
+.sv-eval .uv-sell-callout{background:linear-gradient(115deg,#211d21,#14141e 60%);border-color:#edc79930}
+.sv-eval .uv-card--notice{border-color:#edc79925}
+.sv-eval .uv-sell-callout a{border-color:#edc79945}
+.sv-eval .uv-accordion summary h2,.sv-eval .uv-faq summary{line-height:1.4;text-wrap:pretty}
+.sv-eval summary:hover{color:var(--gold)}
+.sv-eval .uv-wrap :is(a,button,summary):focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(max-width:760px){
+ .sv-eval .uv-hero{padding-top:12px}
+ .uv-page.sv-eval .uv-hero h1{white-space:normal!important;font-size:clamp(26px,7.4vw,34px)!important;letter-spacing:-.038em!important}
+ .sv-eval .uv-hero p{font-size:14px}
+ .sv-eval .uv-tabs{margin:15px auto;gap:6px}
+ .sv-eval .uv-tab{height:46px;border-radius:13px;font-size:13px;gap:7px}
+ .sv-eval .uv-tool{border-radius:20px}
+ .sv-eval .uv-tool-head{padding:17px 16px 0}
+ .sv-eval .sv-price-art{width:47px;height:47px}
+ .sv-eval .eval-heading{align-items:flex-start;gap:10px}
+ .sv-eval .uv-tool-head p{font-size:13px}
+ .sv-eval .uv-form{padding:15px 16px 19px}
+ .sv-eval .uv-hint{font-size:12px;gap:10px}
+ .sv-eval .uv-input-row{grid-template-columns:minmax(0,1fr)}
+ .sv-eval .uv-submit{width:100%;min-height:48px}
+ .sv-eval .uv-result-handle{overflow-wrap:anywhere}
+}
+@media(max-width:460px){
+ .sv-eval .uv-tab{flex-direction:column;height:62px;gap:5px;font-size:12px}
+ .sv-eval .uv-card{padding:16px}
+ .sv-eval .sv-wave{opacity:.21}
+ .sv-eval .eval-heading{display:grid;grid-template-columns:38px 1fr;row-gap:6px;align-items:center}
+ .sv-eval .eval-heading>div{display:contents}
+ .sv-eval .uv-tool-head p{grid-column:1/-1;margin:0}
+ .sv-eval .sv-price-art{width:40px;height:40px}
+ .sv-eval .uv-tool-head h2{font-size:20px}
+}
