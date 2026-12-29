@@ -7,7 +7,6 @@ category: Articles
 author: SovaZone
 cover: "/image/blog/username-rebrand-cost.webp"
 ---
-# Changing Your Instagram or TikTok Username: The Real Cost of Rebranding
 
 A new handle can be free to register and still be expensive to adopt. The work of changing a public identity extends to advertising, packaging, customer communications and every place where people expect to find the old profile. A useful naming budget accounts for that migration before committing to a candidate.
 

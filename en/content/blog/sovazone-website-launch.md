@@ -7,7 +7,6 @@ description: "We launched the SovaZone website — one place where services, pro
 cover: /image/blog/sovazone-website-launch.png
 author: SovaZone
 ---
-# We Launched the SovaZone Website
 
 We launched the SovaZone website — a new home for the project where the main directions, services, and working tools are gathered in one place.
 

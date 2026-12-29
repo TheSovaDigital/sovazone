@@ -8,7 +8,6 @@ category: Articles
 author: SovaZone
 cover: "/image/blog/instagram-username-unavailable.webp"
 ---
-# Why an Instagram username is unavailable when no account exists
 
 You enter a username in Instagram and get an unavailable message, but the corresponding profile does not appear in search. These two observations are not necessarily contradictory. Public visibility and registration eligibility are different things.
 

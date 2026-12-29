@@ -8,7 +8,6 @@ category: Articles
 author: SovaZone
 cover: "/image/blog/instagram-shadowban-check.webp"
 ---
-# How to check Instagram recommendation restrictions
 
 A sudden drop in Instagram Reels views does not prove a shadowban. People use this term for several different problems, from recommendation restrictions to removed content and normal variations in performance. Diagnose the issue using the account's own status and meaningful comparisons.
 

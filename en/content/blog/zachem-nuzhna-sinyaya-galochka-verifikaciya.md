@@ -7,7 +7,6 @@ description: "What verification actually gives you on social platforms: trust, p
 cover: /image/blog/zachem-nuzhna-sinyaya-galochka-verifikaciya.png
 author: SovaZone
 ---
-# Why the Blue Check Matters on Social Platforms
 
 Verification is more than a decorative badge.  
 On many platforms, the blue check becomes a visible signal of trust, legitimacy, and identity consistency.

@@ -8,7 +8,6 @@ category: Articles
 author: SovaZone
 cover: "/image/blog/instagram-username-change.webp"
 ---
-# How to change an Instagram username and manage the old handle
 
 You can change an Instagram username through your profile settings when the new spelling is available and your account is eligible. However, reclaiming the old handle is not guaranteed. Prepare the transition before editing an established profile.
 

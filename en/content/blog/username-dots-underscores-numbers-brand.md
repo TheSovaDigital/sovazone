@@ -7,7 +7,6 @@ category: Articles
 author: SovaZone
 cover: "/image/blog/username-dots-underscores-numbers-brand.webp"
 ---
-# Dots, Underscores and Numbers in Usernames: A Brand Naming Guide
 
 When a preferred username is taken, adding punctuation or a number looks like an easy fix. Sometimes it is. But an extra character can turn a simple recommendation into a spelling lesson. The useful question is not merely how short the handle looks, but how reliably someone can find it after hearing it once.
 

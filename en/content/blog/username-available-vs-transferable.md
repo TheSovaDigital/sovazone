@@ -7,7 +7,6 @@ category: Articles
 author: SovaZone
 cover: "/image/blog/username-available-vs-transferable-v2.webp"
 ---
-# Available vs Transferable Username: What Brands Need to Know
 
 When a brand searches for a short Instagram or TikTok handle, three questions often get confused: does the account appear in search, can the username be claimed right now, and can it be placed on the brand's intended account? Those are separate questions. Confusing them can derail a launch after a name has already made it into packaging or advertising.
 

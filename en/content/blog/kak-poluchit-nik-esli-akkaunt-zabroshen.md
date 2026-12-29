@@ -7,7 +7,6 @@ description: "Can you get an occupied username if the account has been inactive 
 cover: /image/blog/kak-poluchit-nik-esli-akkaunt-zabroshen.png
 author: SovaZone
 ---
-# How to Get a Username If the Account Is Abandoned
 
 You find the ideal Instagram handle, but it is attached to a profile that has shown no visible activity for years. Can you still request that exact name when ordinary username settings show it as unavailable?
 

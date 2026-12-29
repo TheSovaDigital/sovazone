@@ -7,7 +7,6 @@ description: "Does shadowban really exist? A practical explanation of why reach 
 cover: /image/blog/tenevoy-ban-mif-ili-pravda.png
 author: SovaZone
 ---
-# Shadowban: Myth or Reality in Instagram, TikTok, and YouTube?
 
 The term “shadowban” is used everywhere, but people often mean very different things by it.  
 In practice, a sudden drop in reach can come from real restrictions, recommendation changes, moderation pressure, weak content performance, or account-level trust issues.

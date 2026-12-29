@@ -8,7 +8,6 @@ category: Articles
 author: SovaZone
 cover: "/image/blog/instagram-username-ideas.webp"
 ---
-# Instagram username ideas: how to create a memorable handle
 
 Good Instagram username ideas begin with a clear brief rather than a random word generator. Decide whether the handle should communicate expertise, creativity, humor, a minimalist aesthetic or a particular topic.
 

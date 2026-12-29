@@ -8,7 +8,6 @@ category: Articles
 author: SovaZone
 cover: "/image/blog/instagram-hacked-email-changed.webp"
 ---
-# Instagram hacked and email changed: what to do
 
 When an attacker changes the email linked to your Instagram account, a normal password reset may send the recovery link to the wrong address. Use Instagram's official recovery process and secure the original email account at the same time.
 

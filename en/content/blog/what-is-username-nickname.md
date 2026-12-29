@@ -7,7 +7,6 @@ description: "Learn what a username or nickname means, how it differs from a dis
 cover: /image/blog/what-is-username-nickname.png
 author: SovaZone
 ---
-# What Is a Username or Nickname? Meaning and Examples
 
 **A nickname** is an informal name or alias someone uses online. On social media, the term often refers to a username or handle: an account identifier used in profile addresses and mentions, usually unique within the relevant platform. In games or communities, a nickname may simply be a display alias that does not have to be unique.
 

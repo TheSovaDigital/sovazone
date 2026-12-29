@@ -8,7 +8,6 @@ cover: /image/blog/instagram-username-for-business-checklist.jpg
 category: Articles
 author: SovaZone
 ---
-# Instagram Username for Business: How to Choose and Check It
 
 An Instagram username is more than the characters following @. It appears in profile links, marketing materials, packaging, recommendations, and conversations. A memorable handle helps customers find a business again; a confusing one forces them to ask how to spell it.
 

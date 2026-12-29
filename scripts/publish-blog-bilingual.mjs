@@ -34,7 +34,9 @@ for(const lang of ['ru','en']){
  assert.match(meta.date||'',/^20\d\d-\d\d-\d\d$/,'Invalid publication date');
  assert.equal(meta.author,'SovaZone');
  assert.equal(meta.category,lang==='ru'?'Статьи':'Articles');
- const body=source.slice(match[0].length);
+ // The page already renders the frontmatter title. Match the static renderer
+ // so a leading Markdown title cannot add a second H1 after hydration.
+ const body=source.slice(match[0].length).replace(/^(?:[ \t]*\r?\n)* {0,3}#[ \t]+[^\r\n]+(?:\r?\n|$)(?:[ \t]*\r?\n)*/, '\n');
  assert.ok((body.match(/^## /gm)||[]).length>=3,'Missing H2 sections');
  assert.ok(body.includes(']('),'Article has no links');
  const front=match[1].replace(/^cover:.*(?:\r?\n|$)/gm,'').trimEnd()+'\ncover: "'+cover+'"';

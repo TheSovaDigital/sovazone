@@ -7,7 +7,6 @@ cover: /image/blog/rare-og-usernames.png
 category: Статьи
 author: SovaZone
 ---
-# Редкие и OG username: что это такое и какие никнеймы считаются ценными
 
 В сообществах, связанных с цифровыми именами, можно встретить термины OG username, rare username и premium username.
 

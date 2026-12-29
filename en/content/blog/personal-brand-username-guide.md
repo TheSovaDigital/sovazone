@@ -8,7 +8,6 @@ cover: /image/blog/personal-brand-username-guide.jpg
 category: Articles
 author: SovaZone
 ---
-# Username for a Personal Brand: How to Choose a Memorable Handle
 
 A personal brand username is the short signature beneath videos, comments, and recommendations. Unlike a company name, it often represents a person. Yet a strong handle does not have to use your legal surname. Its real job is to help people find you again without confusing you with someone else.
 

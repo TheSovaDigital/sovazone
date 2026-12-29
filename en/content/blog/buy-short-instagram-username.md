@@ -8,7 +8,6 @@ category: Articles
 author: SovaZone
 cover: "/image/blog/buy-short-instagram-username.webp"
 ---
-# How to buy a short Instagram username: prices and considerations
 
 Short Instagram usernames can be easier to say in videos, print on packaging and share in conversation. However, saving one character does not automatically make a handle valuable. If you are researching short usernames for purchase, distinguish length, usability and platform restrictions before spending money.
 

@@ -8,7 +8,6 @@ category: Articles
 author: SovaZone
 cover: "/image/blog/instagram-account-suspended-appeal.webp"
 ---
-# Instagram account suspended: what to do and how to appeal
 
 An Instagram account suspension notice should be interpreted before you attempt a recovery. Suspension, a login error and feature restrictions are different problems. Avoid submitting repeated identical appeals or paying anyone who promises instant reinstatement.
 

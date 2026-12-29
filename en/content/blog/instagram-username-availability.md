@@ -8,7 +8,6 @@ category: Articles
 author: SovaZone
 cover: "/image/blog/instagram-username-availability.webp"
 ---
-# How to check Instagram username availability
 
 Instagram username availability is not the same as public profile visibility. You can search for a candidate and open its profile URL, but only Instagram can determine whether an account is eligible to register it.
 

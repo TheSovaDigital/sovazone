@@ -7,7 +7,6 @@ description: "The main security threats on social platforms: account theft, phis
 cover: /image/blog/social-media-security-problems.png
 author: SovaZone
 ---
-# Main Social Media Security Problems
 
 Security on social platforms is often underestimated until something goes wrong.  
 In practice, one weak point can lead to a hacked profile, lost access, damaged reputation, or a long recovery process.

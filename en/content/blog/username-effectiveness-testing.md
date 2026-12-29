@@ -8,7 +8,6 @@ cover: /image/blog/username-effectiveness-testing.jpg
 category: Articles
 author: SovaZone
 ---
-# How to Test a Username Before Launching Your Brand
 
 A username can look elegant in a design mockup yet be difficult for customers to remember or find. Before printing packaging or launching campaigns, test candidate names with a few practical exercises. You do not need expensive analytics tools. You need a consistent process and honest notes about errors.
 

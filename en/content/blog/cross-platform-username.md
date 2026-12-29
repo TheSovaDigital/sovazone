@@ -7,7 +7,6 @@ category: Articles
 author: SovaZone
 cover: "/image/blog/cross-platform-username.webp"
 ---
-# Same Username on Instagram and TikTok: When Consistency Pays Off
 
 A consistent handle makes a brand easier to find across channels, but it does not guarantee greater reach. The right decision depends on how customers move between platforms and which names are actually available.
 

@@ -7,7 +7,6 @@ cover: /image/blog/short-instagram-usernames-3-4-characters.png
 category: Статьи
 author: SovaZone
 ---
-# Короткие никнеймы Instagram: 3–4 символа и почему они ценятся
 
 Короткий username заметен сразу. Он занимает минимум места, легко выглядит в профиле и может восприниматься как самостоятельное название бренда.
 

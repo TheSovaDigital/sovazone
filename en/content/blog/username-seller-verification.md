@@ -8,7 +8,6 @@ category: Articles
 author: SovaZone
 cover: "/image/blog/username-seller-verification.webp"
 ---
-# How to assess a username seller and avoid scams
 
 Rare-username offers often include screenshots, claims of exclusivity and guarantees. None of those signals establishes that a transaction is safe. Start with Instagram's [Terms of Use](https://help.instagram.com/581066165581870), which prohibit buying, selling or transferring usernames.
 

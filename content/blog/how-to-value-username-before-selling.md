@@ -9,7 +9,6 @@ cover: /image/blog/how-to-value-username-before-selling.png
 category: Статьи
 author: SovaZone
 ---
-# Как оценить никнейм перед продажей
 
 Один из самых частых вопросов владельца редкого username — «сколько стоит мой ник?».
 

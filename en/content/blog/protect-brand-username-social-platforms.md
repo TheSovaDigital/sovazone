@@ -8,7 +8,6 @@ cover: /image/blog/protect-brand-username-social-platforms.jpg
 category: Articles
 author: SovaZone
 ---
-# How to Protect Your Brand Username Across Social Platforms
 
 A brand may invest heavily in a recognizable name and still lose control because an old mailbox or shared password was never secured. Protecting a username is primarily about controlling the underlying account, maintaining accurate links, and ensuring the audience can identify the real profile.
 
