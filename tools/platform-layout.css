@@ -47,7 +47,9 @@
  .sv-eval .eval-heading{align-items:flex-start;gap:10px}
  .sv-eval .uv-tool-head p{font-size:13px}
  .sv-eval .uv-form{padding:15px 16px 19px}
- .sv-eval .uv-hint{font-size:12px;gap:10px}
+ .sv-eval .uv-hint{display:flex;flex-wrap:wrap;justify-content:center;gap:3px 18px;font-size:12px;text-align:center}
+ .sv-eval .uv-hint span:last-child{margin:0;text-align:center}
+ .uv-page.sv-eval .uv-input-row .uv-input-wrap::before{inset:0}
  .sv-eval .uv-input-row{grid-template-columns:minmax(0,1fr)}
  .sv-eval .uv-submit{width:100%;min-height:48px}
  .sv-eval .uv-result-handle{overflow-wrap:anywhere}

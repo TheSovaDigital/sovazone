@@ -2,8 +2,7 @@
 title: "Короткие никнеймы Instagram: 3–4 символа и редкие username"
 slug: short-instagram-usernames-3-4-characters
 date: 2026-08-24
-description: Почему короткие никнеймы Instagram из 3–4 символов считаются
-  редкими. Разбираем 3L и 4L username, их виды, ценность и критерии выбора
+description: "Почему короткие никнеймы Instagram из 3–4 символов востребованы, как на их ценность влияют редкость, читаемость и коммерческий потенциал."
 cover: /image/blog/short-instagram-usernames-3-4-characters.png
 category: Статьи
 author: SovaZone

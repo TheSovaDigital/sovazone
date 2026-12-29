@@ -2,7 +2,7 @@
 title: "Available vs Transferable Username: What Brands Need to Know"
 slug: username-available-vs-transferable
 date: 2026-11-13
-description: "An Instagram or TikTok handle may be invisible in search yet unavailable to claim. Learn the difference between availability and transferability."
+description: "A handle can be absent from search and still unavailable. Check the exact Instagram or TikTok account, naming rules and backup options before a launch."
 category: Articles
 author: SovaZone
 cover: "/image/blog/username-available-vs-transferable-v2.webp"
@@ -22,6 +22,12 @@ When a brand searches for a short Instagram or TikTok handle, three questions of
 ## Why an inactive account does not make a handle free
 
 An account may have posted nothing for years while retaining its username. Do not plan a launch on the assumption that inactivity automatically releases a name. See our [guide to abandoned-account usernames](/en/post/kak-poluchit-nik-esli-akkaunt-zabroshen).
+
+## When a search result and an edit screen disagree
+
+Consider a studio that finds no profile at its preferred address. The username field on the intended account still rejects the spelling. Record the wording of the message and the date. If it points to the format, check the [characters Instagram accepts](/en/post/instagram-username-allowed-characters). If it reports that the name is unavailable, keep a second candidate in the brief.
+
+A third party may offer to release a name. [Instagram’s Terms of Use](https://help.instagram.com/581066165581870/) prohibit attempts to buy, sell or transfer a username. For TikTok, check the rules for the destination account separately.
 
 ## A practical pre-launch checklist
 

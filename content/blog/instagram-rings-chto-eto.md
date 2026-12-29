@@ -2,11 +2,7 @@
 title: Что такое Instagram Rings и почему это важно для восприятия профиля
 slug: instagram-rings-chto-eto
 date: 2026-05-26
-description: Instagram Rings — новая награда для избранных креаторов, которая
-  показывает, как платформа развивает статусные сигналы внутри профиля.
-  Разбираем, что это такое, чем Rings отличается от верификации и почему такие
-  элементы снова подчёркивают важность имени пользователя, визуального образа и
-  digital identity.
+description: "Что такое Instagram Rings, кому предназначена эта награда и почему она влияет на восприятие профиля автора."
 cover: /image/blog/sovazone-instagram-rings.png
 category: Статьи
 author: SovaZone

@@ -28,6 +28,8 @@ A memorable stage name may suit entertainers, lifestyle creators, and people who
 
 Say a candidate aloud. Ask other people to spell it without seeing a screen. A clever spelling that is frequently misheard imposes a real discovery cost.
 
+Try separating the person from the character. [@Prankersha](/en/username/prankersha) suggests a specific kind of comedy to a Russian-speaking audience. It could be a good title for a series even if the creator wants a broader professional name. The [stage name guide](/en/post/musician-stage-name) offers a way to test both choices.
+
 ### 3. Combine a name with a meaningful descriptor
 
 An expert might use a name plus a clear professional term. The descriptor should still fit the work a year from now. An excessively long handle containing name, city, job title, and the current year is harder to recommend in conversation.
