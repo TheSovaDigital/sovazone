@@ -310,7 +310,10 @@
     }
 
 
-    .sz-archive { margin-top:22px; padding:0; }
+    .sz-archive { padding:0; }
+    .blog-main[hidden] + .blog-sidebar { grid-column:1/-1; position:static; }
+    .blog-main[hidden] + .blog-sidebar > section { display:none; }
+    .blog-main[hidden] + .blog-sidebar .sz-archive { margin-top:22px; }
     .sz-archive summary {
       cursor:pointer; padding:16px 20px; color:#fff;
       font-size:16px; font-weight:600; line-height:1.5;
@@ -462,7 +465,7 @@
   }
     </script>
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
-  <noscript><style>#blog-loading,#blog-filters,#blog-content-grid{display:none}</style></noscript>
+  <noscript><style>#blog-loading,#blog-filters{display:none}</style></noscript>
 </head>
 <body>
   <div class="site-shell">
@@ -490,8 +493,8 @@
             <div class="blog-state" id="blog-error" hidden>Could not load blog posts.</div>
             <div class="blog-state" id="blog-empty" hidden>No posts found.</div>
 
-            <div class="blog-content-grid" id="blog-content-grid" hidden>
-              <div class="blog-main">
+            <div class="blog-content-grid" id="blog-content-grid">
+              <div class="blog-main" id="blog-main" hidden>
                 <a class="blog-featured" id="blog-featured" href="/en/blog" hidden>
                   <img class="blog-featured-cover" id="blog-featured-cover" src="" alt="" loading="lazy" decoding="async">
                   <div class="blog-featured-body">
@@ -511,6 +514,27 @@
                   <p class="blog-side-panel-text">
                     This section publishes material about usernames, social platforms, account security, verification, and practical details of working with digital platforms. The content is structured to be useful in practice.
                   </p>
+                </section>
+
+                <section class="sz-estimate" aria-labelledby="sz-estimate-title">
+                  <div class="sz-estimate__intro">
+                    <span class="sz-estimate__brand">SovaZone Valuation AI</span>
+                    <h2 id="sz-estimate-title">Get a free username valuation</h2>
+                  </div>
+                  <div class="sz-estimate__links">
+                    <a href="/en/tools/instagram-username-value" aria-label="Estimate your Instagram username value">
+                      <svg class="sz-estimate__instagram" viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><rect x="2.8" y="2.8" width="18.4" height="18.4" rx="5.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.8" cy="6.3" r="1.25"/></svg>
+                      Instagram
+                    </a>
+                    <a href="/en/tools/tiktok-username-value" aria-label="Estimate your TikTok username value">
+                      <svg class="sz-estimate__tiktok" viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+                      TikTok
+                    </a>
+                    <a href="/en/tools/telegram-username-value" aria-label="Estimate your Telegram username value">
+                      <svg class="sz-estimate__telegram" viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M21.2 3.2 2.7 10.4c-1.4.55-1.36 1.34-.18 1.72l4.7 1.47 10.87-6.86c.48-.29.91-.13.55.2L9.8 14.9l-.34 4.8c.5 0 .72-.22 1-.49l2.28-2.22 4.77 3.52c.88.49 1.5.23 1.72-.82l3.11-14.67c.32-1.39-.51-2.06-1.14-1.82Z"/></svg>
+                      Telegram
+                    </a>
+                  </div>
                 </section>
 
                 <section class="blog-side-panel">
@@ -558,8 +582,7 @@
                     </a>
                   </div>
                 </section>
-              </aside>
-            </div>
+
             <!-- sz-archive:start -->
             <details class="blog-side-panel sz-archive">
               <summary>All posts (34)</summary>
@@ -601,6 +624,8 @@
               </ul>
             </details>
             <!-- sz-archive:end -->
+              </aside>
+            </div>
           </div>
         </section>
       </div>
@@ -762,7 +787,7 @@
       document.getElementById("blog-loading").hidden = state !== "loading";
       document.getElementById("blog-error").hidden = state !== "error";
       document.getElementById("blog-empty").hidden = state !== "empty";
-      document.getElementById("blog-content-grid").hidden = state !== "ready";
+      document.getElementById("blog-main").hidden = state !== "ready";
     }
 
     function filterPosts() {

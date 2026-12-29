@@ -1551,3 +1551,100 @@ html, body {
 @media (scripting: enabled) and (max-width: 760px) {
   #header-placeholder:empty:not([data-unavailable]) { min-block-size: 55px }
 }
+
+/* Direct links to the three Valuation AI tools in the reading sidebar. */
+.sz-estimate {
+  container-type:inline-size;
+  min-width:0;
+  padding:20px 16px 16px;
+  border:1px solid rgba(217,179,140,.24);
+  border-radius:24px;
+  text-align:center;
+  background:
+    radial-gradient(90% 95% at 50% 0,rgba(190,137,79,.11),transparent 83%),
+    linear-gradient(145deg,#191922,#10111c);
+}
+.sz-estimate__brand {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  color:#e6c49f;
+  font-size:10px;
+  font-weight:700;
+  line-height:1.4;
+  text-transform:uppercase;
+  letter-spacing:.13em;
+}
+.sz-estimate__brand::before {
+  content:"";
+  width:15px;
+  height:15px;
+  background:currentColor;
+  -webkit-mask:url('/ai-spark-mark.svg') center/contain no-repeat;
+  mask:url('/ai-spark-mark.svg') center/contain no-repeat;
+}
+.sz-estimate h2 {
+  margin:9px 0 0;
+  font-size:22px;
+  font-weight:700;
+  letter-spacing:-.03em;
+  line-height:1.16;
+  text-wrap:balance;
+  color:#faf9fc;
+}
+.sz-estimate__links {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:7px;
+  margin-top:16px;
+}
+.sz-estimate__links a {
+  min-height:66px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  padding:9px 2px;
+  background:rgba(255,255,255,.045);
+  border:1px solid rgba(255,255,255,.105);
+  border-radius:14px;
+  color:#f6f5f8;
+  font-size:12px;
+  line-height:1.3;
+  font-weight:600;
+  text-decoration:none;
+}
+.sz-estimate__instagram { color:#f6a9c6 }
+.sz-estimate__tiktok { width:18px; color:#fafafa }
+.sz-estimate__telegram { color:#86d0ff }
+.sz-estimate__links a:is(:hover,:focus-visible) {
+  background:rgba(235,196,152,.1);
+  border-color:rgba(235,196,152,.46);
+}
+.sz-estimate__links a:focus-visible { outline:2px solid #ebc498; outline-offset:2px }
+@container (min-width:420px) {
+  .sz-estimate__links { max-width:570px; margin-inline:auto; gap:10px }
+  .sz-estimate__links a { min-height:48px; font-size:14px; flex-direction:row; gap:9px }
+}
+@container (max-width:238px) {
+  .sz-estimate__links { grid-template-columns:1fr }
+  .sz-estimate__links a { min-height:44px; font-size:14px; flex-direction:row; gap:9px }
+}
+
+/* The articles directory uses the full width below its last row of cards. */
+.articles-grid + .sz-estimate { margin-top:22px }
+@media (min-width:880px) {
+  .articles-grid + .sz-estimate {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:24px;
+    padding:20px 24px;
+    text-align:left;
+  }
+  .articles-grid + .sz-estimate .sz-estimate__brand { justify-content:flex-start }
+  .articles-grid + .sz-estimate h2 { margin-top:5px }
+  .articles-grid + .sz-estimate .sz-estimate__links { flex:0 0 54%; margin:0 }
+}
