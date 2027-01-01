@@ -5,7 +5,7 @@ date: 2027-01-01
 description: "Recover your own Instagram account when old email and phone access is lost, using supported options and safe preparation."
 category: Articles
 author: SovaZone
-cover: /image/blog/instagram-recovery-no-email-phone.webp
+cover: "/image/blog/instagram-recovery-no-email-phone.webp"
 ---
 
 Losing access to both an old phone number and an email address complicates Instagram recovery. First establish whether your account is still signed in on any trusted device. Do not sign out of a working session before checking your recovery options.
