@@ -10,13 +10,35 @@
     <atom:link href="https://sovazone.com/blog-feed.xml" rel="self" type="application/rss+xml" />
     <description>RSS-лента блога SovaZone: новости, статьи и публикации о digital identity, аккаунтах и социальных сетях.</description>
     <language>ru</language>
-    <lastBuildDate>Tue, 29 Dec 2026 17:43:48 GMT</lastBuildDate>
-    <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+    <lastBuildDate>Fri, 01 Jan 2027 16:07:26 GMT</lastBuildDate>
+    <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
     <image>
       <url>https://sovazone.com/logo.png</url>
       <title>SovaZone — блог</title>
       <link>https://sovazone.com/blog</link>
     </image>
+    <item>
+      <title>Как восстановить Instagram без доступа к телефону и почте</title>
+      <link>https://sovazone.com/post/instagram-recovery-no-email-phone</link>
+      <guid isPermaLink="true">https://sovazone.com/post/instagram-recovery-no-email-phone</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+      <dc:creator>SovaZone</dc:creator>
+      <category>Статьи</category>
+      <description><![CDATA[Что делать при потере старого телефона и электронной почты Instagram: восстановление контактов, доступные официальные способы и защита данных.]]></description>
+      <content:encoded><![CDATA[<p>Когда старый телефон и почта одновременно недоступны, восстановление Instagram становится сложнее. Начните с определения того, остался ли у вас вход хотя бы на одном устройстве. Не выходите из действующего сеанса до проверки способов восстановления.</p>
+<h2>Если профиль ещё открыт</h2>
+<p>В доступных настройках проверьте контакты, способы двухфакторной защиты и связанные аккаунты. Следуйте официальным требованиям подтверждения изменений. Добавляйте только почту и номер, которыми управляете сами. Сохраните резервные коды безопасным способом, если платформа их предоставляет.</p>
+<h2>Если вход полностью потерян</h2>
+<p>Попробуйте восстановить доступ к старому почтовому ящику через его провайдера или номеру через оператора связи. Это отдельные процессы, которые Instagram не заменяет. Затем воспользуйтесь доступным восстановлением входа в Instagram. При подозрении на взлом откройте <a href="https://www.instagram.com/hacked/">instagram.com/hacked</a>.</p>
+<h2>Что подготовить к проверке</h2>
+<p>Соберите прежние данные аккаунта, известные даты изменений и подтверждения владения, которые законно принадлежат вам. Instagram может предложить разные способы идентификации; не гарантируйте себе видеоселфи или определённую форму. Смотрите доступные инструкции в <a href="https://help.instagram.com/">справочном центре</a>.</p>
+<h2>Если официальный процесс не сработал</h2>
+<p>Сохраните точный ответ и не повторяйте бездумно одинаковые запросы. Не покупайте чужие контакты и не сообщайте коды незнакомым людям. Для оценки ситуации изучите <a href="https://sovazone.com/post/instagram-hacked-email-changed">действия при смене почты злоумышленником</a> или <a href="https://sovazone.com/post/instagram-recovery-specialist">когда нужна помощь специалиста</a>. Результат зависит от проверки платформой.</p>
+<h2>Ограничения восстановления</h2>
+<p>В <a href="https://srt.facebook.com/help/instagram/358911864194456">официальной инструкции о потере контактов</a> Instagram предупреждает: если регистрационная почта недоступна и аккаунты Facebook и Instagram не были связаны, вернуть доступ может быть невозможно. Если доступен связанный Facebook, проверьте предложенный приложением способ входа. При обращении укажите защищённую почту для ответа. Не передавайте пароль или резервные коды консультантам.</p>]]></content:encoded>
+      <enclosure url="https://sovazone.com/image/blog/instagram-recovery-no-email-phone.webp" type="image/webp" length="0" />
+      <media:content url="https://sovazone.com/image/blog/instagram-recovery-no-email-phone.webp" medium="image" />
+    </item>
     <item>
       <title>Какие символы разрешены в никнеймах Instagram</title>
       <link>https://sovazone.com/post/instagram-username-allowed-characters</link>
